@@ -1,0 +1,53 @@
+/* 한국어 페이지 전용 스타일. 기본 스타일은 ../styles.css를 그대로 쓰고, 여기서는 한글 글꼴·자간과 한국어 페이지에만 있는 섹션을 더한다. */
+:root:lang(ko){--ko-font:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-family:var(--ko-font)}
+:lang(ko){word-break:keep-all;overflow-wrap:break-word}
+:lang(ko) h1,:lang(ko) h2,:lang(ko) h3,:lang(ko) .brand,:lang(ko) .site-header nav{font-family:var(--ko-font)}
+:lang(ko) h1,:lang(ko) h2{letter-spacing:-.04em;line-height:1.2}
+:lang(ko) h3{margin:0 0 8px;font-size:18px;font-weight:700;letter-spacing:-.03em;line-height:1.35}
+:lang(ko) body{line-height:1.7}
+:lang(ko) .hero-copy h1{line-height:1.16;font-weight:700}
+:lang(ko) .hero-statement{max-width:540px;text-wrap:balance;font-size:clamp(15px,1.6vw,18px)}
+:lang(ko) .eyebrow,:lang(ko) .project-type{letter-spacing:.08em;font-size:12px}
+:lang(ko) .contact-link small{letter-spacing:.04em}
+:lang(ko) .primary-link{font-family:var(--ko-font);font-size:14px;letter-spacing:-.01em}
+:lang(ko) .work-copy{max-width:420px}
+:lang(ko) .work-copy h2{font-weight:700}
+:lang(ko) .portfolio-hero h1{font-weight:700}
+
+/* 버튼 줄 */
+.hero-actions,.work-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.hero-actions{justify-content:center}
+.text-link{font-size:14px;font-weight:600;color:#c9c9c7;border-bottom:1px solid rgba(255,255,255,.28);padding-bottom:2px;transition:color .2s,border-color .2s}
+.text-link:hover{color:var(--gold-soft);border-color:var(--gold)}
+.work-meta{margin:16px 0 0;color:#8d8f94;font-size:12px}
+
+/* 한국어 페이지에만 있는 섹션 */
+.ko-section{max-width:1120px;margin:96px auto 0}
+.ko-section>.eyebrow{margin-bottom:12px}
+.ko-section>h2{margin:0 0 32px;font-size:clamp(26px,3.4vw,38px);font-weight:700}
+
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pain-card{padding:22px 22px 20px;border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--surface)}
+.pain-card p{margin:0;color:#b1b2b4;font-size:14px;line-height:1.75}
+.pain-answer{margin:26px 0 0;font-size:clamp(16px,1.8vw,19px);font-weight:600;letter-spacing:-.02em;color:var(--gold-soft)}
+
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.feature-card{display:flex;flex-direction:column;border:1px solid var(--line);background:var(--surface);overflow:hidden}
+.feature-card img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+.feature-body{padding:22px 24px 26px}
+.feature-no{display:block;margin-bottom:8px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.14em}
+.feature-body p{margin:0;color:#b1b2b4;font-size:14px;line-height:1.8}
+.feature-body code,.keys kbd{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+.feature-body code{padding:1px 6px;border-radius:3px;background:rgba(255,255,255,.08);color:#e7e3d6;font-size:12.5px}
+
+.keys{margin-top:22px;padding:20px 24px;border:1px solid var(--line);background:var(--surface);display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.keys-title{margin:0;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.14em}
+.keys-item{display:flex;align-items:center;gap:10px;color:#b1b2b4;font-size:13px}
+.keys kbd{padding:3px 8px;border:1px solid rgba(255,255,255,.22);border-bottom-width:2px;border-radius:5px;background:#202226;color:var(--text);font-size:12px}
+
+.cta-band{max-width:1120px;margin:96px auto 0;padding:clamp(32px,5vw,56px);border:1px solid rgba(230,182,82,.34);background:radial-gradient(ellipse at 85% 0%,rgba(230,182,82,.12),transparent 60%),var(--surface);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:26px 40px}
+.cta-band h2{margin:0 0 10px;font-size:clamp(24px,3vw,34px);font-weight:700}
+.cta-band p{margin:0;max-width:520px;color:#b1b2b4;font-size:14px;line-height:1.8}
+
+@media(max-width:900px){.pain-grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.ko-section,.cta-band{margin-top:64px}.keys{padding:18px}.cta-band .primary-link{width:100%}}

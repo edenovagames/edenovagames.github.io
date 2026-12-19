@@ -5,3 +5,7 @@ A minimal studio homepage and a separate portfolio page with an embedded ToolDec
 ## Publishing
 
 Static HTML and CSS served from the `main` branch root of `EdenovaGames.github.io`. No build step is required.
+
+## Language
+
+English pages live at the root and Korean pages under `ko/`. `lang.js` picks the default: the language the visitor chose with the header switch, otherwise Korean for visitors connecting from a Korean IP address and English for everyone else. The country comes from Cloudflare's `cdn-cgi/trace` (fallback: `api.country.is`); if both fail, the browser language decides.
