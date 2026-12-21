@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../lang.js?v=1" data-ko="../ko/guide/start.html"></script>
+  <script>document.documentElement.className+=' js'</script>
+  <meta name="theme-color" content="#0e1013">
+  <title>Getting started — Ezer user guide</title>
+  <meta name="description" content="Install Ezer, start it, and check that it finds your sessions.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Ezer">
+  <meta property="og:title" content="Getting started — Ezer user guide">
+  <meta property="og:description" content="Install Ezer, start it, and check that it finds your sessions.">
+  <meta property="og:image" content="https://edenovagames.github.io/ezer/assets/og-ezer-en.png">
+  <meta property="og:url" content="https://edenovagames.github.io/ezer/guide/start.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://edenovagames.github.io/ezer/guide/start.html">
+  <link rel="alternate" hreflang="ko" href="https://edenovagames.github.io/ezer/ko/guide/start.html">
+  <link rel="alternate" hreflang="x-default" href="https://edenovagames.github.io/ezer/guide/start.html">
+  <link rel="icon" href="../assets/ezer-favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/ezer-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/ezer-favicon-16.png">
+  <link rel="apple-touch-icon" href="../assets/ezer-apple-touch.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../assets/ezer.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="studio-bar">
+  <a class="studio-link" href="../../index.html" aria-label="Edenova Games home"><img src="../assets/edenova-logo.png" width="50" height="20" alt="Edenova Games"></a>
+  <div class="right"><a class="portfolio-link" href="../../portfolio.html">Portfolio</a><a class="lang" href="../ko/guide/start.html?lang=ko" hreflang="ko" lang="ko">한국어</a></div>
+</div>
+<header class="lnav" id="top">
+  <a class="wordmark" href="../index.html" aria-label="Ezer"><img src="../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
+  <nav class="lnav-links" aria-label="Ezer">
+    <a href="../index.html#overview">Overview</a><a href="../index.html#highlights">Highlights</a><a href="../index.html#features">Features</a><a href="../index.html#privacy">Privacy</a><a href="index.html" aria-current="page">Guide</a>
+  </nav>
+  <a class="btn primary" href="index.html">Read the guide</a>
+</header>
+<div class="guide">
+  <div class="guide-side">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="guide-nav">Contents</button>
+    <nav class="guide-nav" id="guide-nav" aria-label="User guide">
+      <div class="search" role="search">
+        <label class="visually-hidden" for="guide-search">Search the guide</label>
+        <input id="guide-search" type="search" placeholder="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+        <kbd class="slash" aria-hidden="true">/</kbd>
+        <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+      </div>
+      <h2>Guide</h2>
+      <a class="nav-home" href="index.html">Guide home</a>
+      <ol><li><a href="start.html" aria-current="page">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html">Time left, usage and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ol>
+    </nav>
+  </div>
+  <main class="article" id="main">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html">Ezer</a> / <a href="index.html">Guide</a> / Chapter 1</nav>
+    <h1>Getting started</h1>
+    <p class="intro">Install Ezer, start it, and check that it finds your sessions.</p>
+    <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#requirements">What you need</a></li><li class="l2"><a href="#install">Install</a></li><li class="l2"><a href="#first-run">First launch</a></li><li class="l3"><a href="#tray">Closing the window</a></li><li class="l2"><a href="#data-folder">Data folder</a></li><li class="l3"><a href="#wsl">Claude Code in WSL</a></li><li class="l2"><a href="#uninstall">Uninstall</a></li></ul></details>
+    <div class="article-body">
+<h2 id="requirements">What you need<a class="anchor" href="#requirements" aria-label="Link to this section">#</a></h2>
+
+<ul>
+  <li>Windows 10 or 11, 64-bit. No separate .NET install is needed.</li>
+  <li>Claude Code, installed and used on the same PC. Ezer reads the files Claude Code saves there. It does not include Claude Code.</li>
+</ul>
+
+<p>Sessions started in a terminal, an IDE terminal or inside Ezer all appear. Cloud sessions do not. Ezer has no account and never asks for your Claude sign-in.</p>
+
+<h2 id="install">Install<a class="anchor" href="#install" aria-label="Link to this section">#</a></h2>
+
+<p>Ezer comes in two forms, an installer and a portable zip. The installer puts Ezer in your user folder, so it needs no administrator rights. Run a newer installer to update in place; your settings are kept. The portable zip runs from any folder with <code>Ezer.exe</code>.</p>
+
+<h2 id="first-run">First launch<a class="anchor" href="#first-run" aria-label="Link to this section">#</a></h2>
+
+<ol class="steps">
+  <li>Start Ezer from the Start menu.</li>
+  <li>The main window lists the sessions it finds. With none running it says <em>No sessions are running</em>.</li>
+  <li>Start Claude Code in any terminal. A card appears within seconds.</li>
+</ol>
+
+<figure class="shot "><a href="../assets/img/g-sessions-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-sessions-en.webp" width="1600" height="1247" alt="The Ezer main window with a banner for the session that needs you and four session cards." loading="lazy" decoding="async"></a><figcaption>The main window. The screens in this guide show sample data.</figcaption></figure>
+
+<p>Choose the language in <strong>Settings → Display</strong>.</p>
+
+<h3 id="tray">Closing the window<a class="anchor" href="#tray" aria-label="Link to this section">#</a></h3>
+
+<p>The window's <strong>X</strong> sends Ezer to the system tray. It keeps watching and keeps showing notifications. Click the tray icon, or start Ezer again, to bring the window back; a second copy never opens. To quit, use <strong>Exit</strong> in the tray menu.</p>
+
+<h2 id="data-folder">Data folder<a class="anchor" href="#data-folder" aria-label="Link to this section">#</a></h2>
+
+<p>Ezer looks for Claude Code's data folder (<code>.claude</code>) in this order:</p>
+
+<ol>
+  <li>A folder you chose in <strong>Settings → Data folder</strong>.</li>
+  <li>The <code>CLAUDE_CONFIG_DIR</code> environment variable.</li>
+  <li>The <code>.claude</code> folder in your user profile.</li>
+</ol>
+
+<figure class="shot mid"><a href="../assets/img/g-settings-data-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-settings-data-en.webp" width="1300" height="1255" alt="The Data folder page of Settings with the detected folder, a check of three sessions and 128 conversation records, and the buttons Use typed path, Browse, Detect automatically and Search WSL." loading="lazy" decoding="async"></a><figcaption>Settings → Data folder. The path is an example.</figcaption></figure>
+
+<p>A green line such as "3 sessions · 128 conversation records" means the folder is right. If Ezer shows no sessions, check this page first.</p>
+
+<h3 id="wsl">Claude Code in WSL<a class="anchor" href="#wsl" aria-label="Link to this section">#</a></h3>
+
+<p>If Claude Code runs in a WSL distribution, press <strong>Search WSL</strong> and pick its <code>.claude</code> folder. Keep that distribution running while you use Ezer.</p>
+
+<div class="callout limit"><span class="c-label">Limits</span>On network and WSL folders, Ezer shows only sessions that changed in the last 12 hours.</div>
+
+<h2 id="uninstall">Uninstall<a class="anchor" href="#uninstall" aria-label="Link to this section">#</a></h2>
+
+<p>Use Windows <strong>Settings → Apps</strong>. Leave <strong>Also delete settings</strong> unchecked if you may reinstall. Uninstalling never deletes your Claude Code sessions or history.</p>
+
+    </div>
+    <nav class="pager" aria-label="User guide"><a class="prev" href="index.html" rel="prev"><small>Previous</small>← Guide home</a><a class="next" href="screens.html" rel="next"><small>Next</small>Reading the screens →</a></nav>
+    <p class="updated">Screens show sample data.</p>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#requirements">What you need</a></li><li class="l2"><a href="#install">Install</a></li><li class="l2"><a href="#first-run">First launch</a></li><li class="l3"><a href="#tray">Closing the window</a></li><li class="l2"><a href="#data-folder">Data folder</a></li><li class="l3"><a href="#wsl">Claude Code in WSL</a></li><li class="l2"><a href="#uninstall">Uninstall</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h2>Ezer</h2>
+      <p>Ezer is made by Edenova Games.</p>
+      <p>Ezer is an unofficial tool and is not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.</p>
+    </div>
+    <div>
+      <h2>Guide</h2>
+      <ul><li><a href="index.html">Guide home</a></li><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html">Time left, usage and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:edenovagames@gmail.com">edenovagames@gmail.com</a></li>
+        <li><a href="https://discord.gg/8FfDSK63Q" target="_blank" rel="noopener noreferrer">Discord community</a></li>
+        <li><a href="../../index.html">Studio home</a></li>
+        <li><a href="../../portfolio.html">Portfolio</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<script src="../assets/search-en.js?v=1"></script>
+<script src="../assets/ezer.js?v=1" defer></script>
+</body>
+</html>

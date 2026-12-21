@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../../lang.js?v=1"></script>
+  <script>document.documentElement.className+=' js'</script>
+  <meta name="theme-color" content="#0e1013">
+  <title>개인정보와 토큰 — Ezer 사용 가이드</title>
+  <meta name="description" content="Ezer는 Claude Code가 이미 PC에 저장한 파일을 읽습니다. 스스로 모델을 호출하지 않습니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="Ezer">
+  <meta property="og:title" content="개인정보와 토큰 — Ezer 사용 가이드">
+  <meta property="og:description" content="Ezer는 Claude Code가 이미 PC에 저장한 파일을 읽습니다. 스스로 모델을 호출하지 않습니다.">
+  <meta property="og:image" content="https://edenovagames.github.io/ezer/assets/og-ezer-ko.png">
+  <meta property="og:url" content="https://edenovagames.github.io/ezer/ko/guide/privacy.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://edenovagames.github.io/ezer/guide/privacy.html">
+  <link rel="alternate" hreflang="ko" href="https://edenovagames.github.io/ezer/ko/guide/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://edenovagames.github.io/ezer/guide/privacy.html">
+  <link rel="icon" href="../../assets/ezer-favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/ezer-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../../assets/ezer-favicon-16.png">
+  <link rel="apple-touch-icon" href="../../assets/ezer-apple-touch.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../../assets/ezer.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="studio-bar">
+  <a class="studio-link" href="../../../ko/index.html" aria-label="Edenova Games 홈"><img src="../../assets/edenova-logo.png" width="50" height="20" alt="Edenova Games"></a>
+  <div class="right"><a class="portfolio-link" href="../../../ko/portfolio.html">포트폴리오</a><a class="lang" href="../../guide/privacy.html?lang=en" hreflang="en" lang="en">EN</a></div>
+</div>
+<header class="lnav" id="top">
+  <a class="wordmark" href="../index.html" aria-label="Ezer"><img src="../../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
+  <nav class="lnav-links" aria-label="Ezer">
+    <a href="../index.html#overview">개요</a><a href="../index.html#highlights">하이라이트</a><a href="../index.html#features">기능</a><a href="../index.html#privacy">개인정보</a><a href="index.html" aria-current="page">가이드</a>
+  </nav>
+  <a class="btn primary" href="index.html">가이드 보기</a>
+</header>
+<div class="guide">
+  <div class="guide-side">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="guide-nav">목차</button>
+    <nav class="guide-nav" id="guide-nav" aria-label="사용 가이드">
+      <div class="search" role="search">
+        <label class="visually-hidden" for="guide-search">가이드 검색</label>
+        <input id="guide-search" type="search" placeholder="가이드 검색" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+        <kbd class="slash" aria-hidden="true">/</kbd>
+        <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+      </div>
+      <h2>가이드</h2>
+      <a class="nav-home" href="index.html">가이드 첫 화면</a>
+      <ol><li><a href="start.html">시작하기</a></li><li><a href="screens.html">화면 읽기</a></li><li><a href="session.html">세션 다루기</a></li><li><a href="time.html">남은 시간, 사용량, 캐시</a></li><li><a href="create.html">새 세션, 지도, 히스토리</a></li><li><a href="settings.html">설정, IDE, 테마</a></li><li><a href="privacy.html" aria-current="page">개인정보와 토큰</a></li><li><a href="help.html">문제 해결과 FAQ</a></li></ol>
+    </nav>
+  </div>
+  <main class="article" id="main">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html">Ezer</a> / <a href="index.html">가이드</a> / 장 7</nav>
+    <h1>개인정보와 토큰</h1>
+    <p class="intro">Ezer는 Claude Code가 이미 PC에 저장한 파일을 읽습니다. 스스로 모델을 호출하지 않습니다.</p>
+    <details class="inline-toc"><summary>이 페이지에서</summary><ul><li class="l2"><a href="#reads">읽는 것</a></li><li class="l2"><a href="#tokens">토큰을 쓸 수 있는 곳</a></li><li class="l2"><a href="#internet">인터넷을 쓰는 곳</a></li><li class="l2"><a href="#stores">저장하는 것</a></li><li class="l2"><a href="#does">PC에서 하는 일</a></li><li class="l2"><a href="#website">이 웹사이트</a></li></ul></details>
+    <div class="article-body">
+<h2 id="reads">읽는 것<a class="anchor" href="#reads" aria-label="이 절로 연결되는 링크">#</a></h2>
+
+<ul>
+  <li><strong>Claude Code의 데이터 폴더</strong>(보통 <code>.claude</code>): 세션 파일, 백그라운드 작업 파일, 대화 기록. 화면에 보이는 모든 것이 여기서 나옵니다. Ezer는 이 폴더를 읽기만 합니다.</li>
+  <li><strong><code>.claude.json</code></strong>: 주간 사용량 비율을 얻으려고만 읽습니다. 그 항목 하나만 가져오고, 나머지는 보이거나 저장하거나 보내지 않습니다.</li>
+  <li>로그인 토큰 파일(<code>.credentials.json</code>)과 <code>*.key</code> 파일은 열지 않습니다.</li>
+  <li>IDE의 설치 폴더(버전 확인용)와 프로세스 목록(세션이 도는 곳 확인용).</li>
+</ul>
+
+<h2 id="tokens">토큰을 쓸 수 있는 곳<a class="anchor" href="#tokens" aria-label="이 절로 연결되는 링크">#</a></h2>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="표(좁은 화면에서는 옆으로 밀어 봅니다)"><table class="cmp"><thead><tr><th>동작</th><th>토큰 사용 여부</th></tr></thead>
+<tbody>
+<tr><td>세션 보기, 남은 시간, 사용량 화면</td><td><strong>쓰지 않습니다.</strong> 파일을 읽기만 합니다.</td></tr>
+<tr><td>주간 숫자 갱신</td><td><strong>모델을 호출하지 않습니다.</strong> Claude Code의 <code>/usage</code>를 실행합니다. Ezer가 매번 확인하며, 토큰이나 비용이 한 번이라도 나타나면 갱신을 끕니다.</td></tr>
+<tr><td>Ezer에서 보내는 요청, 인수인계 요약, 여러 세션에 보내는 요청</td><td><strong>씁니다.</strong> Claude Code가 직접 입력한 요청과 똑같이 처리합니다. 단추를 눌렀을 때만 실행됩니다.</td></tr>
+<tr><td>캐시 자동 유지</td><td><strong>씁니다.</strong> 기본값은 꺼짐이며, 켜기 전에 동의를 받습니다.</td></tr>
+</tbody></table></div>
+
+<h2 id="internet">인터넷을 쓰는 곳<a class="anchor" href="#internet" aria-label="이 절로 연결되는 링크">#</a></h2>
+
+<p>Ezer는 세션 내용을 PC 밖으로 보내지 않습니다. 인터넷은 다음과 같은 경우에 사용되며, 자세한 내용은 <strong>설정 → 정보</strong>의 개인정보 처리방침에 있습니다.</p>
+
+<ul>
+  <li><strong>Claude Code</strong>: 실행될 때마다 Anthropic에 연결합니다. 사용량 갱신과 캐시 자동 유지도 포함됩니다.</li>
+  <li><strong>Windows 패키지 관리자(winget)</strong>: IDE를 찾거나 설치·업데이트할 때만 씁니다.</li>
+  <li><strong>업데이트 확인</strong>: 하루에 한 번 이하이며, 나나 내 PC를 식별하는 정보는 보내지 않습니다. 단추를 눌렀을 때만, 서명과 해시를 확인한 뒤 설치합니다. <strong>설정 → 정보</strong>에서 끌 수 있습니다.</li>
+</ul>
+
+<p>앱에는 분석 도구, 광고, 추적이 없습니다.</p>
+
+<h2 id="stores">저장하는 것<a class="anchor" href="#stores" aria-label="이 절로 연결되는 링크">#</a></h2>
+
+<p>모두 내 PC의 <code>%APPDATA%\Ezer</code>에 저장됩니다. 설정, 답변 확인 기록, 마지막으로 계산한 사용량, 최근 폴더, 지도 배치, 요청 형식, 첨부한 사진(3일 뒤 삭제), 인수인계 글(30일), 다시 열 앱 안 세션 목록입니다. 새 세션의 첫 요청과 터미널 화면의 글은 저장하지 않습니다. 이 폴더를 지우면 Ezer만 초기화되고 Claude Code에는 영향이 없습니다.</p>
+
+<h2 id="does">PC에서 하는 일<a class="anchor" href="#does" aria-label="이 절로 연결되는 링크">#</a></h2>
+
+<p>요청 보내기와 파일·주소 열기는 사용자가 직접 실행합니다. 알림, 사용량 갱신, 앱 안 세션 다시 열기, 캐시 자동 유지(켠 경우)는 설정에 따라 자동으로 실행됩니다.</p>
+
+<p>Ezer는 권한을 대신 승인하지 않고, 내가 단추를 누르지 않은 질문에 답하지 않으며, 터미널을 멈추거나 강제로 끝내지 않습니다.</p>
+
+<h2 id="website">이 웹사이트<a class="anchor" href="#website" aria-label="이 절로 연결되는 링크">#</a></h2>
+
+<p>이 사이트에는 분석 도구와 추적이 없습니다. 영어 페이지는 Google Fonts에서, 한국어 페이지는 Pretendard CDN에서 글꼴을 불러옵니다. 처음 표시할 언어를 정하기 위해 접속 국가를 공개 서비스에서 확인할 수 있으며, 언어는 각 페이지의 언어 링크로 바꿉니다.</p>
+
+<div class="callout note"><span class="c-label">참고</span>Ezer는 Anthropic과 관계없는 비공식 도구입니다. Claude와 Claude Code는 Anthropic의 상표입니다.</div>
+
+    </div>
+    <nav class="pager" aria-label="사용 가이드"><a class="prev" href="settings.html" rel="prev"><small>이전</small>← 설정, IDE, 테마</a><a class="next" href="help.html" rel="next"><small>다음</small>문제 해결과 FAQ →</a></nav>
+    <p class="updated">화면의 내용은 예시 데이터입니다.</p>
+  </main>
+  <aside class="toc" aria-label="이 페이지에서"><h2>이 페이지에서</h2><ul><li class="l2"><a href="#reads">읽는 것</a></li><li class="l2"><a href="#tokens">토큰을 쓸 수 있는 곳</a></li><li class="l2"><a href="#internet">인터넷을 쓰는 곳</a></li><li class="l2"><a href="#stores">저장하는 것</a></li><li class="l2"><a href="#does">PC에서 하는 일</a></li><li class="l2"><a href="#website">이 웹사이트</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h2>Ezer</h2>
+      <p>Ezer는 Edenova Games가 만듭니다.</p>
+      <p>Ezer는 Anthropic과 관계없는 비공식 도구입니다. Claude와 Claude Code는 Anthropic, PBC의 상표입니다.</p>
+    </div>
+    <div>
+      <h2>가이드</h2>
+      <ul><li><a href="index.html">가이드 첫 화면</a></li><li><a href="start.html">시작하기</a></li><li><a href="screens.html">화면 읽기</a></li><li><a href="session.html">세션 다루기</a></li><li><a href="time.html">남은 시간, 사용량, 캐시</a></li><li><a href="create.html">새 세션, 지도, 히스토리</a></li><li><a href="settings.html">설정, IDE, 테마</a></li><li><a href="privacy.html">개인정보와 토큰</a></li><li><a href="help.html">문제 해결과 FAQ</a></li></ul>
+    </div>
+    <div>
+      <h2>문의</h2>
+      <ul>
+        <li><a href="mailto:edenovagames@gmail.com">edenovagames@gmail.com</a></li>
+        <li><a href="https://discord.gg/8FfDSK63Q" target="_blank" rel="noopener noreferrer">Discord 커뮤니티</a></li>
+        <li><a href="../../../ko/index.html">스튜디오 홈</a></li>
+        <li><a href="../../../ko/portfolio.html">포트폴리오</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">맨 위로 ↑</a></div>
+</footer>
+<script src="../../assets/search-ko.js?v=1"></script>
+<script src="../../assets/ezer.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!--title: Time left, usage and cache-->
+<!--summary: Read the time-left estimate, the weekly limit, the context bar and the prompt cache.-->
+<!--intro: How to read the numbers on a card, and how to avoid reading the same context again.-->
+
+<h2 id="eta">Time left</h2>
+
+<p>On a card and in the Session panel, the middle number is <strong>Time left</strong>.</p>
+
+{{shot:g-eta-card|A card's three numbers: This request 21m 30s, Time left about 9 minutes with about 30 minutes in total and a range bar, and Session open 2h 23m.|The three numbers of a working session.|narrow}}
+
+<ul>
+  <li><strong>The big number</strong> (<em>~9m</em>) is the time left from now.</li>
+  <li><strong>The line under it</strong> (<em>~30m total</em>) is the whole task: the work time shown beside it plus the time left.</li>
+  <li><strong>The bar</strong> shows the range. The left end is when the request started, the dot is now, the tick is the expected end, and the lighter band is where the end falls about half of the time.</li>
+</ul>
+
+<p>Point at the number for the exact range. When a task list exists, Ezer counts completed items instead and says, for example, "tasks 3 of 7 done".</p>
+
+<h3 id="eta-states">When there is no number</h3>
+
+<ul>
+  <li><strong>Measuring</strong>, with a loading spinner: a request has just started. A value appears after 5 seconds. With fewer than 100 finished tasks on your PC to learn from, it appears after 3 minutes, and a countdown shows when.</li>
+  <li><strong>After reply</strong>: the session waits for your answer.</li>
+  <li>A dash and <em>Nothing running</em>: the session is idle.</li>
+</ul>
+
+{{limit}}Time left is an estimate, and how long a task takes can vary a great deal. Use it to decide whether to wait; it is not suited to planning a schedule.{{/limit}}
+
+<h2 id="usage">Weekly usage</h2>
+
+<p>Open <strong>Usage</strong> in the sidebar. The top card shows how much of this week's limit is used and whether you are on pace to stay under it. The thin line marks how far through the week you are. The main window's header shows the same number with the reset time.</p>
+
+{{shot:g-usage|The Usage screen: the weekly limit at 48.5 percent with a pace marker, a chart of the last 30 days and a breakdown by session.|The Usage screen with sample numbers.}}
+
+<ul>
+  <li>The percentage is the number Claude Code keeps for your account. Ezer reads it and does not calculate it.</li>
+  <li>Below it are the last 30 days, one bar per day, and a breakdown by <strong>Sessions</strong>, <strong>Projects</strong>, <strong>Models</strong> or <strong>Token kind</strong>, for this week or the last 30 days.</li>
+  <li>Dollar amounts are costs converted at API prices. They let you compare items and are not a bill.</li>
+  <li>Ezer notifies you at 80% and 90%.</li>
+</ul>
+
+<p>To keep the number current, Ezer runs your installed Claude Code's <code>/usage</code> command every 5 minutes while the window is visible, and when you press refresh. This makes no model call. You can switch it off in <strong>Settings → Usage &amp; cache</strong>.</p>
+
+{{limit}}Ezer sees only this PC. Usage on another computer or on claude.ai counts toward the weekly limit but is not in the breakdown.{{/limit}}
+
+<h2 id="context">Context bar</h2>
+
+<p>Each card shows how full the model's context window is, for example <em>~42% · 84k / 200k</em>. From 85% it says <em>May auto-compact soon</em>, because Claude Code then summarizes the conversation to make room. The window size is estimated from the model name, so read the bar as approximate.</p>
+
+<p>The two token counts on a card add up new input, cache writes, cache reads and output, for the last request and for the whole session. <em>week ≈0.31%</em> beside each is its estimated share of the weekly limit.</p>
+
+<h2 id="cache">Prompt cache</h2>
+
+<p>Claude Code keeps the start of a conversation in a cache so that a follow-up request does not process it again. The cache lasts a limited time: 5 minutes with an API key, and 1 hour, as Ezer assumes, with a subscription sign-in. After a longer rest, the next request must read the whole context again. That is slower and uses noticeably more of your limit.</p>
+
+<p>A resting card shows <em>Cache cold · 12 min ago</em> once the time has passed. <strong>Session ▾ → Prompt cache</strong> shows the state (<em>Cache warm</em>, <em>Cache expiring</em>, <em>Cache cold</em> or <em>Cache not seen yet</em>), when it was last used, the hit rate and the tokens read and written. Before you send a request to a cold session, or change its model, Ezer tells you how large the context is. It never blocks you.</p>
+
+{{shot:g-cache|The prompt cache panel: Cache warm with 12 minutes left, hit rate 96.9 percent, requests and misses 41 and 1, and the keep-warm section.|The prompt cache panel of a session.}}
+
+<h3 id="keepalive">Keep the cache warm</h3>
+
+{{warn}}This feature uses tokens. It is off by default, and Ezer asks for your consent before you turn it on.{{/warn}}
+
+<p>Turn it on in <strong>Settings → Usage &amp; cache → Keep the prompt cache warm</strong> and choose <strong>Recommended sessions only</strong>. Ezer then picks the sessions where renewing is estimated to save more than it costs, and shortly before the cache would cool it runs your installed Claude Code once in the background to renew it. The renewal is not saved, and the original conversation is unchanged. The only per-session setting is <strong>Leave this session out</strong>.</p>
+
+<p>It stops by itself at limits you can change in Settings: 3 hours after you last used the session, 6 refreshes per rest, $0.5 per rest and 90% of the weekly limit. It also stops when a refresh does not read the earlier context.</p>
+
+{{limit}}Whether automated use of a subscription fits Anthropic's terms is for you to check. Savings shown in Ezer are estimates.{{/limit}}

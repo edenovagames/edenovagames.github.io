@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../lang.js?v=1" data-ko="../ko/guide/privacy.html"></script>
+  <script>document.documentElement.className+=' js'</script>
+  <meta name="theme-color" content="#0e1013">
+  <title>Privacy and tokens — Ezer user guide</title>
+  <meta name="description" content="Ezer reads files that Claude Code already saved on your PC. It does not call a model by itself.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Ezer">
+  <meta property="og:title" content="Privacy and tokens — Ezer user guide">
+  <meta property="og:description" content="Ezer reads files that Claude Code already saved on your PC. It does not call a model by itself.">
+  <meta property="og:image" content="https://edenovagames.github.io/ezer/assets/og-ezer-en.png">
+  <meta property="og:url" content="https://edenovagames.github.io/ezer/guide/privacy.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://edenovagames.github.io/ezer/guide/privacy.html">
+  <link rel="alternate" hreflang="ko" href="https://edenovagames.github.io/ezer/ko/guide/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://edenovagames.github.io/ezer/guide/privacy.html">
+  <link rel="icon" href="../assets/ezer-favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/ezer-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/ezer-favicon-16.png">
+  <link rel="apple-touch-icon" href="../assets/ezer-apple-touch.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../assets/ezer.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="studio-bar">
+  <a class="studio-link" href="../../index.html" aria-label="Edenova Games home"><img src="../assets/edenova-logo.png" width="50" height="20" alt="Edenova Games"></a>
+  <div class="right"><a class="portfolio-link" href="../../portfolio.html">Portfolio</a><a class="lang" href="../ko/guide/privacy.html?lang=ko" hreflang="ko" lang="ko">한국어</a></div>
+</div>
+<header class="lnav" id="top">
+  <a class="wordmark" href="../index.html" aria-label="Ezer"><img src="../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
+  <nav class="lnav-links" aria-label="Ezer">
+    <a href="../index.html#overview">Overview</a><a href="../index.html#highlights">Highlights</a><a href="../index.html#features">Features</a><a href="../index.html#privacy">Privacy</a><a href="index.html" aria-current="page">Guide</a>
+  </nav>
+  <a class="btn primary" href="index.html">Read the guide</a>
+</header>
+<div class="guide">
+  <div class="guide-side">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="guide-nav">Contents</button>
+    <nav class="guide-nav" id="guide-nav" aria-label="User guide">
+      <div class="search" role="search">
+        <label class="visually-hidden" for="guide-search">Search the guide</label>
+        <input id="guide-search" type="search" placeholder="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+        <kbd class="slash" aria-hidden="true">/</kbd>
+        <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+      </div>
+      <h2>Guide</h2>
+      <a class="nav-home" href="index.html">Guide home</a>
+      <ol><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html">Time left, usage and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html" aria-current="page">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ol>
+    </nav>
+  </div>
+  <main class="article" id="main">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html">Ezer</a> / <a href="index.html">Guide</a> / Chapter 7</nav>
+    <h1>Privacy and tokens</h1>
+    <p class="intro">Ezer reads files that Claude Code already saved on your PC. It does not call a model by itself.</p>
+    <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#reads">What Ezer reads</a></li><li class="l2"><a href="#tokens">Where tokens can be used</a></li><li class="l2"><a href="#internet">Where the internet is used</a></li><li class="l2"><a href="#stores">What Ezer stores</a></li><li class="l2"><a href="#does">What Ezer does on your PC</a></li><li class="l2"><a href="#website">This website</a></li></ul></details>
+    <div class="article-body">
+<h2 id="reads">What Ezer reads<a class="anchor" href="#reads" aria-label="Link to this section">#</a></h2>
+
+<ul>
+  <li><strong>Claude Code's data folder</strong> (usually <code>.claude</code>): session files, background task files and conversation records. Everything on screen comes from these. Ezer only reads this folder.</li>
+  <li><strong><code>.claude.json</code></strong>: read only for the weekly usage percentage. Ezer takes that one entry and does not show, save or send the rest.</li>
+  <li>The sign-in token file (<code>.credentials.json</code>) and any <code>*.key</code> file are never opened.</li>
+  <li>The install folders of IDEs (to read a version) and the process list (to find where a session runs).</li>
+</ul>
+
+<h2 id="tokens">Where tokens can be used<a class="anchor" href="#tokens" aria-label="Link to this section">#</a></h2>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table class="cmp"><thead><tr><th>What</th><th>Uses tokens?</th></tr></thead>
+<tbody>
+<tr><td>Watching and showing sessions, time left, usage screens</td><td><strong>No.</strong> Files are only read.</td></tr>
+<tr><td>Refreshing the weekly number</td><td><strong>No model call.</strong> It runs Claude Code's <code>/usage</code>. Ezer checks every time, and switches the refresh off if any token or cost ever shows up.</td></tr>
+<tr><td>Requests you send from Ezer, a handoff summary, a request to many sessions</td><td><strong>Yes.</strong> Claude Code handles them as if you had typed them. They run only when you press the button.</td></tr>
+<tr><td>Cache keep-alive</td><td><strong>Yes.</strong> Off by default, and it asks for your consent first.</td></tr>
+</tbody></table></div>
+
+<h2 id="internet">Where the internet is used<a class="anchor" href="#internet" aria-label="Link to this section">#</a></h2>
+
+<p>Ezer does not send the content of your sessions off your PC. The internet is used in cases such as the following; the privacy policy under <strong>Settings → About</strong> has the details.</p>
+
+<ul>
+  <li><strong>Claude Code</strong>, which contacts Anthropic whenever it runs, including the usage refresh and the cache keep-alive.</li>
+  <li><strong>Windows Package Manager (winget)</strong>, only when you look up, install or update an IDE.</li>
+  <li><strong>An update check</strong>, at most once a day, which sends nothing that identifies you or your PC. It installs only when you press the button, after checking the signature and hash. You can switch it off in <strong>Settings → About</strong>.</li>
+</ul>
+
+<p>The app has no analytics, no ads and no tracking.</p>
+
+<h2 id="stores">What Ezer stores<a class="anchor" href="#stores" aria-label="Link to this section">#</a></h2>
+
+<p>Everything stays on your PC, in <code>%APPDATA%\Ezer</code>: settings, your reply confirmations, the last computed usage, recent folders, the map layout, request styles, picture attachments (deleted after 3 days), handoff notes (30 days) and the list of in-app sessions to reopen. The first request of a new session and the text of terminal screens are not stored. Deleting the folder resets Ezer and does not touch Claude Code.</p>
+
+<h2 id="does">What Ezer does on your PC<a class="anchor" href="#does" aria-label="Link to this section">#</a></h2>
+
+<p>You send requests and open files and addresses yourself. Notifications, usage refreshes, reopening in-app sessions and the cache keep-alive (if you turn it on) run automatically according to your settings.</p>
+
+<p>Ezer does not approve permissions for you, does not answer a question without you pressing a button, and does not stop or kill your terminals.</p>
+
+<h2 id="website">This website<a class="anchor" href="#website" aria-label="Link to this section">#</a></h2>
+
+<p>This site has no analytics or tracking. English pages load fonts from Google Fonts, and Korean pages from the Pretendard CDN. The site may ask a public service which country you are in to choose the first language; the language links on every page change it.</p>
+
+<div class="callout note"><span class="c-label">Note</span>Ezer is an unofficial tool and is not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic.</div>
+
+    </div>
+    <nav class="pager" aria-label="User guide"><a class="prev" href="settings.html" rel="prev"><small>Previous</small>← Settings, IDE and themes</a><a class="next" href="help.html" rel="next"><small>Next</small>Troubleshooting and FAQ →</a></nav>
+    <p class="updated">Screens show sample data.</p>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#reads">What Ezer reads</a></li><li class="l2"><a href="#tokens">Where tokens can be used</a></li><li class="l2"><a href="#internet">Where the internet is used</a></li><li class="l2"><a href="#stores">What Ezer stores</a></li><li class="l2"><a href="#does">What Ezer does on your PC</a></li><li class="l2"><a href="#website">This website</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h2>Ezer</h2>
+      <p>Ezer is made by Edenova Games.</p>
+      <p>Ezer is an unofficial tool and is not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.</p>
+    </div>
+    <div>
+      <h2>Guide</h2>
+      <ul><li><a href="index.html">Guide home</a></li><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html">Time left, usage and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:edenovagames@gmail.com">edenovagames@gmail.com</a></li>
+        <li><a href="https://discord.gg/8FfDSK63Q" target="_blank" rel="noopener noreferrer">Discord community</a></li>
+        <li><a href="../../index.html">Studio home</a></li>
+        <li><a href="../../portfolio.html">Portfolio</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<script src="../assets/search-en.js?v=1"></script>
+<script src="../assets/ezer.js?v=1" defer></script>
+</body>
+</html>

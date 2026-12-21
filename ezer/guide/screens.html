@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../lang.js?v=1" data-ko="../ko/guide/screens.html"></script>
+  <script>document.documentElement.className+=' js'</script>
+  <meta name="theme-color" content="#0e1013">
+  <title>Reading the screens — Ezer user guide</title>
+  <meta name="description" content="What a card shows, what each state means, and how Ezer tells you that a session needs you.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Ezer">
+  <meta property="og:title" content="Reading the screens — Ezer user guide">
+  <meta property="og:description" content="What a card shows, what each state means, and how Ezer tells you that a session needs you.">
+  <meta property="og:image" content="https://edenovagames.github.io/ezer/assets/og-ezer-en.png">
+  <meta property="og:url" content="https://edenovagames.github.io/ezer/guide/screens.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://edenovagames.github.io/ezer/guide/screens.html">
+  <link rel="alternate" hreflang="ko" href="https://edenovagames.github.io/ezer/ko/guide/screens.html">
+  <link rel="alternate" hreflang="x-default" href="https://edenovagames.github.io/ezer/guide/screens.html">
+  <link rel="icon" href="../assets/ezer-favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/ezer-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/ezer-favicon-16.png">
+  <link rel="apple-touch-icon" href="../assets/ezer-apple-touch.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../assets/ezer.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="studio-bar">
+  <a class="studio-link" href="../../index.html" aria-label="Edenova Games home"><img src="../assets/edenova-logo.png" width="50" height="20" alt="Edenova Games"></a>
+  <div class="right"><a class="portfolio-link" href="../../portfolio.html">Portfolio</a><a class="lang" href="../ko/guide/screens.html?lang=ko" hreflang="ko" lang="ko">한국어</a></div>
+</div>
+<header class="lnav" id="top">
+  <a class="wordmark" href="../index.html" aria-label="Ezer"><img src="../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
+  <nav class="lnav-links" aria-label="Ezer">
+    <a href="../index.html#overview">Overview</a><a href="../index.html#highlights">Highlights</a><a href="../index.html#features">Features</a><a href="../index.html#privacy">Privacy</a><a href="index.html" aria-current="page">Guide</a>
+  </nav>
+  <a class="btn primary" href="index.html">Read the guide</a>
+</header>
+<div class="guide">
+  <div class="guide-side">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="guide-nav">Contents</button>
+    <nav class="guide-nav" id="guide-nav" aria-label="User guide">
+      <div class="search" role="search">
+        <label class="visually-hidden" for="guide-search">Search the guide</label>
+        <input id="guide-search" type="search" placeholder="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+        <kbd class="slash" aria-hidden="true">/</kbd>
+        <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+      </div>
+      <h2>Guide</h2>
+      <a class="nav-home" href="index.html">Guide home</a>
+      <ol><li><a href="start.html">Getting started</a></li><li><a href="screens.html" aria-current="page">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html">Time left, usage and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ol>
+    </nav>
+  </div>
+  <main class="article" id="main">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html">Ezer</a> / <a href="index.html">Guide</a> / Chapter 2</nav>
+    <h1>Reading the screens</h1>
+    <p class="intro">What a card shows, what each state means, and how Ezer tells you that a session needs you.</p>
+    <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#cards">Session cards</a></li><li class="l2"><a href="#states">The four states</a></li><li class="l2"><a href="#my-turn">Your turn first</a></li><li class="l2"><a href="#confirm">Done, and confirming it</a></li><li class="l2"><a href="#notifications">Notifications</a></li><li class="l2"><a href="#sidebar">Sidebar</a></li><li class="l2"><a href="#dormant">Dormant sessions</a></li><li class="l2"><a href="#mini">Mini window</a></li></ul></details>
+    <div class="article-body">
+<h2 id="cards">Session cards<a class="anchor" href="#cards" aria-label="Link to this section">#</a></h2>
+
+<p>The main window shows one card per session. Each card reads from top to bottom:</p>
+
+<ol>
+  <li>The state mark, state word, title, model and thinking level, folder, and where the session runs.</li>
+  <li>Your last request, and below it what the session is doing now or its last reply.</li>
+  <li>Three numbers: <strong>This request</strong> (work time on your last request), <strong>Time left</strong> (an estimate; see <a href="time.html#eta">Time left</a>) and <strong>Session open</strong> (how long the session has existed, and how much of that it spent working).</li>
+  <li>The context bar and two token counts, for this request and for the whole session.</li>
+</ol>
+
+<p>Click a card to open the session. The <strong>⋯</strong> button opens the session menu (see <a href="session.html#menu">Session menu</a>).</p>
+
+<h2 id="states">The four states<a class="anchor" href="#states" aria-label="Link to this section">#</a></h2>
+
+<p>The round state mark is a glass orb of water. Its color and motion show the state, and the state word always appears beside it.</p>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table class="state-table"><thead><tr><th>State</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><span class="orb working s-sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5v11l9-5.5z"/></svg></span><br><strong>Working</strong></td><td>The session is processing a request. Orange water with waves.</td></tr>
+<tr><td><span class="orb calling s-sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9H11l-4 3.5v-3.5H5z"/></svg></span><br><strong>Needs you</strong></td><td>The session waits for your answer: a permission to approve or a question. Purple water that slowly breathes.</td></tr>
+<tr><td><span class="orb done s-sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></span><br><strong>Done</strong></td><td>A reply has finished and you have not read it yet. Green water.</td></tr>
+<tr><td><span class="orb idle s-sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11"/></svg></span><br><strong>Idle</strong></td><td>Nothing is running. The session waits for your next request. Dark, calm water.</td></tr>
+</tbody></table></div>
+
+<div class="callout note"><span class="c-label">Note</span>These are the colors of the default theme. Theme presets recolor the states, so read the word. All motion stops when the window is hidden or minimized, and when Windows animation effects are off.</div>
+
+<figure class="shot narrow"><a href="../assets/img/g-orb-list-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-orb-list-en.webp" width="324" height="415" alt="The sidebar session list with five state marks: Needs you, two Working, Idle and Done." loading="lazy" decoding="async"></a><figcaption>The sidebar list.</figcaption></figure>
+
+<h2 id="my-turn">Your turn first<a class="anchor" href="#my-turn" aria-label="Link to this section">#</a></h2>
+
+<p>When a session needs you, a banner appears at the top of the main window with the session title, the waiting time and an <strong>Open</strong> button. The banner, the count next to <strong>Needs you</strong> in the sidebar and the pop-up all point to the same session.</p>
+
+<figure class="shot "><a href="../assets/img/g-alert-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-alert-en.webp" width="1346" height="134" alt="The banner &quot;1 session is waiting for you&quot; with the title, the waiting time and an Open button." loading="lazy" decoding="async"></a><figcaption>The banner for a session that needs you.</figcaption></figure>
+
+<h2 id="confirm">Done, and confirming it<a class="anchor" href="#confirm" aria-label="Link to this section">#</a></h2>
+
+<p>When Claude Code finishes a reply, Ezer keeps the session as <strong>Done</strong> until you have seen it. A reply counts as seen when you open the session, press <strong>Got it</strong> (or <strong>Mark all read</strong>), send the next request, or when the reply finishes while you are using the Ezer window.</p>
+
+<div class="callout limit"><span class="c-label">Limits</span>Ezer cannot tell whether you read a reply in a terminal. Confirm it in Ezer or send the next request.</div>
+
+<h2 id="notifications">Notifications<a class="anchor" href="#notifications" aria-label="Link to this section">#</a></h2>
+
+<p>Ezer shows its own small pop-up in the lower-right corner of your main monitor, with a title and one line. It does not take keyboard focus, disappears after about 6 seconds, and opens Ezer when clicked. It is not a Windows notification.</p>
+
+<p>Pop-ups appear when:</p>
+<ul>
+  <li>a session finishes work,</li>
+  <li>a session needs your answer,</li>
+  <li>a working session seems stuck (no new activity for over 10 minutes),</li>
+  <li>weekly usage passes 80% and 90%,</li>
+  <li>an idle session's prompt cache is about to expire (off by default).</li>
+</ul>
+
+<p>A soft water-drop sound plays with each pop-up; turn it off, or preview it, in <strong>Settings → Alerts</strong>. During full-screen apps, presentations and the lock screen, pop-ups are held and shown later. Ezer cannot see Windows' Do not disturb setting. Mute one session with <strong>Session → Mute this session</strong>.</p>
+
+<h2 id="sidebar">Sidebar<a class="anchor" href="#sidebar" aria-label="Link to this section">#</a></h2>
+
+<ul>
+  <li><strong>New session</strong>: the <strong>+</strong> next to <strong>Sessions</strong>, or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>.</li>
+  <li>Categories with counts: <strong>All sessions</strong>, <strong>Working</strong>, <strong>Needs you</strong>, <strong>Done</strong>, <strong>Idle</strong>, and <strong>Dormant</strong> when there are any.</li>
+  <li>The session list. Click to open a session; right-click for the session menu.</li>
+  <li>Pages: <strong>Session map</strong>, <strong>Tasks</strong>, <strong>Usage</strong>, <strong>Tab history</strong> and <strong>Settings</strong>.</li>
+</ul>
+
+<p>To fold the sidebar to icons, press <kbd>Ctrl</kbd> + <kbd>B</kbd> or click the small handle on the line between the sidebar and the content. Ezer remembers your choice.</p>
+
+<figure class="shot mid"><a href="../assets/img/g-folded-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-folded-en.webp" width="1400" height="1092" alt="The main window with the sidebar folded to icons." loading="lazy" decoding="async"></a><figcaption>The folded sidebar.</figcaption></figure>
+
+<p>Working sessions come first, the most recently asked on top. The other sessions follow by the time they last worked.</p>
+
+<h2 id="dormant">Dormant sessions<a class="anchor" href="#dormant" aria-label="Link to this section">#</a></h2>
+
+<p>An idle session with a cold cache and no activity for 10 hours moves out of the lists and into <strong>Dormant</strong> in the sidebar. You can open it and send requests as usual, and new activity brings it back. Change the time in <strong>Settings → Display</strong>: 10 hours, 12 hours, 1 day, 2 days or 3 days.</p>
+
+<p>A session you cleared with <code>/clear</code> in a terminal and have not used yet is hidden until its first request.</p>
+
+<h2 id="mini">Mini window<a class="anchor" href="#mini" aria-label="Link to this section">#</a></h2>
+
+<p>The mini window stays on top and shows the same marks and the key numbers. Open it with <strong>Mini mode</strong> or from the tray menu, and return with <strong>Full view</strong>. It lists up to six sessions at once and scrolls beyond that. Drag it near a screen edge and it snaps there.</p>
+
+<figure class="shot narrow"><a href="../assets/img/ft-mini-en.webp" target="_blank" rel="noopener"><img src="../assets/img/ft-mini-en.webp" width="600" height="703" alt="The mini window with five sessions, their times, models and states." loading="lazy" decoding="async"></a><figcaption>The mini window.</figcaption></figure>
+
+    </div>
+    <nav class="pager" aria-label="User guide"><a class="prev" href="start.html" rel="prev"><small>Previous</small>← Getting started</a><a class="next" href="session.html" rel="next"><small>Next</small>Working in a session →</a></nav>
+    <p class="updated">Screens show sample data.</p>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#cards">Session cards</a></li><li class="l2"><a href="#states">The four states</a></li><li class="l2"><a href="#my-turn">Your turn first</a></li><li class="l2"><a href="#confirm">Done, and confirming it</a></li><li class="l2"><a href="#notifications">Notifications</a></li><li class="l2"><a href="#sidebar">Sidebar</a></li><li class="l2"><a href="#dormant">Dormant sessions</a></li><li class="l2"><a href="#mini">Mini window</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h2>Ezer</h2>
+      <p>Ezer is made by Edenova Games.</p>
+      <p>Ezer is an unofficial tool and is not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.</p>
+    </div>
+    <div>
+      <h2>Guide</h2>
+      <ul><li><a href="index.html">Guide home</a></li><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html">Time left, usage and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:edenovagames@gmail.com">edenovagames@gmail.com</a></li>
+        <li><a href="https://discord.gg/8FfDSK63Q" target="_blank" rel="noopener noreferrer">Discord community</a></li>
+        <li><a href="../../index.html">Studio home</a></li>
+        <li><a href="../../portfolio.html">Portfolio</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<script src="../assets/search-en.js?v=1"></script>
+<script src="../assets/ezer.js?v=1" defer></script>
+</body>
+</html>

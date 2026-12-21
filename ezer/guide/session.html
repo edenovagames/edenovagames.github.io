@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../lang.js?v=1" data-ko="../ko/guide/session.html"></script>
+  <script>document.documentElement.className+=' js'</script>
+  <meta name="theme-color" content="#0e1013">
+  <title>Working in a session — Ezer user guide</title>
+  <meta name="description" content="Open a session to read its conversation and send requests from Ezer.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Ezer">
+  <meta property="og:title" content="Working in a session — Ezer user guide">
+  <meta property="og:description" content="Open a session to read its conversation and send requests from Ezer.">
+  <meta property="og:image" content="https://edenovagames.github.io/ezer/assets/og-ezer-en.png">
+  <meta property="og:url" content="https://edenovagames.github.io/ezer/guide/session.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://edenovagames.github.io/ezer/guide/session.html">
+  <link rel="alternate" hreflang="ko" href="https://edenovagames.github.io/ezer/ko/guide/session.html">
+  <link rel="alternate" hreflang="x-default" href="https://edenovagames.github.io/ezer/guide/session.html">
+  <link rel="icon" href="../assets/ezer-favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/ezer-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/ezer-favicon-16.png">
+  <link rel="apple-touch-icon" href="../assets/ezer-apple-touch.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../assets/ezer.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="studio-bar">
+  <a class="studio-link" href="../../index.html" aria-label="Edenova Games home"><img src="../assets/edenova-logo.png" width="50" height="20" alt="Edenova Games"></a>
+  <div class="right"><a class="portfolio-link" href="../../portfolio.html">Portfolio</a><a class="lang" href="../ko/guide/session.html?lang=ko" hreflang="ko" lang="ko">한국어</a></div>
+</div>
+<header class="lnav" id="top">
+  <a class="wordmark" href="../index.html" aria-label="Ezer"><img src="../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
+  <nav class="lnav-links" aria-label="Ezer">
+    <a href="../index.html#overview">Overview</a><a href="../index.html#highlights">Highlights</a><a href="../index.html#features">Features</a><a href="../index.html#privacy">Privacy</a><a href="index.html" aria-current="page">Guide</a>
+  </nav>
+  <a class="btn primary" href="index.html">Read the guide</a>
+</header>
+<div class="guide">
+  <div class="guide-side">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="guide-nav">Contents</button>
+    <nav class="guide-nav" id="guide-nav" aria-label="User guide">
+      <div class="search" role="search">
+        <label class="visually-hidden" for="guide-search">Search the guide</label>
+        <input id="guide-search" type="search" placeholder="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+        <kbd class="slash" aria-hidden="true">/</kbd>
+        <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+      </div>
+      <h2>Guide</h2>
+      <a class="nav-home" href="index.html">Guide home</a>
+      <ol><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html" aria-current="page">Working in a session</a></li><li><a href="time.html">Time left, usage and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ol>
+    </nav>
+  </div>
+  <main class="article" id="main">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html">Ezer</a> / <a href="index.html">Guide</a> / Chapter 3</nav>
+    <h1>Working in a session</h1>
+    <p class="intro">Open a session to read its conversation and send requests from Ezer.</p>
+    <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#open">Open a session</a></li><li class="l3"><a href="#reading">Reading the conversation</a></li><li class="l3"><a href="#open-files">Open files and addresses</a></li><li class="l2"><a href="#send">Send a request</a></li><li class="l3"><a href="#send-rules">When Ezer does not send</a></li><li class="l3"><a href="#queue-stop">Queue or stop</a></li><li class="l3"><a href="#multi">Several requests and pictures</a></li><li class="l3"><a href="#suggestion">Suggested next request</a></li><li class="l2"><a href="#change">Clear, end, model and effort</a></li><li class="l2"><a href="#menu">Session menu</a></li><li class="l2"><a href="#terminal">Go to terminal</a></li></ul></details>
+    <div class="article-body">
+<h2 id="open">Open a session<a class="anchor" href="#open" aria-label="Link to this section">#</a></h2>
+
+<p>Click a card or a name in the sidebar. The header shows the state, title, model and thinking level. Below it are three tabs and the action buttons:</p>
+
+<ul>
+  <li><strong>Conversation</strong>: your requests, the replies and the work in between. New lines appear as the session works.</li>
+  <li><strong>Everything</strong>: your last request and the whole reply.</li>
+  <li><strong>Requests only</strong>: every request in this session, newest first.</li>
+</ul>
+
+<figure class="shot "><a href="../assets/img/g-chat-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-chat-en.webp" width="1600" height="1220" alt="A session open on the Conversation tab: requests, replies, a grouped line of four tool calls, a file change and the input line at the bottom." loading="lazy" decoding="async"></a><figcaption>A working session: action buttons at the top, the conversation in the middle and the input line below.</figcaption></figure>
+
+<p>The <strong>Session ▾</strong> button opens a panel over the conversation with all of the session's numbers, <strong>Continue in a new session</strong>, <strong>Mute this session</strong> and <strong>Prompt cache</strong>. Press <kbd>Esc</kbd> to close it.</p>
+
+<h3 id="reading">Reading the conversation<a class="anchor" href="#reading" aria-label="Link to this section">#</a></h3>
+
+<ul>
+  <li>Three or more tool calls in a row fold into one line, such as <em>4 tool calls · Grep · Read · Edit · Bash</em>. Click it to expand.</li>
+  <li>Scroll up and earlier turns load by themselves. Ezer follows new lines only while you are at the bottom.</li>
+  <li>When Claude Code edits a file, the line shows the change, for example <em>validate.ts +2 −1</em>. Click it to see the diff.</li>
+</ul>
+
+<div class="callout limit"><span class="c-label">Limits</span>A diff appears only when Claude Code recorded one. Changes made by terminal commands or sub-agents have none.</div>
+
+<h3 id="open-files">Open files and addresses<a class="anchor" href="#open-files" aria-label="Link to this section">#</a></h3>
+
+<p>Hold <kbd>Ctrl</kbd> and click a highlighted file name or path to open it in your IDE (<a href="settings.html#ide">Settings → IDE</a>). A web address opens in your browser. Ezer opens only <code>http</code> and <code>https</code> addresses and files that exist on your PC. A program (<code>.exe</code>, <code>.msi</code> and similar) is never opened directly: a small menu shows its full path and offers <strong>Run</strong> or <strong>Open parent folder</strong>.</p>
+
+<h2 id="send">Send a request<a class="anchor" href="#send" aria-label="Link to this section">#</a></h2>
+
+<p>Type in the input line and press <kbd>Enter</kbd>; <kbd>Shift</kbd> + <kbd>Enter</kbd> adds a line. Ezer types your text into that session's Claude Code, as if you had typed it in the terminal. You can switch this off in <strong>Settings → Requests → Send requests from the app</strong>.</p>
+
+<div class="callout warn"><span class="c-label">Heads-up</span>Requests use tokens. Claude Code handles them exactly as if you had typed them, so they count against your plan.</div>
+
+<h3 id="send-rules">When Ezer does not send<a class="anchor" href="#send-rules" aria-label="Link to this section">#</a></h3>
+
+<ul>
+  <li><strong>The session waits for your answer.</strong> The input line is replaced by the buttons <strong>1</strong>, <strong>2</strong>, <strong>3</strong>, <strong>Enter (default)</strong> and <strong>Esc (cancel)</strong>, which send the option shown in the terminal. Read the question first.</li>
+  <li><strong>The text starts with <code>/</code> or <code>!</code></strong> in a session that runs in an outside terminal. Type it in that terminal. Sessions inside Ezer accept both.</li>
+  <li><strong>The session does not run in a terminal on this PC</strong>, such as a background task.</li>
+</ul>
+
+<figure class="shot "><a href="../assets/img/g-answer-bar-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-answer-bar-en.webp" width="1385" height="130" alt="The answer bar of a session that needs you: buttons 1, 2, 3, Enter (default) and Esc (cancel) with the hint that this sends the option number shown in the terminal." loading="lazy" decoding="async"></a><figcaption>The answer bar replaces the input line when a session needs you.</figcaption></figure>
+
+<p>After sending, Ezer watches the conversation. It shows <em>Delivered</em> when the request arrives, or tells you it could not confirm delivery after 15 seconds.</p>
+
+<h3 id="queue-stop">Queue or stop<a class="anchor" href="#queue-stop" aria-label="Link to this section">#</a></h3>
+
+<p>While a session works, you can still write the next request and press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> (<kbd>Enter</kbd> works too) to send it. Claude Code queues it and handles it after the next step or when the work is done.</p>
+
+<p>To stop the work, press <strong>Stop (Shift+Esc)</strong> or <kbd>Shift</kbd> + <kbd>Esc</kbd>. This sends one <kbd>Esc</kbd>, Claude Code's own interrupt key, to the terminal. A queued request is handled next.</p>
+
+<h3 id="multi">Several requests and pictures<a class="anchor" href="#multi" aria-label="Link to this section">#</a></h3>
+
+<p>The <strong>+</strong> button adds more request fields, up to 8. Ezer merges them into one message in the style you choose and shows <em>This is how it will be sent</em> first. Your wording is never changed. To attach pictures, press the paperclip, drag them in or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd>: PNG, JPG, GIF or WebP, up to 5 pictures of 20 MB each.</p>
+
+<figure class="shot "><a href="../assets/img/g-draft-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-draft-en.webp" width="1385" height="275" alt="Three request fields above the Send button, two picture previews and the style buttons Connected sentence, Numbered list, Bullet list, Square list and Dash list." loading="lazy" decoding="async"></a><figcaption>Three requests merged into one message.</figcaption></figure>
+
+<h3 id="suggestion">Suggested next request<a class="anchor" href="#suggestion" aria-label="Link to this section">#</a></h3>
+
+<p>When a session is idle and its screen is open, Ezer shows Claude Code's suggested next request in the empty input line. Press <kbd>→</kbd> to fill it in. It is never sent automatically.</p>
+
+<figure class="shot "><a href="../assets/img/g-suggestion-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-suggestion-en.webp" width="1385" height="90" alt="The input line of an idle session showing the suggestion &quot;Run the tests again&quot; and the hint to press the right arrow to fill it in." loading="lazy" decoding="async"></a><figcaption>A suggestion in the input line.</figcaption></figure>
+
+<h2 id="change">Clear, end, model and effort<a class="anchor" href="#change" aria-label="Link to this section">#</a></h2>
+
+<p>These buttons run Claude Code's own commands in that session. They are available only while the session is idle, and Ezer checks the terminal's input line before it presses <kbd>Enter</kbd>. If it cannot confirm the line, it does nothing and says why.</p>
+
+<ul>
+  <li><strong>Clear</strong> runs <code>/clear</code> and follows the session into its new, empty conversation. You can reopen the old one from <a href="create.html#history">Tab history</a>.</li>
+  <li><strong>End</strong> runs <code>/exit</code>. Press it twice (<em>Click again to end</em>). Ezer never kills the process.</li>
+  <li><strong>Model · Effort</strong> sets the model (<code>/model</code>) and the thinking level (<code>/effort</code>), from the next request on.</li>
+</ul>
+
+<div class="callout warn"><span class="c-label">Heads-up</span>A new model starts a new prompt cache, so the next request reads the whole context again and uses more tokens. Ezer says so before you choose. The choice is also saved as Claude Code's default for new sessions, except effort <em>max</em>, which applies to this session only.</div>
+
+<p>To close the IDE's terminal tab when a session ends, turn on <strong>Settings → IDE → Close the IDE terminal when a session ends</strong> (off by default).</p>
+
+<h2 id="menu">Session menu<a class="anchor" href="#menu" aria-label="Link to this section">#</a></h2>
+
+<p>The <strong>⋯</strong> button on a card, and a right-click on a session in the sidebar, open one menu: new session in this folder, fork into a new session, clear, model and effort, end, and open the folder. It follows the same rules as the buttons above. An item that is not possible right now is greyed out, with the reason beneath it.</p>
+
+<h2 id="terminal">Go to terminal<a class="anchor" href="#terminal" aria-label="Link to this section">#</a></h2>
+
+<p>For a session in a terminal or IDE, <strong>Go to terminal</strong> brings the window that hosts it to the front. It works per window, not per tab.</p>
+
+    </div>
+    <nav class="pager" aria-label="User guide"><a class="prev" href="screens.html" rel="prev"><small>Previous</small>← Reading the screens</a><a class="next" href="time.html" rel="next"><small>Next</small>Time left, usage and cache →</a></nav>
+    <p class="updated">Screens show sample data.</p>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#open">Open a session</a></li><li class="l3"><a href="#reading">Reading the conversation</a></li><li class="l3"><a href="#open-files">Open files and addresses</a></li><li class="l2"><a href="#send">Send a request</a></li><li class="l3"><a href="#send-rules">When Ezer does not send</a></li><li class="l3"><a href="#queue-stop">Queue or stop</a></li><li class="l3"><a href="#multi">Several requests and pictures</a></li><li class="l3"><a href="#suggestion">Suggested next request</a></li><li class="l2"><a href="#change">Clear, end, model and effort</a></li><li class="l2"><a href="#menu">Session menu</a></li><li class="l2"><a href="#terminal">Go to terminal</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h2>Ezer</h2>
+      <p>Ezer is made by Edenova Games.</p>
+      <p>Ezer is an unofficial tool and is not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.</p>
+    </div>
+    <div>
+      <h2>Guide</h2>
+      <ul><li><a href="index.html">Guide home</a></li><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html">Time left, usage and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:edenovagames@gmail.com">edenovagames@gmail.com</a></li>
+        <li><a href="https://discord.gg/8FfDSK63Q" target="_blank" rel="noopener noreferrer">Discord community</a></li>
+        <li><a href="../../index.html">Studio home</a></li>
+        <li><a href="../../portfolio.html">Portfolio</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<script src="../assets/search-en.js?v=1"></script>
+<script src="../assets/ezer.js?v=1" defer></script>
+</body>
+</html>

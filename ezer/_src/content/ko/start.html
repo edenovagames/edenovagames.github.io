@@ -1,0 +1,56 @@
+<!--title: 시작하기-->
+<!--summary: 필요한 것, 설치, 첫 실행, 데이터 경로.-->
+<!--intro: Ezer를 설치하고 실행해, 세션이 보이는지 확인합니다.-->
+
+<h2 id="requirements">필요한 것</h2>
+
+<ul>
+  <li>64비트 Windows 10 또는 11. .NET을 따로 설치하지 않아도 됩니다.</li>
+  <li>같은 PC에 설치해서 쓰는 Claude Code. Ezer는 Claude Code가 그 PC에 저장한 파일을 읽습니다. Claude Code는 Ezer에 들어 있지 않습니다.</li>
+</ul>
+
+<p>터미널, IDE 터미널, Ezer 안에서 시작한 세션이 모두 보입니다. 클라우드 세션은 보이지 않습니다. Ezer에는 계정이 없고, Claude 로그인 정보를 요구하지 않습니다.</p>
+
+<h2 id="install">설치</h2>
+
+<p>Ezer는 설치 파일과 휴대용 zip 두 가지입니다. 설치 파일은 사용자 폴더에 설치하므로 관리자 권한이 필요 없습니다. 새 설치 파일을 실행하면 설정을 유지한 채 그 자리에서 업데이트합니다. 휴대용 zip은 아무 폴더에서나 <code>Ezer.exe</code>로 실행합니다.</p>
+
+<h2 id="first-run">첫 실행</h2>
+
+<ol class="steps">
+  <li>시작 메뉴에서 Ezer를 실행합니다.</li>
+  <li>주 창에 찾은 세션이 나열됩니다. 실행 중인 세션이 없으면 <em>실행 중인 세션이 없습니다</em>라고 표시됩니다.</li>
+  <li>아무 터미널에서 Claude Code를 시작합니다. 몇 초 안에 카드가 나타납니다.</li>
+</ol>
+
+{{shot:g-sessions|응답이 필요한 세션 배너와 세션 카드 네 장이 보이는 Ezer 주 창.|주 창. 이 가이드의 화면은 예시 데이터입니다.}}
+
+<p>언어는 <strong>설정 → 화면</strong>에서 고릅니다.</p>
+
+<h3 id="tray">창 닫기</h3>
+
+<p>창의 <strong>X</strong>는 Ezer를 시스템 트레이로 보냅니다. Ezer는 계속 세션을 지켜보고 알림을 보여 줍니다. 트레이 아이콘을 누르거나 Ezer를 다시 실행하면 창이 돌아오며, 두 번째 창은 열리지 않습니다. 완전히 끝내려면 트레이 메뉴의 <strong>종료</strong>를 누릅니다.</p>
+
+<h2 id="data-folder">데이터 경로</h2>
+
+<p>Ezer는 Claude Code의 데이터 폴더(<code>.claude</code>)를 다음 순서로 찾습니다.</p>
+
+<ol>
+  <li><strong>설정 → 데이터 경로</strong>에서 직접 고른 폴더.</li>
+  <li><code>CLAUDE_CONFIG_DIR</code> 환경 변수.</li>
+  <li>사용자 프로필의 <code>.claude</code> 폴더.</li>
+</ol>
+
+{{shot:g-settings-data|찾은 폴더, 세션 3개와 대화 기록 128개 확인 결과, 입력한 경로 사용·선택·자동으로 찾기·WSL에서 찾기 단추가 있는 설정의 데이터 경로 화면.|설정 → 데이터 경로. 경로는 예시입니다.|mid}}
+
+<p>"세션 3개 · 대화 기록 128개" 같은 초록색 줄이 보이면 폴더가 맞습니다. 세션이 보이지 않으면 이 화면부터 확인합니다.</p>
+
+<h3 id="wsl">WSL의 Claude Code</h3>
+
+<p>Claude Code를 WSL 배포판에서 쓰면 <strong>WSL에서 찾기</strong>를 누르고 그 배포판의 <code>.claude</code> 폴더를 고릅니다. Ezer를 쓰는 동안 그 배포판을 켜 두어야 합니다.</p>
+
+{{limit}}네트워크 폴더와 WSL 폴더에서는 최근 12시간 안에 바뀐 세션만 보입니다.{{/limit}}
+
+<h2 id="uninstall">제거</h2>
+
+<p>Windows <strong>설정 → 앱</strong>에서 제거합니다. 다시 설치할 예정이면 <strong>설정도 함께 지우기</strong>를 선택하지 않습니다. 제거해도 Claude Code의 세션과 기록은 지워지지 않습니다.</p>

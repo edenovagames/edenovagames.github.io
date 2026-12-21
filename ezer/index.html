@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../lang.js?v=1" data-ko="ko/index.html"></script>
+  <script>document.documentElement.className+=' js'</script>
+  <meta name="theme-color" content="#0e1013">
+  <title>Ezer: every session, at a glance</title>
+  <meta name="description" content="Ezer is a Windows app that shows your Claude Code sessions in one place: what is working, what needs you, how long it will take and your weekly usage.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Ezer">
+  <meta property="og:title" content="Ezer: every session, at a glance">
+  <meta property="og:description" content="Ezer is a Windows app that shows your Claude Code sessions in one place: what is working, what needs you, how long it will take and your weekly usage.">
+  <meta property="og:image" content="https://edenovagames.github.io/ezer/assets/og-ezer-en.png">
+  <meta property="og:url" content="https://edenovagames.github.io/ezer/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://edenovagames.github.io/ezer/">
+  <link rel="alternate" hreflang="ko" href="https://edenovagames.github.io/ezer/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://edenovagames.github.io/ezer/">
+  <link rel="icon" href="assets/ezer-favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/ezer-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/ezer-favicon-16.png">
+  <link rel="apple-touch-icon" href="assets/ezer-apple-touch.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="assets/ezer.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="studio-bar">
+  <a class="studio-link" href="../index.html" aria-label="Edenova Games home"><img src="assets/edenova-logo.png" width="50" height="20" alt="Edenova Games"></a>
+  <div class="right"><a class="portfolio-link" href="../portfolio.html">Portfolio</a><a class="lang" href="ko/index.html?lang=ko" hreflang="ko" lang="ko">한국어</a></div>
+</div>
+<header class="lnav" id="top">
+  <a class="wordmark" href="index.html" aria-label="Ezer"><img src="assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
+  <nav class="lnav-links" aria-label="Ezer">
+    <a href="#overview" data-section="overview">Overview</a><a href="#highlights" data-section="highlights">Highlights</a><a href="#features" data-section="features">Features</a><a href="#privacy" data-section="privacy">Privacy</a><a href="#guide" data-section="guide">Guide</a>
+  </nav>
+  <a class="btn primary" href="guide/index.html">Read the guide</a>
+</header>
+<main id="main">
+<section class="hero" id="overview">
+  <p class="soon rise">Windows · Coming soon</p>
+  <h1 class="rise d1">Every session, at a glance.</h1>
+  <p class="lead rise d2">See what each Claude Code session is doing, which one needs you, and how long it will take.</p>
+  <div class="cta-row rise d2">
+    <a class="btn primary pill" href="guide/index.html">Read the guide</a>
+    <a class="btn ghost pill" href="https://discord.gg/8FfDSK63Q" target="_blank" rel="noopener noreferrer">Get news on Discord</a>
+  </div>
+  <div class="hero-stage rise d3">
+    <div class="hero-shot"><img src="assets/img/hero-en.webp" width="2000" height="1288" alt="The Ezer window in the dark theme, with a banner for the session that needs you and session cards." id="hero-shot" fetchpriority="high"></div>
+    <div class="shot-switch" role="group" aria-label="Theme" hidden>
+      <button type="button" aria-pressed="true" data-src="assets/img/hero-en.webp" data-alt="The Ezer window in the dark theme, with a banner for the session that needs you and session cards.">Dark</button>
+      <button type="button" aria-pressed="false" data-src="assets/img/hero-light-en.webp" data-alt="The Ezer window in the light theme, with a banner for the session that needs you and session cards.">Light</button>
+    </div>
+  </div>
+</section>
+
+<section class="highlights" id="highlights" aria-labelledby="hl-title">
+  <div class="head">
+    <h2 class="section-title reveal" id="hl-title">Highlights.</h2>
+    <div class="hl-ctl">
+      <button type="button" class="hl-prev" aria-label="Previous">‹</button>
+      <button type="button" class="hl-next" aria-label="Next">›</button>
+    </div>
+  </div>
+  <ul class="hl-scroller" tabindex="0" aria-label="Highlights">
+    <li class="hl-card"><h3>Your turn comes first.</h3><div class="pic"><img src="assets/img/hl-turn-en.webp" width="1200" height="960" alt="The banner and pop-up for a session that needs you." loading="lazy" decoding="async"></div></li>
+    <li class="hl-card"><h3>Time left, as a range.</h3><div class="pic"><img src="assets/img/hl-eta-en.webp" width="960" height="768" alt="About 9 minutes left of about 30, with a range bar." loading="lazy" decoding="async"></div></li>
+    <li class="hl-card"><h3>Reply without switching windows.</h3><div class="pic"><img src="assets/img/hl-reply-en.webp" width="1200" height="960" alt="A conversation with tool calls above the input line with Stop and Send buttons." loading="lazy" decoding="async"></div></li>
+    <li class="hl-card"><h3>Usage and cache, side by side.</h3><div class="pic"><img src="assets/img/hl-usage-en.webp" width="1200" height="960" alt="This week&#x27;s limit at 48.5 percent and a warm cache with 12 minutes left." loading="lazy" decoding="async"></div></li>
+    <li class="hl-card"><h3>Your projects, mapped.</h3><div class="pic"><img src="assets/img/hl-map-en.webp" width="1200" height="960" alt="The session map, with sessions branching from a project." loading="lazy" decoding="async"></div></li>
+  </ul>
+</section>
+
+<div id="features">
+<section class="chap dark split">
+  <div class="head reveal">
+    <h2>Four states, clearly shown.</h2>
+    <p class="sub">Working, needs you, done, idle.</p>
+    <p class="text">Each session's orb shows its state through color and motion, with the state named beside it. Keep the mini window on top to watch while you work.</p>
+    <div class="orb-legend"><div><span class="orb working s-sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5v11l9-5.5z"/></svg></span><span>Working</span></div><div><span class="orb calling s-sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9H11l-4 3.5v-3.5H5z"/></svg></span><span>Needs you</span></div><div><span class="orb done s-sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></span><span>Done</span></div><div><span class="orb idle s-sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11"/></svg></span><span>Idle</span></div></div>
+    <a class="more" href="guide/screens.html">Reading the screens</a>
+  </div>
+  <div class="stage reveal"><figure class="frame mini"><img src="assets/img/ft-mini-en.webp" width="600" height="703" alt="The mini window, listing five sessions with their states." loading="lazy" decoding="async"></figure></div>
+</section>
+
+<section class="chap">
+  <div class="head reveal">
+    <h2>Your turn, first.</h2>
+    <p class="sub">Never miss a question.</p>
+    <p class="text">When a session needs an answer, a banner and a pop-up point to it, and you can reply with a number or Enter. A finished reply stays marked until you have seen it.</p>
+    <a class="more" href="guide/screens.html#my-turn">How alerts work</a>
+  </div>
+  <div class="stage reveal"><figure class="frame"><img src="assets/img/ft-answer-en.webp" width="1600" height="620" alt="The banner for a session that needs you, the 1, 2, 3, Enter and Esc answer buttons, and the pop-up." loading="lazy" decoding="async"></figure></div>
+</section>
+
+<section class="chap dark split flip">
+  <div class="head reveal">
+    <h2>Time left, as a range.</h2>
+    <p class="sub">The estimate and the likely range.</p>
+    <p class="text">The big number counts from now. Below it are the estimate for the whole task and a bar with the likely range. It is an estimate, and real times can vary a lot.</p>
+    <a class="more" href="guide/time.html">Reading the estimate</a>
+  </div>
+  <div class="stage reveal"><figure class="frame plain"><img src="assets/img/ft-eta-en.webp" width="1200" height="262" alt="This request 21m 30s, about 9 minutes left, session open 2h 23m." loading="lazy" decoding="async"></figure></div>
+</section>
+
+<section class="chap">
+  <div class="head reveal">
+    <h2>Reply from here.</h2>
+    <p class="sub">Send, queue or stop.</p>
+    <p class="text">Write the next request in Ezer and it goes to that session's Claude Code. Requests sent while it works are queued, and you can stop the current work. You can also fill in Claude Code's suggestion for the next request.</p>
+    <a class="more" href="guide/session.html">Working in a session</a>
+  </div>
+  <div class="stage reveal"><figure class="frame"><img src="assets/img/ft-reply-en.webp" width="1600" height="902" alt="A session conversation with tool calls, a file change and the input line with Stop and Send buttons." loading="lazy" decoding="async"></figure></div>
+</section>
+
+<section class="chap dark">
+  <div class="head reveal">
+    <h2>Usage and cache, in view.</h2>
+    <p class="sub">See how much of your weekly limit you have used.</p>
+    <p class="text">Check the weekly limit, the last 30 days and what used your allowance. Session cards show the cache state, so you can follow up before it goes cold and avoid reading the whole context again.</p>
+    <a class="more" href="guide/time.html#usage">Usage and cache</a>
+  </div>
+  <div class="stage reveal"><figure class="frame"><img src="assets/img/ft-usage-en.webp" width="1600" height="778" alt="The Usage screen: weekly limit at 48.5 percent and a chart of the last 30 days." loading="lazy" decoding="async"></figure></div>
+</section>
+
+<section class="chap">
+  <div class="head reveal">
+    <h2>One session to many.</h2>
+    <p class="sub">Map, tasks and history.</p>
+    <p class="text">The session map shows how projects, sessions, sub-agents and background tasks relate. In Tab history, pick past sessions and reopen them inside Ezer.</p>
+    <a class="more" href="guide/create.html">New sessions, map and history</a>
+  </div>
+  <div class="stage reveal"><figure class="frame"><img src="assets/img/ft-map-en.webp" width="1600" height="740" alt="The session map: a project with its sessions, sub-agents and background tasks." loading="lazy" decoding="async"></figure></div>
+</section>
+</div>
+
+<section class="chap dark" id="privacy">
+  <div class="head reveal">
+    <span class="big-stat" aria-hidden="true">0</span>
+    <h2>Tokens used to monitor your sessions</h2>
+    <p class="sub">Ezer reads files. It does not call a model.</p>
+  </div>
+  <ul class="facts reveal">
+    <li><b>Stays on your PC.</b>Ezer does not send your session content anywhere.</li>
+    <li><b>Tokens in two cases only.</b>Requests you send and the cache keep-alive (off by default) use tokens.</li>
+    <li><b>No tracking.</b>No analytics and no ads in the app.</li>
+  </ul>
+  <p class="reveal" style="margin-top:28px"><a class="more" href="guide/privacy.html">Privacy and tokens</a></p>
+</section>
+
+<section class="door" id="guide">
+  <h2 class="section-title reveal">The guide.</h2>
+  <div class="door-links reveal"><a href="guide/start.html"><b>01</b>Getting started</a><a href="guide/screens.html"><b>02</b>Reading the screens</a><a href="guide/session.html"><b>03</b>Working in a session</a><a href="guide/time.html"><b>04</b>Time left, usage and cache</a><a href="guide/create.html"><b>05</b>New sessions, map and history</a><a href="guide/settings.html"><b>06</b>Settings, IDE and themes</a><a href="guide/privacy.html"><b>07</b>Privacy and tokens</a><a href="guide/help.html"><b>08</b>Troubleshooting and FAQ</a></div>
+  <div class="cta-row reveal"><a class="btn primary pill" href="guide/index.html">Read the guide</a></div>
+  <p class="contact reveal"><span>Questions or news:</span><a href="https://discord.gg/8FfDSK63Q" target="_blank" rel="noopener noreferrer">Discord</a><a href="mailto:edenovagames@gmail.com">edenovagames@gmail.com</a></p>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h2>Ezer</h2>
+      <p>Ezer is made by Edenova Games.</p>
+      <p>Ezer is an unofficial tool and is not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.</p>
+    </div>
+    <div>
+      <h2>Guide</h2>
+      <ul><li><a href="guide/index.html">Guide home</a></li><li><a href="guide/start.html">Getting started</a></li><li><a href="guide/screens.html">Reading the screens</a></li><li><a href="guide/session.html">Working in a session</a></li><li><a href="guide/time.html">Time left, usage and cache</a></li><li><a href="guide/create.html">New sessions, map and history</a></li><li><a href="guide/settings.html">Settings, IDE and themes</a></li><li><a href="guide/privacy.html">Privacy and tokens</a></li><li><a href="guide/help.html">Troubleshooting and FAQ</a></li></ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:edenovagames@gmail.com">edenovagames@gmail.com</a></li>
+        <li><a href="https://discord.gg/8FfDSK63Q" target="_blank" rel="noopener noreferrer">Discord community</a></li>
+        <li><a href="../index.html">Studio home</a></li>
+        <li><a href="../portfolio.html">Portfolio</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<script src="assets/ezer.js?v=1" defer></script>
+</body>
+</html>

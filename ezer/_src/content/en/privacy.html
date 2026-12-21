@@ -1,0 +1,52 @@
+<!--title: Privacy and tokens-->
+<!--summary: What Ezer reads, where tokens can be used, where the internet is used and what is stored.-->
+<!--intro: Ezer reads files that Claude Code already saved on your PC. It does not call a model by itself.-->
+
+<h2 id="reads">What Ezer reads</h2>
+
+<ul>
+  <li><strong>Claude Code's data folder</strong> (usually <code>.claude</code>): session files, background task files and conversation records. Everything on screen comes from these. Ezer only reads this folder.</li>
+  <li><strong><code>.claude.json</code></strong>: read only for the weekly usage percentage. Ezer takes that one entry and does not show, save or send the rest.</li>
+  <li>The sign-in token file (<code>.credentials.json</code>) and any <code>*.key</code> file are never opened.</li>
+  <li>The install folders of IDEs (to read a version) and the process list (to find where a session runs).</li>
+</ul>
+
+<h2 id="tokens">Where tokens can be used</h2>
+
+{{table:cmp}}
+<thead><tr><th>What</th><th>Uses tokens?</th></tr></thead>
+<tbody>
+<tr><td>Watching and showing sessions, time left, usage screens</td><td><strong>No.</strong> Files are only read.</td></tr>
+<tr><td>Refreshing the weekly number</td><td><strong>No model call.</strong> It runs Claude Code's <code>/usage</code>. Ezer checks every time, and switches the refresh off if any token or cost ever shows up.</td></tr>
+<tr><td>Requests you send from Ezer, a handoff summary, a request to many sessions</td><td><strong>Yes.</strong> Claude Code handles them as if you had typed them. They run only when you press the button.</td></tr>
+<tr><td>Cache keep-alive</td><td><strong>Yes.</strong> Off by default, and it asks for your consent first.</td></tr>
+</tbody>
+{{/table}}
+
+<h2 id="internet">Where the internet is used</h2>
+
+<p>Ezer does not send the content of your sessions off your PC. The internet is used in cases such as the following; the privacy policy under <strong>Settings → About</strong> has the details.</p>
+
+<ul>
+  <li><strong>Claude Code</strong>, which contacts Anthropic whenever it runs, including the usage refresh and the cache keep-alive.</li>
+  <li><strong>Windows Package Manager (winget)</strong>, only when you look up, install or update an IDE.</li>
+  <li><strong>An update check</strong>, at most once a day, which sends nothing that identifies you or your PC. It installs only when you press the button, after checking the signature and hash. You can switch it off in <strong>Settings → About</strong>.</li>
+</ul>
+
+<p>The app has no analytics, no ads and no tracking.</p>
+
+<h2 id="stores">What Ezer stores</h2>
+
+<p>Everything stays on your PC, in <code>%APPDATA%\Ezer</code>: settings, your reply confirmations, the last computed usage, recent folders, the map layout, request styles, picture attachments (deleted after 3 days), handoff notes (30 days) and the list of in-app sessions to reopen. The first request of a new session and the text of terminal screens are not stored. Deleting the folder resets Ezer and does not touch Claude Code.</p>
+
+<h2 id="does">What Ezer does on your PC</h2>
+
+<p>You send requests and open files and addresses yourself. Notifications, usage refreshes, reopening in-app sessions and the cache keep-alive (if you turn it on) run automatically according to your settings.</p>
+
+<p>Ezer does not approve permissions for you, does not answer a question without you pressing a button, and does not stop or kill your terminals.</p>
+
+<h2 id="website">This website</h2>
+
+<p>This site has no analytics or tracking. English pages load fonts from Google Fonts, and Korean pages from the Pretendard CDN. The site may ask a public service which country you are in to choose the first language; the language links on every page change it.</p>
+
+{{note}}Ezer is an unofficial tool and is not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic.{{/note}}

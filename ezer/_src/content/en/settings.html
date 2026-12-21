@@ -1,0 +1,77 @@
+<!--title: Settings, IDE and themes-->
+<!--summary: The settings tabs, IDE choice, theme presets and keyboard shortcuts.-->
+<!--intro: Where to change how Ezer looks, alerts you and works with your IDE.-->
+
+<h2 id="tabs">Settings tabs</h2>
+
+{{table:cmp}}
+<thead><tr><th>Tab</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><strong>Display</strong></td><td>Language, theme (<em>Match Windows</em>, <em>Light</em>, <em>Dark</em>), theme preset, text size, and when a session counts as dormant.</td></tr>
+<tr><td><strong>Alerts</strong></td><td>Which notifications you get, the notification sound and quiet hours.</td></tr>
+<tr><td><strong>Usage &amp; cache</strong></td><td>Automatic refresh of the weekly number and the <a href="time.html#keepalive">cache keep-alive</a>.</td></tr>
+<tr><td><strong>Requests</strong></td><td>Sending requests from the app, <a href="create.html#keep">reopening and keeping in-app sessions</a>, default model and effort, how several requests are merged, and the handoff text.</td></tr>
+<tr><td><strong>IDE</strong></td><td>Choosing, installing and updating an IDE.</td></tr>
+<tr><td><strong>Data folder</strong></td><td>Where Ezer reads Claude Code's files. See <a href="start.html#data-folder">Data folder</a>.</td></tr>
+<tr><td><strong>About</strong></td><td>Version, contact, privacy policy, terms and open-source licenses.</td></tr>
+</tbody>
+{{/table}}
+
+{{shot:g-settings-general|The Display page of Settings with language, theme, theme preset, text size and the dormant setting.|Settings → Display.|mid}}
+
+<h3 id="alerts">Alerts</h3>
+
+<p>Each alert is <em>On</em> or <em>Off</em>: a session needs your answer, a session seems stuck, weekly usage passes 80% and 90%, and an idle session's cache is about to expire (off by default). <strong>Notification sound</strong> plays a soft water-drop sound with each pop-up, and <strong>Preview</strong> lets you hear it. <strong>Quiet hours</strong> skip notifications between two times, even across midnight. Switch every pop-up off with <strong>Show notifications</strong> in the tray menu.</p>
+
+<h2 id="ide">IDE</h2>
+
+<p>Choose the IDE you use in <strong>Settings → IDE</strong>. Ezer then opens files in it when you <kbd>Ctrl</kbd> + click a file name in a conversation, and can close its terminal tab when a session ends. If you never chose one, Ezer uses the one that is running.</p>
+
+{{shot:g-settings-ide|The IDE page of Settings with cards for Rider, Visual Studio and VS Code, each showing its installed version and buttons to use, install or update it.|Settings → IDE.|mid}}
+
+<ul>
+  <li><strong>Use this IDE</strong> selects it. The card shows the installed and the latest version.</li>
+  <li><strong>Install</strong> and <strong>Update</strong> hand the job to Windows Package Manager (winget), which downloads the publisher's installer and checks its hash. Press twice to start.</li>
+</ul>
+
+{{limit}}Visual Studio does not jump to a line number when it opens a file.{{/limit}}
+
+<h2 id="presets">Themes</h2>
+
+<p>Choose <strong>Match Windows</strong>, <strong>Light</strong> or <strong>Dark</strong>, and set the text size to 100%, 115% or 130%. <kbd>Ctrl</kbd> + <kbd>+</kbd>, <kbd>Ctrl</kbd> + <kbd>−</kbd>, <kbd>Ctrl</kbd> + <kbd>0</kbd> and <kbd>Ctrl</kbd> + wheel change it quickly.</p>
+
+<p>A <strong>theme preset</strong> changes colors, font, shapes and background art together, and adds a small mascot to the top of the main window. State colors follow the preset, so always read the state word. Hangar, Cyber, Hacker and Steam are dark; while one is active, the Light and Dark choice is locked and your own choice is remembered.</p>
+
+<div class="preset-grid">
+{{shot:preset-malang|The Jelly preset: soft pink cards and a jelly mascot.|Jelly|preset}}
+{{shot:preset-acorn|The Acorn preset: a hand-drawn picture-book look with an acorn mascot.|Acorn|preset}}
+{{shot:preset-hangar|The Hangar preset: a dark maintenance-bay look with a robot mascot.|Hangar|preset}}
+{{shot:preset-quest|The Quest preset: a game-menu look with a sprite mascot.|Quest|preset}}
+{{shot:preset-cyber|The Cyber preset: dark neon with a terminal-robot mascot.|Cyber|preset}}
+{{shot:preset-hacker|The Hacker preset: green phosphor on black with a cat mascot.|Hacker|preset}}
+{{shot:preset-steam|The Steam preset: dark brass and copper with a boiler-robot mascot.|Steam|preset}}
+</div>
+
+<h2 id="shortcuts">Keyboard shortcuts</h2>
+
+{{table:cmp}}
+<thead><tr><th>Keys</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>Fold or unfold the sidebar</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd></td><td>New session</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd></td><td>Session map</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd></td><td>Command palette (sessions inside Ezer)</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>−</kbd> / <kbd>0</kbd></td><td>Text size</td></tr>
+<tr><td><kbd>Enter</kbd> / <kbd>Shift</kbd> + <kbd>Enter</kbd></td><td>Send / new line</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td><td>Send (queued while a session works)</td></tr>
+<tr><td><kbd>Shift</kbd> + <kbd>Esc</kbd></td><td>Stop the work</td></tr>
+<tr><td><kbd>→</kbd></td><td>Fill in the suggested next request</td></tr>
+<tr><td><kbd>Ctrl</kbd> + click</td><td>Open a file in your IDE or an address in your browser</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Close a panel or go back</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>Search in Tab history and on the map</td></tr>
+</tbody>
+{{/table}}
+
+<h2 id="tray-menu">Tray menu</h2>
+
+<p>The tray icon's menu has <strong>Open</strong>, <strong>Open in mini mode</strong>, <strong>Show notifications</strong>, <strong>Test notification</strong> and <strong>Exit</strong>.</p>

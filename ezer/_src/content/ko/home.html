@@ -1,0 +1,118 @@
+<!--desc: Ezer는 Claude Code 세션을 한 화면에 보여 주는 Windows 앱입니다. 작업 중인 세션, 내 응답이 필요한 세션, 남은 시간, 주간 사용량을 확인합니다.-->
+<section class="hero" id="overview">
+  <p class="soon rise">Windows · 출시 예정</p>
+  <h1 class="rise d1">모든 세션을 한눈에.</h1>
+  <p class="lead rise d2">Claude Code 세션의 진행 상황과 응답 대기, 남은 시간을 한 창에서 확인합니다.</p>
+  <div class="cta-row rise d2">
+    <a class="btn primary pill" href="{{guide}}">가이드 보기</a>
+    <a class="btn ghost pill" href="{{discord}}" target="_blank" rel="noopener noreferrer">Discord에서 소식 받기</a>
+  </div>
+  <div class="hero-stage rise d3">
+    <div class="hero-shot">{{pic:hero|다크 테마의 Ezer 창. 응답이 필요한 세션 배너와 세션 카드가 보입니다.|eager}}</div>
+    <div class="shot-switch" role="group" aria-label="테마" hidden>
+      <button type="button" aria-pressed="true" data-src="{{src:hero}}" data-alt="다크 테마의 Ezer 창. 응답이 필요한 세션 배너와 세션 카드가 보입니다.">다크</button>
+      <button type="button" aria-pressed="false" data-src="{{src:hero-light}}" data-alt="라이트 테마의 Ezer 창. 응답이 필요한 세션 배너와 세션 카드가 보입니다.">라이트</button>
+    </div>
+  </div>
+</section>
+
+<section class="highlights" id="highlights" aria-labelledby="hl-title">
+  <div class="head">
+    <h2 class="section-title reveal" id="hl-title">하이라이트.</h2>
+    <div class="hl-ctl">
+      <button type="button" class="hl-prev" aria-label="이전">‹</button>
+      <button type="button" class="hl-next" aria-label="다음">›</button>
+    </div>
+  </div>
+  <ul class="hl-scroller" tabindex="0" aria-label="하이라이트">
+    <li class="hl-card"><h3>내 차례를 가장 먼저.</h3><div class="pic">{{pic:hl-turn|응답이 필요한 세션 배너와 알림창.}}</div></li>
+    <li class="hl-card"><h3>남은 시간을 범위로.</h3><div class="pic">{{pic:hl-eta|남은 예상 시간 약 9분, 전체 약 30분과 범위 막대.}}</div></li>
+    <li class="hl-card"><h3>창을 옮기지 않고 답하기.</h3><div class="pic">{{pic:hl-reply|대화와 도구 호출 아래에 중단·보내기 단추가 있는 입력줄.}}</div></li>
+    <li class="hl-card"><h3>사용량과 캐시를 한곳에.</h3><div class="pic">{{pic:hl-usage|이번 주 한도 48.5%와 캐시 유지 12분 남음 표시.}}</div></li>
+    <li class="hl-card"><h3>프로젝트를 지도로.</h3><div class="pic">{{pic:hl-map|프로젝트 아래에 세션이 가지로 이어진 세션 지도.}}</div></li>
+  </ul>
+</section>
+
+<div id="features">
+<section class="chap dark split">
+  <div class="head reveal">
+    <h2>네 가지 상태, 명확하게.</h2>
+    <p class="sub">작업 중, 내 응답 필요, 답변 완료, 대기.</p>
+    <p class="text">세션마다 담긴 물의 색과 움직임이 상태를 알려 주고, 옆에는 상태 이름이 표시됩니다. 미니 창을 항상 위에 두면 일하면서 지켜볼 수 있습니다.</p>
+    <div class="orb-legend"><div>{{orb:working:sm}}<span>작업 중</span></div><div>{{orb:calling:sm}}<span>내 응답 필요</span></div><div>{{orb:done:sm}}<span>답변 완료</span></div><div>{{orb:idle:sm}}<span>대기</span></div></div>
+    <a class="more" href="{{ch:screens}}">화면 읽기</a>
+  </div>
+  <div class="stage reveal"><figure class="frame mini">{{pic:ft-mini|세션 다섯 개와 상태가 보이는 미니 창.}}</figure></div>
+</section>
+
+<section class="chap">
+  <div class="head reveal">
+    <h2>내 차례를 먼저.</h2>
+    <p class="sub">질문을 놓치지 않습니다.</p>
+    <p class="text">세션이 답을 기다리면 배너와 알림창이 그 세션을 알리고, 번호나 Enter로 바로 답할 수 있습니다. 끝난 답변은 확인할 때까지 표시가 남습니다.</p>
+    <a class="more" href="{{ch:screens#my-turn}}">알림 방식</a>
+  </div>
+  <div class="stage reveal"><figure class="frame">{{pic:ft-answer|응답이 필요한 세션 배너, 1·2·3·Enter·Esc 응답 단추, 알림창.}}</figure></div>
+</section>
+
+<section class="chap dark split flip">
+  <div class="head reveal">
+    <h2>남은 시간을 범위로.</h2>
+    <p class="sub">예상 시간과 범위를 함께 봅니다.</p>
+    <p class="text">큰 숫자는 지금부터 남은 시간이고, 아래에는 전체 예상 시간과 범위 막대가 있습니다. 예상값이므로 실제 시간은 작업에 따라 크게 달라질 수 있습니다.</p>
+    <a class="more" href="{{ch:time}}">예상 읽는 법</a>
+  </div>
+  <div class="stage reveal"><figure class="frame plain">{{pic:ft-eta|이번 요청 작업 21분 30초, 남은 예상 시간 약 9분, 세션 활성 시간 2시간 23분.}}</figure></div>
+</section>
+
+<section class="chap">
+  <div class="head reveal">
+    <h2>여기서 바로 답하기.</h2>
+    <p class="sub">보내고, 대기열에 넣고, 멈춥니다.</p>
+    <p class="text">Ezer에 다음 요청을 쓰면 그 세션의 Claude Code로 전달됩니다. 작업 중에 보낸 요청은 대기열에 들어가고, 진행 중인 작업은 중단할 수 있습니다. Claude Code가 제안한 다음 요청은 입력 칸에 채워 쓸 수 있습니다.</p>
+    <a class="more" href="{{ch:session}}">세션 다루기</a>
+  </div>
+  <div class="stage reveal"><figure class="frame">{{pic:ft-reply|도구 호출, 파일 변경, 중단·보내기 단추가 있는 입력줄이 보이는 세션 대화.}}</figure></div>
+</section>
+
+<section class="chap dark">
+  <div class="head reveal">
+    <h2>사용량과 캐시까지.</h2>
+    <p class="sub">이번 주에 얼마나 썼는지 확인합니다.</p>
+    <p class="text">주간 한도와 최근 30일 사용량, 그 내역을 봅니다. 세션 카드에 캐시 상태가 표시되므로, 식기 전에 이어서 요청하면 컨텍스트를 다시 읽는 부담을 줄일 수 있습니다.</p>
+    <a class="more" href="{{ch:time#usage}}">사용량과 캐시</a>
+  </div>
+  <div class="stage reveal"><figure class="frame">{{pic:ft-usage|주간 한도 48.5%와 최근 30일 그래프가 보이는 사용량 화면.}}</figure></div>
+</section>
+
+<section class="chap">
+  <div class="head reveal">
+    <h2>하나에서 여럿으로.</h2>
+    <p class="sub">지도, 작업, 히스토리.</p>
+    <p class="text">세션 지도에서 프로젝트, 세션, 서브에이전트, 백그라운드 작업의 관계를 확인합니다. 탭 히스토리에서는 지난 세션을 골라 Ezer 안에서 다시 엽니다.</p>
+    <a class="more" href="{{ch:create}}">새 세션·지도·히스토리</a>
+  </div>
+  <div class="stage reveal"><figure class="frame">{{pic:ft-map|프로젝트 아래의 세션, 서브에이전트, 백그라운드 작업이 보이는 세션 지도.}}</figure></div>
+</section>
+</div>
+
+<section class="chap dark" id="privacy">
+  <div class="head reveal">
+    <span class="big-stat" aria-hidden="true">0</span>
+    <h2>세션 모니터링에 쓰는 토큰</h2>
+    <p class="sub">Ezer는 파일을 읽을 뿐, 모델을 호출하지 않습니다.</p>
+  </div>
+  <ul class="facts reveal">
+    <li><b>내 PC에 머뭅니다.</b>Ezer는 세션 내용을 어디로도 보내지 않습니다.</li>
+    <li><b>토큰은 두 경우에만.</b>보낸 요청과 캐시 자동 유지(기본 꺼짐)에만 토큰이 사용됩니다.</li>
+    <li><b>추적이 없습니다.</b>앱에는 분석 도구도 광고도 없습니다.</li>
+  </ul>
+  <p class="reveal" style="margin-top:28px"><a class="more" href="{{ch:privacy}}">개인정보와 토큰</a></p>
+</section>
+
+<section class="door" id="guide">
+  <h2 class="section-title reveal">가이드.</h2>
+  <div class="door-links reveal">{{door}}</div>
+  <div class="cta-row reveal"><a class="btn primary pill" href="{{guide}}">가이드 보기</a></div>
+  <p class="contact reveal"><span>문의와 소식:</span><a href="{{discord}}" target="_blank" rel="noopener noreferrer">Discord</a><a href="mailto:{{email}}">{{email}}</a></p>
+</section>

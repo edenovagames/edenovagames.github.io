@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../lang.js?v=1" data-ko="../ko/guide/settings.html"></script>
+  <script>document.documentElement.className+=' js'</script>
+  <meta name="theme-color" content="#0e1013">
+  <title>Settings, IDE and themes — Ezer user guide</title>
+  <meta name="description" content="Where to change how Ezer looks, alerts you and works with your IDE.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Ezer">
+  <meta property="og:title" content="Settings, IDE and themes — Ezer user guide">
+  <meta property="og:description" content="Where to change how Ezer looks, alerts you and works with your IDE.">
+  <meta property="og:image" content="https://edenovagames.github.io/ezer/assets/og-ezer-en.png">
+  <meta property="og:url" content="https://edenovagames.github.io/ezer/guide/settings.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://edenovagames.github.io/ezer/guide/settings.html">
+  <link rel="alternate" hreflang="ko" href="https://edenovagames.github.io/ezer/ko/guide/settings.html">
+  <link rel="alternate" hreflang="x-default" href="https://edenovagames.github.io/ezer/guide/settings.html">
+  <link rel="icon" href="../assets/ezer-favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/ezer-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/ezer-favicon-16.png">
+  <link rel="apple-touch-icon" href="../assets/ezer-apple-touch.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../assets/ezer.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="studio-bar">
+  <a class="studio-link" href="../../index.html" aria-label="Edenova Games home"><img src="../assets/edenova-logo.png" width="50" height="20" alt="Edenova Games"></a>
+  <div class="right"><a class="portfolio-link" href="../../portfolio.html">Portfolio</a><a class="lang" href="../ko/guide/settings.html?lang=ko" hreflang="ko" lang="ko">한국어</a></div>
+</div>
+<header class="lnav" id="top">
+  <a class="wordmark" href="../index.html" aria-label="Ezer"><img src="../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
+  <nav class="lnav-links" aria-label="Ezer">
+    <a href="../index.html#overview">Overview</a><a href="../index.html#highlights">Highlights</a><a href="../index.html#features">Features</a><a href="../index.html#privacy">Privacy</a><a href="index.html" aria-current="page">Guide</a>
+  </nav>
+  <a class="btn primary" href="index.html">Read the guide</a>
+</header>
+<div class="guide">
+  <div class="guide-side">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="guide-nav">Contents</button>
+    <nav class="guide-nav" id="guide-nav" aria-label="User guide">
+      <div class="search" role="search">
+        <label class="visually-hidden" for="guide-search">Search the guide</label>
+        <input id="guide-search" type="search" placeholder="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+        <kbd class="slash" aria-hidden="true">/</kbd>
+        <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+      </div>
+      <h2>Guide</h2>
+      <a class="nav-home" href="index.html">Guide home</a>
+      <ol><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html">Time left, usage and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html" aria-current="page">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ol>
+    </nav>
+  </div>
+  <main class="article" id="main">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html">Ezer</a> / <a href="index.html">Guide</a> / Chapter 6</nav>
+    <h1>Settings, IDE and themes</h1>
+    <p class="intro">Where to change how Ezer looks, alerts you and works with your IDE.</p>
+    <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#tabs">Settings tabs</a></li><li class="l3"><a href="#alerts">Alerts</a></li><li class="l2"><a href="#ide">IDE</a></li><li class="l2"><a href="#presets">Themes</a></li><li class="l2"><a href="#shortcuts">Keyboard shortcuts</a></li><li class="l2"><a href="#tray-menu">Tray menu</a></li></ul></details>
+    <div class="article-body">
+<h2 id="tabs">Settings tabs<a class="anchor" href="#tabs" aria-label="Link to this section">#</a></h2>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table class="cmp"><thead><tr><th>Tab</th><th>What it holds</th></tr></thead>
+<tbody>
+<tr><td><strong>Display</strong></td><td>Language, theme (<em>Match Windows</em>, <em>Light</em>, <em>Dark</em>), theme preset, text size, and when a session counts as dormant.</td></tr>
+<tr><td><strong>Alerts</strong></td><td>Which notifications you get, the notification sound and quiet hours.</td></tr>
+<tr><td><strong>Usage &amp; cache</strong></td><td>Automatic refresh of the weekly number and the <a href="time.html#keepalive">cache keep-alive</a>.</td></tr>
+<tr><td><strong>Requests</strong></td><td>Sending requests from the app, <a href="create.html#keep">reopening and keeping in-app sessions</a>, default model and effort, how several requests are merged, and the handoff text.</td></tr>
+<tr><td><strong>IDE</strong></td><td>Choosing, installing and updating an IDE.</td></tr>
+<tr><td><strong>Data folder</strong></td><td>Where Ezer reads Claude Code's files. See <a href="start.html#data-folder">Data folder</a>.</td></tr>
+<tr><td><strong>About</strong></td><td>Version, contact, privacy policy, terms and open-source licenses.</td></tr>
+</tbody></table></div>
+
+<figure class="shot mid"><a href="../assets/img/g-settings-general-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-settings-general-en.webp" width="1300" height="1255" alt="The Display page of Settings with language, theme, theme preset, text size and the dormant setting." loading="lazy" decoding="async"></a><figcaption>Settings → Display.</figcaption></figure>
+
+<h3 id="alerts">Alerts<a class="anchor" href="#alerts" aria-label="Link to this section">#</a></h3>
+
+<p>Each alert is <em>On</em> or <em>Off</em>: a session needs your answer, a session seems stuck, weekly usage passes 80% and 90%, and an idle session's cache is about to expire (off by default). <strong>Notification sound</strong> plays a soft water-drop sound with each pop-up, and <strong>Preview</strong> lets you hear it. <strong>Quiet hours</strong> skip notifications between two times, even across midnight. Switch every pop-up off with <strong>Show notifications</strong> in the tray menu.</p>
+
+<h2 id="ide">IDE<a class="anchor" href="#ide" aria-label="Link to this section">#</a></h2>
+
+<p>Choose the IDE you use in <strong>Settings → IDE</strong>. Ezer then opens files in it when you <kbd>Ctrl</kbd> + click a file name in a conversation, and can close its terminal tab when a session ends. If you never chose one, Ezer uses the one that is running.</p>
+
+<figure class="shot mid"><a href="../assets/img/g-settings-ide-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-settings-ide-en.webp" width="1300" height="1255" alt="The IDE page of Settings with cards for Rider, Visual Studio and VS Code, each showing its installed version and buttons to use, install or update it." loading="lazy" decoding="async"></a><figcaption>Settings → IDE.</figcaption></figure>
+
+<ul>
+  <li><strong>Use this IDE</strong> selects it. The card shows the installed and the latest version.</li>
+  <li><strong>Install</strong> and <strong>Update</strong> hand the job to Windows Package Manager (winget), which downloads the publisher's installer and checks its hash. Press twice to start.</li>
+</ul>
+
+<div class="callout limit"><span class="c-label">Limits</span>Visual Studio does not jump to a line number when it opens a file.</div>
+
+<h2 id="presets">Themes<a class="anchor" href="#presets" aria-label="Link to this section">#</a></h2>
+
+<p>Choose <strong>Match Windows</strong>, <strong>Light</strong> or <strong>Dark</strong>, and set the text size to 100%, 115% or 130%. <kbd>Ctrl</kbd> + <kbd>+</kbd>, <kbd>Ctrl</kbd> + <kbd>−</kbd>, <kbd>Ctrl</kbd> + <kbd>0</kbd> and <kbd>Ctrl</kbd> + wheel change it quickly.</p>
+
+<p>A <strong>theme preset</strong> changes colors, font, shapes and background art together, and adds a small mascot to the top of the main window. State colors follow the preset, so always read the state word. Hangar, Cyber, Hacker and Steam are dark; while one is active, the Light and Dark choice is locked and your own choice is remembered.</p>
+
+<div class="preset-grid">
+<figure class="shot preset"><a href="../assets/img/preset-malang-en.webp" target="_blank" rel="noopener"><img src="../assets/img/preset-malang-en.webp" width="900" height="702" alt="The Jelly preset: soft pink cards and a jelly mascot." loading="lazy" decoding="async"></a><figcaption>Jelly</figcaption></figure>
+<figure class="shot preset"><a href="../assets/img/preset-acorn-en.webp" target="_blank" rel="noopener"><img src="../assets/img/preset-acorn-en.webp" width="900" height="702" alt="The Acorn preset: a hand-drawn picture-book look with an acorn mascot." loading="lazy" decoding="async"></a><figcaption>Acorn</figcaption></figure>
+<figure class="shot preset"><a href="../assets/img/preset-hangar-en.webp" target="_blank" rel="noopener"><img src="../assets/img/preset-hangar-en.webp" width="900" height="702" alt="The Hangar preset: a dark maintenance-bay look with a robot mascot." loading="lazy" decoding="async"></a><figcaption>Hangar</figcaption></figure>
+<figure class="shot preset"><a href="../assets/img/preset-quest-en.webp" target="_blank" rel="noopener"><img src="../assets/img/preset-quest-en.webp" width="900" height="702" alt="The Quest preset: a game-menu look with a sprite mascot." loading="lazy" decoding="async"></a><figcaption>Quest</figcaption></figure>
+<figure class="shot preset"><a href="../assets/img/preset-cyber-en.webp" target="_blank" rel="noopener"><img src="../assets/img/preset-cyber-en.webp" width="900" height="702" alt="The Cyber preset: dark neon with a terminal-robot mascot." loading="lazy" decoding="async"></a><figcaption>Cyber</figcaption></figure>
+<figure class="shot preset"><a href="../assets/img/preset-hacker-en.webp" target="_blank" rel="noopener"><img src="../assets/img/preset-hacker-en.webp" width="900" height="702" alt="The Hacker preset: green phosphor on black with a cat mascot." loading="lazy" decoding="async"></a><figcaption>Hacker</figcaption></figure>
+<figure class="shot preset"><a href="../assets/img/preset-steam-en.webp" target="_blank" rel="noopener"><img src="../assets/img/preset-steam-en.webp" width="900" height="702" alt="The Steam preset: dark brass and copper with a boiler-robot mascot." loading="lazy" decoding="async"></a><figcaption>Steam</figcaption></figure>
+</div>
+
+<h2 id="shortcuts">Keyboard shortcuts<a class="anchor" href="#shortcuts" aria-label="Link to this section">#</a></h2>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table class="cmp"><thead><tr><th>Keys</th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>Fold or unfold the sidebar</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd></td><td>New session</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd></td><td>Session map</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd></td><td>Command palette (sessions inside Ezer)</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>−</kbd> / <kbd>0</kbd></td><td>Text size</td></tr>
+<tr><td><kbd>Enter</kbd> / <kbd>Shift</kbd> + <kbd>Enter</kbd></td><td>Send / new line</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td><td>Send (queued while a session works)</td></tr>
+<tr><td><kbd>Shift</kbd> + <kbd>Esc</kbd></td><td>Stop the work</td></tr>
+<tr><td><kbd>→</kbd></td><td>Fill in the suggested next request</td></tr>
+<tr><td><kbd>Ctrl</kbd> + click</td><td>Open a file in your IDE or an address in your browser</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Close a panel or go back</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>Search in Tab history and on the map</td></tr>
+</tbody></table></div>
+
+<h2 id="tray-menu">Tray menu<a class="anchor" href="#tray-menu" aria-label="Link to this section">#</a></h2>
+
+<p>The tray icon's menu has <strong>Open</strong>, <strong>Open in mini mode</strong>, <strong>Show notifications</strong>, <strong>Test notification</strong> and <strong>Exit</strong>.</p>
+
+    </div>
+    <nav class="pager" aria-label="User guide"><a class="prev" href="create.html" rel="prev"><small>Previous</small>← New sessions, map and history</a><a class="next" href="privacy.html" rel="next"><small>Next</small>Privacy and tokens →</a></nav>
+    <p class="updated">Screens show sample data.</p>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#tabs">Settings tabs</a></li><li class="l3"><a href="#alerts">Alerts</a></li><li class="l2"><a href="#ide">IDE</a></li><li class="l2"><a href="#presets">Themes</a></li><li class="l2"><a href="#shortcuts">Keyboard shortcuts</a></li><li class="l2"><a href="#tray-menu">Tray menu</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h2>Ezer</h2>
+      <p>Ezer is made by Edenova Games.</p>
+      <p>Ezer is an unofficial tool and is not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.</p>
+    </div>
+    <div>
+      <h2>Guide</h2>
+      <ul><li><a href="index.html">Guide home</a></li><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html">Time left, usage and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:edenovagames@gmail.com">edenovagames@gmail.com</a></li>
+        <li><a href="https://discord.gg/8FfDSK63Q" target="_blank" rel="noopener noreferrer">Discord community</a></li>
+        <li><a href="../../index.html">Studio home</a></li>
+        <li><a href="../../portfolio.html">Portfolio</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<script src="../assets/search-en.js?v=1"></script>
+<script src="../assets/ezer.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!--title: Reading the screens-->
+<!--summary: Cards, the four states, alerts, the sidebar and the mini window.-->
+<!--intro: What a card shows, what each state means, and how Ezer tells you that a session needs you.-->
+
+<h2 id="cards">Session cards</h2>
+
+<p>The main window shows one card per session. Each card reads from top to bottom:</p>
+
+<ol>
+  <li>The state mark, state word, title, model and thinking level, folder, and where the session runs.</li>
+  <li>Your last request, and below it what the session is doing now or its last reply.</li>
+  <li>Three numbers: <strong>This request</strong> (work time on your last request), <strong>Time left</strong> (an estimate; see <a href="time.html#eta">Time left</a>) and <strong>Session open</strong> (how long the session has existed, and how much of that it spent working).</li>
+  <li>The context bar and two token counts, for this request and for the whole session.</li>
+</ol>
+
+<p>Click a card to open the session. The <strong>⋯</strong> button opens the session menu (see <a href="session.html#menu">Session menu</a>).</p>
+
+<h2 id="states">The four states</h2>
+
+<p>The round state mark is a glass orb of water. Its color and motion show the state, and the state word always appears beside it.</p>
+
+{{table:state-table}}
+<thead><tr><th>State</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>{{orb:working:sm}}<br><strong>Working</strong></td><td>The session is processing a request. Orange water with waves.</td></tr>
+<tr><td>{{orb:calling:sm}}<br><strong>Needs you</strong></td><td>The session waits for your answer: a permission to approve or a question. Purple water that slowly breathes.</td></tr>
+<tr><td>{{orb:done:sm}}<br><strong>Done</strong></td><td>A reply has finished and you have not read it yet. Green water.</td></tr>
+<tr><td>{{orb:idle:sm}}<br><strong>Idle</strong></td><td>Nothing is running. The session waits for your next request. Dark, calm water.</td></tr>
+</tbody>
+{{/table}}
+
+{{note}}These are the colors of the default theme. Theme presets recolor the states, so read the word. All motion stops when the window is hidden or minimized, and when Windows animation effects are off.{{/note}}
+
+{{shot:g-orb-list|The sidebar session list with five state marks: Needs you, two Working, Idle and Done.|The sidebar list.|narrow}}
+
+<h2 id="my-turn">Your turn first</h2>
+
+<p>When a session needs you, a banner appears at the top of the main window with the session title, the waiting time and an <strong>Open</strong> button. The banner, the count next to <strong>Needs you</strong> in the sidebar and the pop-up all point to the same session.</p>
+
+{{shot:g-alert|The banner "1 session is waiting for you" with the title, the waiting time and an Open button.|The banner for a session that needs you.}}
+
+<h2 id="confirm">Done, and confirming it</h2>
+
+<p>When Claude Code finishes a reply, Ezer keeps the session as <strong>Done</strong> until you have seen it. A reply counts as seen when you open the session, press <strong>Got it</strong> (or <strong>Mark all read</strong>), send the next request, or when the reply finishes while you are using the Ezer window.</p>
+
+{{limit}}Ezer cannot tell whether you read a reply in a terminal. Confirm it in Ezer or send the next request.{{/limit}}
+
+<h2 id="notifications">Notifications</h2>
+
+<p>Ezer shows its own small pop-up in the lower-right corner of your main monitor, with a title and one line. It does not take keyboard focus, disappears after about 6 seconds, and opens Ezer when clicked. It is not a Windows notification.</p>
+
+<p>Pop-ups appear when:</p>
+<ul>
+  <li>a session finishes work,</li>
+  <li>a session needs your answer,</li>
+  <li>a working session seems stuck (no new activity for over 10 minutes),</li>
+  <li>weekly usage passes 80% and 90%,</li>
+  <li>an idle session's prompt cache is about to expire (off by default).</li>
+</ul>
+
+<p>A soft water-drop sound plays with each pop-up; turn it off, or preview it, in <strong>Settings → Alerts</strong>. During full-screen apps, presentations and the lock screen, pop-ups are held and shown later. Ezer cannot see Windows' Do not disturb setting. Mute one session with <strong>Session → Mute this session</strong>.</p>
+
+<h2 id="sidebar">Sidebar</h2>
+
+<ul>
+  <li><strong>New session</strong>: the <strong>+</strong> next to <strong>Sessions</strong>, or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>.</li>
+  <li>Categories with counts: <strong>All sessions</strong>, <strong>Working</strong>, <strong>Needs you</strong>, <strong>Done</strong>, <strong>Idle</strong>, and <strong>Dormant</strong> when there are any.</li>
+  <li>The session list. Click to open a session; right-click for the session menu.</li>
+  <li>Pages: <strong>Session map</strong>, <strong>Tasks</strong>, <strong>Usage</strong>, <strong>Tab history</strong> and <strong>Settings</strong>.</li>
+</ul>
+
+<p>To fold the sidebar to icons, press <kbd>Ctrl</kbd> + <kbd>B</kbd> or click the small handle on the line between the sidebar and the content. Ezer remembers your choice.</p>
+
+{{shot:g-folded|The main window with the sidebar folded to icons.|The folded sidebar.|mid}}
+
+<p>Working sessions come first, the most recently asked on top. The other sessions follow by the time they last worked.</p>
+
+<h2 id="dormant">Dormant sessions</h2>
+
+<p>An idle session with a cold cache and no activity for 10 hours moves out of the lists and into <strong>Dormant</strong> in the sidebar. You can open it and send requests as usual, and new activity brings it back. Change the time in <strong>Settings → Display</strong>: 10 hours, 12 hours, 1 day, 2 days or 3 days.</p>
+
+<p>A session you cleared with <code>/clear</code> in a terminal and have not used yet is hidden until its first request.</p>
+
+<h2 id="mini">Mini window</h2>
+
+<p>The mini window stays on top and shows the same marks and the key numbers. Open it with <strong>Mini mode</strong> or from the tray menu, and return with <strong>Full view</strong>. It lists up to six sessions at once and scrolls beyond that. Drag it near a screen edge and it snaps there.</p>
+
+{{shot:ft-mini|The mini window with five sessions, their times, models and states.|The mini window.|narrow}}

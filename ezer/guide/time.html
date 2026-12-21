@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../lang.js?v=1" data-ko="../ko/guide/time.html"></script>
+  <script>document.documentElement.className+=' js'</script>
+  <meta name="theme-color" content="#0e1013">
+  <title>Time left, usage and cache — Ezer user guide</title>
+  <meta name="description" content="How to read the numbers on a card, and how to avoid reading the same context again.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Ezer">
+  <meta property="og:title" content="Time left, usage and cache — Ezer user guide">
+  <meta property="og:description" content="How to read the numbers on a card, and how to avoid reading the same context again.">
+  <meta property="og:image" content="https://edenovagames.github.io/ezer/assets/og-ezer-en.png">
+  <meta property="og:url" content="https://edenovagames.github.io/ezer/guide/time.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://edenovagames.github.io/ezer/guide/time.html">
+  <link rel="alternate" hreflang="ko" href="https://edenovagames.github.io/ezer/ko/guide/time.html">
+  <link rel="alternate" hreflang="x-default" href="https://edenovagames.github.io/ezer/guide/time.html">
+  <link rel="icon" href="../assets/ezer-favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/ezer-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/ezer-favicon-16.png">
+  <link rel="apple-touch-icon" href="../assets/ezer-apple-touch.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../assets/ezer.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="studio-bar">
+  <a class="studio-link" href="../../index.html" aria-label="Edenova Games home"><img src="../assets/edenova-logo.png" width="50" height="20" alt="Edenova Games"></a>
+  <div class="right"><a class="portfolio-link" href="../../portfolio.html">Portfolio</a><a class="lang" href="../ko/guide/time.html?lang=ko" hreflang="ko" lang="ko">한국어</a></div>
+</div>
+<header class="lnav" id="top">
+  <a class="wordmark" href="../index.html" aria-label="Ezer"><img src="../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
+  <nav class="lnav-links" aria-label="Ezer">
+    <a href="../index.html#overview">Overview</a><a href="../index.html#highlights">Highlights</a><a href="../index.html#features">Features</a><a href="../index.html#privacy">Privacy</a><a href="index.html" aria-current="page">Guide</a>
+  </nav>
+  <a class="btn primary" href="index.html">Read the guide</a>
+</header>
+<div class="guide">
+  <div class="guide-side">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="guide-nav">Contents</button>
+    <nav class="guide-nav" id="guide-nav" aria-label="User guide">
+      <div class="search" role="search">
+        <label class="visually-hidden" for="guide-search">Search the guide</label>
+        <input id="guide-search" type="search" placeholder="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+        <kbd class="slash" aria-hidden="true">/</kbd>
+        <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+      </div>
+      <h2>Guide</h2>
+      <a class="nav-home" href="index.html">Guide home</a>
+      <ol><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html" aria-current="page">Time left, usage and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ol>
+    </nav>
+  </div>
+  <main class="article" id="main">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html">Ezer</a> / <a href="index.html">Guide</a> / Chapter 4</nav>
+    <h1>Time left, usage and cache</h1>
+    <p class="intro">How to read the numbers on a card, and how to avoid reading the same context again.</p>
+    <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#eta">Time left</a></li><li class="l3"><a href="#eta-states">When there is no number</a></li><li class="l2"><a href="#usage">Weekly usage</a></li><li class="l2"><a href="#context">Context bar</a></li><li class="l2"><a href="#cache">Prompt cache</a></li><li class="l3"><a href="#keepalive">Keep the cache warm</a></li></ul></details>
+    <div class="article-body">
+<h2 id="eta">Time left<a class="anchor" href="#eta" aria-label="Link to this section">#</a></h2>
+
+<p>On a card and in the Session panel, the middle number is <strong>Time left</strong>.</p>
+
+<figure class="shot narrow"><a href="../assets/img/g-eta-card-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-eta-card-en.webp" width="657" height="155" alt="A card&#x27;s three numbers: This request 21m 30s, Time left about 9 minutes with about 30 minutes in total and a range bar, and Session open 2h 23m." loading="lazy" decoding="async"></a><figcaption>The three numbers of a working session.</figcaption></figure>
+
+<ul>
+  <li><strong>The big number</strong> (<em>~9m</em>) is the time left from now.</li>
+  <li><strong>The line under it</strong> (<em>~30m total</em>) is the whole task: the work time shown beside it plus the time left.</li>
+  <li><strong>The bar</strong> shows the range. The left end is when the request started, the dot is now, the tick is the expected end, and the lighter band is where the end falls about half of the time.</li>
+</ul>
+
+<p>Point at the number for the exact range. When a task list exists, Ezer counts completed items instead and says, for example, "tasks 3 of 7 done".</p>
+
+<h3 id="eta-states">When there is no number<a class="anchor" href="#eta-states" aria-label="Link to this section">#</a></h3>
+
+<ul>
+  <li><strong>Measuring</strong>, with a loading spinner: a request has just started. A value appears after 5 seconds. With fewer than 100 finished tasks on your PC to learn from, it appears after 3 minutes, and a countdown shows when.</li>
+  <li><strong>After reply</strong>: the session waits for your answer.</li>
+  <li>A dash and <em>Nothing running</em>: the session is idle.</li>
+</ul>
+
+<div class="callout limit"><span class="c-label">Limits</span>Time left is an estimate, and how long a task takes can vary a great deal. Use it to decide whether to wait; it is not suited to planning a schedule.</div>
+
+<h2 id="usage">Weekly usage<a class="anchor" href="#usage" aria-label="Link to this section">#</a></h2>
+
+<p>Open <strong>Usage</strong> in the sidebar. The top card shows how much of this week's limit is used and whether you are on pace to stay under it. The thin line marks how far through the week you are. The main window's header shows the same number with the reset time.</p>
+
+<figure class="shot "><a href="../assets/img/g-usage-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-usage-en.webp" width="1390" height="1350" alt="The Usage screen: the weekly limit at 48.5 percent with a pace marker, a chart of the last 30 days and a breakdown by session." loading="lazy" decoding="async"></a><figcaption>The Usage screen with sample numbers.</figcaption></figure>
+
+<ul>
+  <li>The percentage is the number Claude Code keeps for your account. Ezer reads it and does not calculate it.</li>
+  <li>Below it are the last 30 days, one bar per day, and a breakdown by <strong>Sessions</strong>, <strong>Projects</strong>, <strong>Models</strong> or <strong>Token kind</strong>, for this week or the last 30 days.</li>
+  <li>Dollar amounts are costs converted at API prices. They let you compare items and are not a bill.</li>
+  <li>Ezer notifies you at 80% and 90%.</li>
+</ul>
+
+<p>To keep the number current, Ezer runs your installed Claude Code's <code>/usage</code> command every 5 minutes while the window is visible, and when you press refresh. This makes no model call. You can switch it off in <strong>Settings → Usage &amp; cache</strong>.</p>
+
+<div class="callout limit"><span class="c-label">Limits</span>Ezer sees only this PC. Usage on another computer or on claude.ai counts toward the weekly limit but is not in the breakdown.</div>
+
+<h2 id="context">Context bar<a class="anchor" href="#context" aria-label="Link to this section">#</a></h2>
+
+<p>Each card shows how full the model's context window is, for example <em>~42% · 84k / 200k</em>. From 85% it says <em>May auto-compact soon</em>, because Claude Code then summarizes the conversation to make room. The window size is estimated from the model name, so read the bar as approximate.</p>
+
+<p>The two token counts on a card add up new input, cache writes, cache reads and output, for the last request and for the whole session. <em>week ≈0.31%</em> beside each is its estimated share of the weekly limit.</p>
+
+<h2 id="cache">Prompt cache<a class="anchor" href="#cache" aria-label="Link to this section">#</a></h2>
+
+<p>Claude Code keeps the start of a conversation in a cache so that a follow-up request does not process it again. The cache lasts a limited time: 5 minutes with an API key, and 1 hour, as Ezer assumes, with a subscription sign-in. After a longer rest, the next request must read the whole context again. That is slower and uses noticeably more of your limit.</p>
+
+<p>A resting card shows <em>Cache cold · 12 min ago</em> once the time has passed. <strong>Session ▾ → Prompt cache</strong> shows the state (<em>Cache warm</em>, <em>Cache expiring</em>, <em>Cache cold</em> or <em>Cache not seen yet</em>), when it was last used, the hit rate and the tokens read and written. Before you send a request to a cold session, or change its model, Ezer tells you how large the context is. It never blocks you.</p>
+
+<figure class="shot "><a href="../assets/img/g-cache-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-cache-en.webp" width="1385" height="1070" alt="The prompt cache panel: Cache warm with 12 minutes left, hit rate 96.9 percent, requests and misses 41 and 1, and the keep-warm section." loading="lazy" decoding="async"></a><figcaption>The prompt cache panel of a session.</figcaption></figure>
+
+<h3 id="keepalive">Keep the cache warm<a class="anchor" href="#keepalive" aria-label="Link to this section">#</a></h3>
+
+<div class="callout warn"><span class="c-label">Heads-up</span>This feature uses tokens. It is off by default, and Ezer asks for your consent before you turn it on.</div>
+
+<p>Turn it on in <strong>Settings → Usage &amp; cache → Keep the prompt cache warm</strong> and choose <strong>Recommended sessions only</strong>. Ezer then picks the sessions where renewing is estimated to save more than it costs, and shortly before the cache would cool it runs your installed Claude Code once in the background to renew it. The renewal is not saved, and the original conversation is unchanged. The only per-session setting is <strong>Leave this session out</strong>.</p>
+
+<p>It stops by itself at limits you can change in Settings: 3 hours after you last used the session, 6 refreshes per rest, $0.5 per rest and 90% of the weekly limit. It also stops when a refresh does not read the earlier context.</p>
+
+<div class="callout limit"><span class="c-label">Limits</span>Whether automated use of a subscription fits Anthropic's terms is for you to check. Savings shown in Ezer are estimates.</div>
+
+    </div>
+    <nav class="pager" aria-label="User guide"><a class="prev" href="session.html" rel="prev"><small>Previous</small>← Working in a session</a><a class="next" href="create.html" rel="next"><small>Next</small>New sessions, map and history →</a></nav>
+    <p class="updated">Screens show sample data.</p>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#eta">Time left</a></li><li class="l3"><a href="#eta-states">When there is no number</a></li><li class="l2"><a href="#usage">Weekly usage</a></li><li class="l2"><a href="#context">Context bar</a></li><li class="l2"><a href="#cache">Prompt cache</a></li><li class="l3"><a href="#keepalive">Keep the cache warm</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h2>Ezer</h2>
+      <p>Ezer is made by Edenova Games.</p>
+      <p>Ezer is an unofficial tool and is not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.</p>
+    </div>
+    <div>
+      <h2>Guide</h2>
+      <ul><li><a href="index.html">Guide home</a></li><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html">Time left, usage and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ul>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:edenovagames@gmail.com">edenovagames@gmail.com</a></li>
+        <li><a href="https://discord.gg/8FfDSK63Q" target="_blank" rel="noopener noreferrer">Discord community</a></li>
+        <li><a href="../../index.html">Studio home</a></li>
+        <li><a href="../../portfolio.html">Portfolio</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<script src="../assets/search-en.js?v=1"></script>
+<script src="../assets/ezer.js?v=1" defer></script>
+</body>
+</html>

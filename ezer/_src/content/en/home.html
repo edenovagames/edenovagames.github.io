@@ -1,0 +1,118 @@
+<!--desc: Ezer is a Windows app that shows your Claude Code sessions in one place: what is working, what needs you, how long it will take and your weekly usage.-->
+<section class="hero" id="overview">
+  <p class="soon rise">Windows · Coming soon</p>
+  <h1 class="rise d1">Every session, at a glance.</h1>
+  <p class="lead rise d2">See what each Claude Code session is doing, which one needs you, and how long it will take.</p>
+  <div class="cta-row rise d2">
+    <a class="btn primary pill" href="{{guide}}">Read the guide</a>
+    <a class="btn ghost pill" href="{{discord}}" target="_blank" rel="noopener noreferrer">Get news on Discord</a>
+  </div>
+  <div class="hero-stage rise d3">
+    <div class="hero-shot">{{pic:hero|The Ezer window in the dark theme, with a banner for the session that needs you and session cards.|eager}}</div>
+    <div class="shot-switch" role="group" aria-label="Theme" hidden>
+      <button type="button" aria-pressed="true" data-src="{{src:hero}}" data-alt="The Ezer window in the dark theme, with a banner for the session that needs you and session cards.">Dark</button>
+      <button type="button" aria-pressed="false" data-src="{{src:hero-light}}" data-alt="The Ezer window in the light theme, with a banner for the session that needs you and session cards.">Light</button>
+    </div>
+  </div>
+</section>
+
+<section class="highlights" id="highlights" aria-labelledby="hl-title">
+  <div class="head">
+    <h2 class="section-title reveal" id="hl-title">Highlights.</h2>
+    <div class="hl-ctl">
+      <button type="button" class="hl-prev" aria-label="Previous">‹</button>
+      <button type="button" class="hl-next" aria-label="Next">›</button>
+    </div>
+  </div>
+  <ul class="hl-scroller" tabindex="0" aria-label="Highlights">
+    <li class="hl-card"><h3>Your turn comes first.</h3><div class="pic">{{pic:hl-turn|The banner and pop-up for a session that needs you.}}</div></li>
+    <li class="hl-card"><h3>Time left, as a range.</h3><div class="pic">{{pic:hl-eta|About 9 minutes left of about 30, with a range bar.}}</div></li>
+    <li class="hl-card"><h3>Reply without switching windows.</h3><div class="pic">{{pic:hl-reply|A conversation with tool calls above the input line with Stop and Send buttons.}}</div></li>
+    <li class="hl-card"><h3>Usage and cache, side by side.</h3><div class="pic">{{pic:hl-usage|This week's limit at 48.5 percent and a warm cache with 12 minutes left.}}</div></li>
+    <li class="hl-card"><h3>Your projects, mapped.</h3><div class="pic">{{pic:hl-map|The session map, with sessions branching from a project.}}</div></li>
+  </ul>
+</section>
+
+<div id="features">
+<section class="chap dark split">
+  <div class="head reveal">
+    <h2>Four states, clearly shown.</h2>
+    <p class="sub">Working, needs you, done, idle.</p>
+    <p class="text">Each session's orb shows its state through color and motion, with the state named beside it. Keep the mini window on top to watch while you work.</p>
+    <div class="orb-legend"><div>{{orb:working:sm}}<span>Working</span></div><div>{{orb:calling:sm}}<span>Needs you</span></div><div>{{orb:done:sm}}<span>Done</span></div><div>{{orb:idle:sm}}<span>Idle</span></div></div>
+    <a class="more" href="{{ch:screens}}">Reading the screens</a>
+  </div>
+  <div class="stage reveal"><figure class="frame mini">{{pic:ft-mini|The mini window, listing five sessions with their states.}}</figure></div>
+</section>
+
+<section class="chap">
+  <div class="head reveal">
+    <h2>Your turn, first.</h2>
+    <p class="sub">Never miss a question.</p>
+    <p class="text">When a session needs an answer, a banner and a pop-up point to it, and you can reply with a number or Enter. A finished reply stays marked until you have seen it.</p>
+    <a class="more" href="{{ch:screens#my-turn}}">How alerts work</a>
+  </div>
+  <div class="stage reveal"><figure class="frame">{{pic:ft-answer|The banner for a session that needs you, the 1, 2, 3, Enter and Esc answer buttons, and the pop-up.}}</figure></div>
+</section>
+
+<section class="chap dark split flip">
+  <div class="head reveal">
+    <h2>Time left, as a range.</h2>
+    <p class="sub">The estimate and the likely range.</p>
+    <p class="text">The big number counts from now. Below it are the estimate for the whole task and a bar with the likely range. It is an estimate, and real times can vary a lot.</p>
+    <a class="more" href="{{ch:time}}">Reading the estimate</a>
+  </div>
+  <div class="stage reveal"><figure class="frame plain">{{pic:ft-eta|This request 21m 30s, about 9 minutes left, session open 2h 23m.}}</figure></div>
+</section>
+
+<section class="chap">
+  <div class="head reveal">
+    <h2>Reply from here.</h2>
+    <p class="sub">Send, queue or stop.</p>
+    <p class="text">Write the next request in Ezer and it goes to that session's Claude Code. Requests sent while it works are queued, and you can stop the current work. You can also fill in Claude Code's suggestion for the next request.</p>
+    <a class="more" href="{{ch:session}}">Working in a session</a>
+  </div>
+  <div class="stage reveal"><figure class="frame">{{pic:ft-reply|A session conversation with tool calls, a file change and the input line with Stop and Send buttons.}}</figure></div>
+</section>
+
+<section class="chap dark">
+  <div class="head reveal">
+    <h2>Usage and cache, in view.</h2>
+    <p class="sub">See how much of your weekly limit you have used.</p>
+    <p class="text">Check the weekly limit, the last 30 days and what used your allowance. Session cards show the cache state, so you can follow up before it goes cold and avoid reading the whole context again.</p>
+    <a class="more" href="{{ch:time#usage}}">Usage and cache</a>
+  </div>
+  <div class="stage reveal"><figure class="frame">{{pic:ft-usage|The Usage screen: weekly limit at 48.5 percent and a chart of the last 30 days.}}</figure></div>
+</section>
+
+<section class="chap">
+  <div class="head reveal">
+    <h2>One session to many.</h2>
+    <p class="sub">Map, tasks and history.</p>
+    <p class="text">The session map shows how projects, sessions, sub-agents and background tasks relate. In Tab history, pick past sessions and reopen them inside Ezer.</p>
+    <a class="more" href="{{ch:create}}">New sessions, map and history</a>
+  </div>
+  <div class="stage reveal"><figure class="frame">{{pic:ft-map|The session map: a project with its sessions, sub-agents and background tasks.}}</figure></div>
+</section>
+</div>
+
+<section class="chap dark" id="privacy">
+  <div class="head reveal">
+    <span class="big-stat" aria-hidden="true">0</span>
+    <h2>Tokens used to monitor your sessions</h2>
+    <p class="sub">Ezer reads files. It does not call a model.</p>
+  </div>
+  <ul class="facts reveal">
+    <li><b>Stays on your PC.</b>Ezer does not send your session content anywhere.</li>
+    <li><b>Tokens in two cases only.</b>Requests you send and the cache keep-alive (off by default) use tokens.</li>
+    <li><b>No tracking.</b>No analytics and no ads in the app.</li>
+  </ul>
+  <p class="reveal" style="margin-top:28px"><a class="more" href="{{ch:privacy}}">Privacy and tokens</a></p>
+</section>
+
+<section class="door" id="guide">
+  <h2 class="section-title reveal">The guide.</h2>
+  <div class="door-links reveal">{{door}}</div>
+  <div class="cta-row reveal"><a class="btn primary pill" href="{{guide}}">Read the guide</a></div>
+  <p class="contact reveal"><span>Questions or news:</span><a href="{{discord}}" target="_blank" rel="noopener noreferrer">Discord</a><a href="mailto:{{email}}">{{email}}</a></p>
+</section>
