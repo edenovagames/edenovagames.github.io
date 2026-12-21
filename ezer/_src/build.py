@@ -198,7 +198,7 @@ def head(lang, ui, path, title, desc, og_image, extra_alt=True):
   {'<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>' if lang == "ko" else ''}
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   {'<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">' if lang == "ko" else ''}
-  <link rel="stylesheet" href="{A}ezer.css?v=1">
+  <link rel="stylesheet" href="{A}ezer.css?v=2">
 </head>
 '''
 
@@ -225,16 +225,12 @@ def site_header(lang, ui, path, current):
     gsec = f'<a href="#guide" data-section="guide">{ui["nav_guide"]}</a>' if on_home else f'<a href="{guide}"{gcur}>{ui["nav_guide"]}</a>'
     return f'''<body>
 <a class="skip" href="#main">{ui["skip"]}</a>
-<div class="studio-bar">
-  <a class="studio-link" href="{studio}" aria-label="{ui["studio_alt"]}"><img src="{A}edenova-logo.png" width="50" height="20" alt="Edenova Games"></a>
-  <div class="right"><a class="portfolio-link" href="{portfolio}">{ui["portfolio"]}</a><a class="lang" href="{other}" hreflang="{ui["other"]}" lang="{ui["other"]}">{ui["other_name"]}</a></div>
-</div>
 <header class="lnav" id="top">
   <a class="wordmark" href="{home}" aria-label="Ezer"><img src="{A}ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
   <nav class="lnav-links" aria-label="Ezer">
     {sec("overview", ui["nav_home"])}{sec("highlights", ui["nav_hl"])}{sec("features", ui["nav_ft"])}{sec("privacy", ui["nav_pv"])}{gsec}
   </nav>
-  <a class="btn primary" href="{guide}">{ui["read_guide"]}</a>
+  <div class="lnav-actions"><a class="lang" href="{other}" hreflang="{ui["other"]}" lang="{ui["other"]}">{ui["other_name"]}</a><a class="btn primary" href="{guide}">{ui["read_guide"]}</a></div>
 </header>
 '''
 

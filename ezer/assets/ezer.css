@@ -38,12 +38,9 @@ kbd{display:inline-block;min-width:1.7em;text-align:center;padding:.1em .5em .14
 
 /* ───── 머리: 얇은 스튜디오 줄 + Ezer 로컬 내비 ───── */
 :root{--nav-h:52px}
-.studio-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:38px;padding:0 clamp(16px,3.2vw,40px);background:#0a0c0f;border-bottom:1px solid var(--line);font-size:13px}
-.studio-bar a{color:var(--muted);text-decoration:none}
-.studio-bar a:hover{color:var(--text)}
-.studio-bar .studio-link img{height:20px;width:auto;display:block}
-.studio-bar .right{display:flex;align-items:center;gap:18px}
-.studio-bar .lang{border:1px solid var(--line2);border-radius:999px;padding:.1em .8em;color:var(--body)}
+.lnav-actions{display:flex;align-items:center;gap:10px;flex:none}
+.lnav .lang{display:inline-flex;align-items:center;min-height:34px;padding:0 .9em;border:1px solid var(--line2);border-radius:999px;color:var(--body);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.lnav .lang:hover{color:var(--text)}
 .lnav{position:sticky;top:0;z-index:50;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(16px,3.2vw,40px);
   background:rgba(14,16,19,.72);backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid var(--line)}
 .lnav .wordmark{display:flex;align-items:center;flex:none}
@@ -312,7 +309,6 @@ dl.defs dd{margin:.25em 0 0}
 @media(max-width:700px){
   body{font-size:16.5px}
   .chapter-cards,.qs-grid,.pair-shots,.cols-2{grid-template-columns:1fr}
-  .studio-bar .portfolio-link{display:none}
   .article-body .anchor{display:none}
   .pager{grid-template-columns:1fr}.pager .next,.pager .prev{grid-column:1}
   figure.shot.narrow{max-width:100%}
@@ -331,7 +327,7 @@ dl.defs dd{margin:.25em 0 0}
   .orb,.btn.primary{forced-color-adjust:none}
 }
 @media print{
-  .studio-bar,.lnav,.guide-nav,.toc,.pager,.nav-toggle,.search,.site-footer .footer-grid{display:none!important}
+  .lnav,.guide-nav,.toc,.pager,.nav-toggle,.search,.site-footer .footer-grid{display:none!important}
   body{background:#fff;color:#000}.guide{display:block}.article-body{max-width:none}
   a{color:#000}code,kbd{border-color:#999;background:#eee;color:#000}
 }
