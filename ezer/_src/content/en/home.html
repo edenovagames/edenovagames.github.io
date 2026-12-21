@@ -8,10 +8,10 @@
     <a class="btn ghost pill" href="{{discord}}" target="_blank" rel="noopener noreferrer">Get news on Discord</a>
   </div>
   <div class="hero-stage rise d3">
-    <div class="hero-shot">{{pic:hero|The Ezer window in the dark theme, with a banner for the session that needs you and session cards.|eager}}</div>
+    <div class="hero-shot">{{pic:hero|The Ezer window in the dark theme with the mini window in front, showing a banner for the session that needs you and session cards.|eager}}</div>
     <div class="shot-switch" role="group" aria-label="Theme" hidden>
-      <button type="button" aria-pressed="true" data-src="{{src:hero}}" data-alt="The Ezer window in the dark theme, with a banner for the session that needs you and session cards.">Dark</button>
-      <button type="button" aria-pressed="false" data-src="{{src:hero-light}}" data-alt="The Ezer window in the light theme, with a banner for the session that needs you and session cards.">Light</button>
+      <button type="button" aria-pressed="true" data-src="{{src:hero}}" data-srcset="{{srcset:hero}}" data-alt="The Ezer window in the dark theme with the mini window in front, showing a banner for the session that needs you and session cards.">Dark</button>
+      <button type="button" aria-pressed="false" data-src="{{src:hero-light}}" data-srcset="{{srcset:hero-light}}" data-alt="The Ezer window in the light theme with the mini window in front, showing a banner for the session that needs you and session cards.">Light</button>
     </div>
   </div>
 </section>
@@ -25,24 +25,28 @@
     </div>
   </div>
   <ul class="hl-scroller" tabindex="0" aria-label="Highlights">
-    <li class="hl-card"><h3>Your turn comes first.</h3><div class="pic">{{pic:hl-turn|The banner and pop-up for a session that needs you.}}</div></li>
+    <li class="hl-card"><h3>Your turn comes first.</h3><div class="pic">{{pic:hl-turn|A purple orb for a session that needs you, with the banner and pop-up in front.}}</div></li>
     <li class="hl-card"><h3>Time left, as a range.</h3><div class="pic">{{pic:hl-eta|About 9 minutes left of about 30, with a range bar.}}</div></li>
-    <li class="hl-card"><h3>Reply without switching windows.</h3><div class="pic">{{pic:hl-reply|A conversation with tool calls above the input line with Stop and Send buttons.}}</div></li>
+    <li class="hl-card"><h3>Reply without switching windows.</h3><div class="pic">{{pic:hl-reply|A finished reply, the next request, and the input line with Stop and Send buttons.}}</div></li>
     <li class="hl-card"><h3>Usage and cache, side by side.</h3><div class="pic">{{pic:hl-usage|This week's limit at 48.5 percent and a warm cache with 12 minutes left.}}</div></li>
     <li class="hl-card"><h3>Your projects, mapped.</h3><div class="pic">{{pic:hl-map|The session map, with sessions branching from a project.}}</div></li>
   </ul>
 </section>
 
 <div id="features">
-<section class="chap dark split">
+<section class="chap dark">
   <div class="head reveal">
     <h2>Four states, clearly shown.</h2>
     <p class="sub">Working, needs you, done, idle.</p>
     <p class="text">Each session's orb shows its state through color and motion, with the state named beside it. Keep the mini window on top to watch while you work.</p>
-    <div class="orb-legend"><div>{{orb:working:sm}}<span>Working</span></div><div>{{orb:calling:sm}}<span>Needs you</span></div><div>{{orb:done:sm}}<span>Done</span></div><div>{{orb:idle:sm}}<span>Idle</span></div></div>
     <a class="more" href="{{ch:screens}}">Reading the screens</a>
   </div>
-  <div class="stage reveal"><figure class="frame mini">{{pic:ft-mini|The mini window, listing five sessions with their states.}}</figure></div>
+  <ul class="orb-row reveal">
+    <li>{{ball:working|An orb of orange water with rising bubbles}}<span>Working</span></li>
+    <li>{{ball:calling|An orb of purple water}}<span>Needs you</span></li>
+    <li>{{ball:done|An orb of green water}}<span>Done</span></li>
+    <li>{{ball:idle|An orb of calm gray water}}<span>Idle</span></li>
+  </ul>
 </section>
 
 <section class="chap">
@@ -52,7 +56,7 @@
     <p class="text">When a session needs an answer, a banner and a pop-up point to it, and you can reply with a number or Enter. A finished reply stays marked until you have seen it.</p>
     <a class="more" href="{{ch:screens#my-turn}}">How alerts work</a>
   </div>
-  <div class="stage reveal"><figure class="frame">{{pic:ft-answer|The banner for a session that needs you, the 1, 2, 3, Enter and Esc answer buttons, and the pop-up.}}</figure></div>
+  <div class="stage reveal"><figure class="cut">{{pic:ft-answer|A purple orb beside the banner for a session that needs you, the 1, 2, 3, Enter and Esc answer buttons, and the pop-up.}}</figure></div>
 </section>
 
 <section class="chap dark split flip">
@@ -62,7 +66,7 @@
     <p class="text">The big number counts from now. Below it are the estimate for the whole task and a bar with the likely range. It is an estimate, and real times can vary a lot.</p>
     <a class="more" href="{{ch:time}}">Reading the estimate</a>
   </div>
-  <div class="stage reveal"><figure class="frame plain">{{pic:ft-eta|This request 21m 30s, about 9 minutes left, session open 2h 23m.}}</figure></div>
+  <div class="stage reveal"><figure class="cut">{{pic:ft-eta|A working session card, with its time left of about 9 minutes and range bar enlarged.}}</figure></div>
 </section>
 
 <section class="chap">
@@ -72,7 +76,7 @@
     <p class="text">Write the next request in Ezer and it goes to that session's Claude Code. Requests sent while it works are queued, and you can stop the current work. You can also fill in Claude Code's suggestion for the next request.</p>
     <a class="more" href="{{ch:session}}">Working in a session</a>
   </div>
-  <div class="stage reveal"><figure class="frame">{{pic:ft-reply|A session conversation with tool calls, a file change and the input line with Stop and Send buttons.}}</figure></div>
+  <div class="stage reveal"><figure class="cut">{{pic:ft-reply|A session conversation with tool calls, a file change and the input line with Stop and Send buttons.}}</figure></div>
 </section>
 
 <section class="chap dark">
@@ -82,7 +86,7 @@
     <p class="text">Check the weekly limit, the last 30 days and what used your allowance. Session cards show the cache state, so you can follow up before it goes cold and avoid reading the whole context again.</p>
     <a class="more" href="{{ch:time#usage}}">Usage and cache</a>
   </div>
-  <div class="stage reveal"><figure class="frame">{{pic:ft-usage|The Usage screen: weekly limit at 48.5 percent and a chart of the last 30 days.}}</figure></div>
+  <div class="stage reveal"><figure class="cut">{{pic:ft-usage|This week's limit at 48.5 percent and the last 30 days, with the prompt cache panel in front.}}</figure></div>
 </section>
 
 <section class="chap">
@@ -92,7 +96,7 @@
     <p class="text">The session map shows how projects, sessions, sub-agents and background tasks relate. In Tab history, pick past sessions and reopen them inside Ezer.</p>
     <a class="more" href="{{ch:create}}">New sessions, map and history</a>
   </div>
-  <div class="stage reveal"><figure class="frame">{{pic:ft-map|The session map: a project with its sessions, sub-agents and background tasks.}}</figure></div>
+  <div class="stage reveal"><figure class="cut">{{pic:ft-map|The session map: a project with its sessions, sub-agents and background tasks.}}</figure></div>
 </section>
 </div>
 

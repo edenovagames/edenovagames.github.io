@@ -87,6 +87,25 @@ def img_dims(name, lang):
             _dims[key] = im.size
     return _dims[key]
 
+# 화면 크기에 맞는 해상도를 브라우저가 고른다(원본은 4배율 무손실). 작은 판은 <이름>-<폭>.webp
+STEPS = (800, 1600, 3200)
+SIZES = {"hero": "(min-width:1450px) 1360px, 94vw", "hl": "(min-width:530px) 430px, 82vw", "ft-eta": "(min-width:900px) 620px, 94vw",
+         "ft": "(min-width:1260px) 1180px, 94vw", "orb": "(min-width:900px) 290px, 46vw",
+         "narrow": "340px", "mid": "(min-width:760px) 680px, 94vw", "preset": "(min-width:760px) 420px, 94vw", "shot": "(min-width:1100px) 820px, 94vw"}
+
+def srcset(name, A):
+    """name: 언어까지 붙은 이름"""
+    base = os.path.join(ROOT, "assets", "img", name)
+    with Image.open(base + ".webp") as im:
+        full = im.size[0]
+    items = [f"{A}img/{name}-{w}.webp {w}w" for w in STEPS if os.path.exists(f"{base}-{w}.webp")]
+    return ", ".join(items + [f"{A}img/{name}.webp {full}w"])
+
+def sizes(name, cls=""):
+    for key in ([cls] if cls in SIZES else []) + [name, name.split("-")[0]]:
+        if key in SIZES: return SIZES[key]
+    return SIZES["shot"]
+
 ORB_GLYPH = {
     "working": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5v11l9-5.5z"/></svg>',
     "calling": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9H11l-4 3.5v-3.5H5z"/></svg>',
@@ -108,7 +127,7 @@ def expand(body, lang, ui, depth_assets, chapters_html=""):
         src = f"{A}img/{name}-{lang}.webp"
         c = f"<figcaption>{cap}</figcaption>" if cap else ""
         return (f'<figure class="shot {cls}"><a href="{src}" target="_blank" rel="noopener">'
-                f'<img src="{src}" width="{w}" height="{h}" alt="{html.escape(alt, quote=True)}" loading="lazy" decoding="async"></a>{c}</figure>')
+                f'<img src="{src}" srcset="{srcset(name + "-" + lang, A)}" sizes="{sizes("shot", cls)}" width="{w}" height="{h}" alt="{html.escape(alt, quote=True)}" loading="lazy" decoding="async"></a>{c}</figure>')
 
     def pic(m):
         parts = [p.strip() for p in m.group(1).split("|")]
@@ -116,13 +135,19 @@ def expand(body, lang, ui, depth_assets, chapters_html=""):
         eager = len(parts) > 2 and parts[2] == "eager"
         w, h = img_dims(name, lang)
         extra = ' id="hero-shot" fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
-        return f'<img src="{A}img/{name}-{lang}.webp" width="{w}" height="{h}" alt="{html.escape(alt, quote=True)}"{extra}>'
+        return f'<img src="{A}img/{name}-{lang}-1600.webp" srcset="{srcset(name + "-" + lang, A)}" sizes="{sizes(name)}" width="{w}" height="{h}" alt="{html.escape(alt, quote=True)}"{extra}>'
+
+    def ball(m):
+        name = f"orb-{m.group(1)}"
+        return f'<img src="{A}img/{name}-800.webp" srcset="{srcset(name, A)}" sizes="{SIZES["orb"]}" width="1539" height="1539" alt="{html.escape(m.group(2).strip(), quote=True)}" loading="lazy" decoding="async">'
 
     def src(m):
         return f"{A}img/{m.group(1)}-{lang}.webp"
 
     body = re.sub(r"\{\{shot:(.*?)\}\}", shot, body, flags=re.S)
     body = re.sub(r"\{\{pic:(.*?)\}\}", pic, body, flags=re.S)
+    body = re.sub(r"\{\{ball:(\w+)\|(.*?)\}\}", ball, body)
+    body = re.sub(r"\{\{srcset:([\w-]+)\}\}", lambda m: srcset(f"{m.group(1)}-{lang}", A), body)
     body = re.sub(r"\{\{src:([\w-]+)\}\}", src, body)
     body = re.sub(r"\{\{orb:(\w+)(?::(\w+))?\}\}", lambda m: orb(m.group(1), m.group(2) or "md"), body)
     for kind, key in (("note", "tag_note"), ("tip", "tag_tip"), ("warn", "tag_warn"), ("limit", "tag_limit")):
@@ -198,7 +223,7 @@ def head(lang, ui, path, title, desc, og_image, extra_alt=True):
   {'<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>' if lang == "ko" else ''}
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   {'<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">' if lang == "ko" else ''}
-  <link rel="stylesheet" href="{A}ezer.css?v=2">
+  <link rel="stylesheet" href="{A}ezer.css?v=3">
 </head>
 '''
 
@@ -369,7 +394,7 @@ def build_guide_page(lang, slug):
 </div>
 '''
     out += site_footer(lang, ui, path)
-    out += f'<script src="{A}search-{lang}.js?v=1"></script>\n<script src="{A}ezer.js?v=1" defer></script>\n</body>\n</html>\n'
+    out += f'<script src="{A}search-{lang}.js?v=1"></script>\n<script src="{A}ezer.js?v=2" defer></script>\n</body>\n</html>\n'
     write(path, out)
     SEARCH[lang].extend(search_sections(body, title_h1 if slug else ui["guide_label"], posixpath.basename(path)))
     return heads
@@ -391,7 +416,7 @@ def build_home(lang):
     out += site_header(lang, ui, path, "home")
     out += f'<main id="main">\n{body}\n</main>\n'
     out += site_footer(lang, ui, path)
-    out += f'<script src="{A}ezer.js?v=1" defer></script>\n</body>\n</html>\n'
+    out += f'<script src="{A}ezer.js?v=2" defer></script>\n</body>\n</html>\n'
     write(path, out)
 
 def clean():

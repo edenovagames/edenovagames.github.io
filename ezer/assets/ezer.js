@@ -23,6 +23,7 @@
       var b = e.target.closest('button');
       if (!b || !img) return;
       sw.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      if (b.getAttribute('data-srcset')) img.srcset = b.getAttribute('data-srcset');
       img.src = b.getAttribute('data-src');
       img.alt = b.getAttribute('data-alt');
     });

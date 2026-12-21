@@ -73,6 +73,8 @@ for rel, p in pages.items():
         if not a.get("width") or not a.get("height"): warns.append(f"{rel}: 그림에 width/height 없음 {a.get('src')}")
         src = a.get("src", "")
         if src and not src.startswith(("http", "data:")) and not os.path.exists(os.path.join(ROOT, posixpath.normpath(posixpath.join(posixpath.dirname(rel), src)))): err(f"{rel}: 그림 파일 없음 {src}")
+        for part in filter(None, (v.strip().split(" ")[0] for v in a.get("srcset", "").split(","))):
+            if not os.path.exists(os.path.join(ROOT, posixpath.normpath(posixpath.join(posixpath.dirname(rel), part)))): err(f"{rel}: srcset 그림 파일 없음 {part}")
     for s in p.scripts:
         src = s.get("src")
         if src and src.startswith("http"): err(f"{rel}: 바깥 스크립트 {src}")
