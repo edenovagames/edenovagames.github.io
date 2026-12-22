@@ -106,15 +106,8 @@ def sizes(name, cls=""):
         if key in SIZES: return SIZES[key]
     return SIZES["shot"]
 
-ORB_GLYPH = {
-    "working": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5v11l9-5.5z"/></svg>',
-    "calling": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9H11l-4 3.5v-3.5H5z"/></svg>',
-    "done": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg>',
-    "idle": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11"/></svg>',
-}
-
 def orb(state, size="md"):
-    return f'<span class="orb {state} s-{size}" aria-hidden="true">{ORB_GLYPH[state]}</span>'
+    return f'<span class="orb {state} s-{size}" aria-hidden="true"></span>'
 
 def expand(body, lang, ui, depth_assets, chapters_html=""):
     A = depth_assets
@@ -223,7 +216,7 @@ def head(lang, ui, path, title, desc, og_image, extra_alt=True):
   {'<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>' if lang == "ko" else ''}
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   {'<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">' if lang == "ko" else ''}
-  <link rel="stylesheet" href="{A}ezer.css?v=3">
+  <link rel="stylesheet" href="{A}ezer.css?v=4">
 </head>
 '''
 
@@ -394,7 +387,7 @@ def build_guide_page(lang, slug):
 </div>
 '''
     out += site_footer(lang, ui, path)
-    out += f'<script src="{A}search-{lang}.js?v=1"></script>\n<script src="{A}ezer.js?v=2" defer></script>\n</body>\n</html>\n'
+    out += f'<script src="{A}search-{lang}.js?v=2"></script>\n<script src="{A}ezer.js?v=2" defer></script>\n</body>\n</html>\n'
     write(path, out)
     SEARCH[lang].extend(search_sections(body, title_h1 if slug else ui["guide_label"], posixpath.basename(path)))
     return heads

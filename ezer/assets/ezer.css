@@ -67,22 +67,15 @@ kbd{display:inline-block;min-width:1.7em;text-align:center;padding:.1em .5em .14
 .chip.idle{color:var(--idle);border-color:rgba(193,204,218,.4);background:rgba(193,204,218,.07)}
 .chip.soon{color:var(--gold-soft);border-color:rgba(230,182,82,.5);background:rgba(230,182,82,.08)}
 
-/* ───── 상태 구슬(앱의 상태 구슬을 본뜬 장식) ───── */
-.orb{--deep:#101721;--mid:#2d3a4b;--low:#8492a6;--net:#a9b9cb;--glint:#e3eaf2;--glow:rgba(132,146,166,.35);--spin:36s;--s:56px;
-  position:relative;display:inline-grid;place-items:center;width:var(--s);height:var(--s);flex:none;border-radius:50%;overflow:hidden;isolation:isolate;
-  background:radial-gradient(130% 95% at 50% 105%,var(--low) 0%,var(--mid) 46%,var(--deep) 100%);
-  box-shadow:0 0 0 calc(var(--s)*.03) rgba(255,255,255,.12),0 calc(var(--s)*.14) calc(var(--s)*.36) calc(var(--s)*-.1) var(--glow),inset 0 calc(var(--s)*-.08) calc(var(--s)*.2) rgba(0,0,0,.4)}
-.orb::before{content:"";position:absolute;inset:-35%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 28%,var(--net) 38%,transparent 52% 70%,var(--glint) 78%,transparent 88%);
-  opacity:.5;filter:blur(calc(var(--s)*.07));animation:orb-spin var(--spin) linear infinite}
-.orb::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
-  background:radial-gradient(58% 36% at 32% 19%,rgba(255,255,255,.62),rgba(255,255,255,0) 72%),radial-gradient(circle at 50% 50%,transparent 60%,rgba(255,255,255,.2) 78%,rgba(0,0,0,.4) 100%)}
-.orb svg{width:46%;height:46%;stroke:#fff;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55))}
-.orb.working{--deep:#4a1800;--mid:#c94b00;--low:#ff781f;--net:#ffb85c;--glint:#fff1d6;--glow:rgba(255,120,31,.55);--spin:7s}
-.orb.calling{--deep:#10052a;--mid:#371278;--low:#9154eb;--net:#db9bff;--glint:#faeeff;--glow:rgba(180,119,255,.55);--spin:22s;animation:orb-breathe 4.2s ease-in-out infinite}
-.orb.done{--deep:#00291f;--mid:#006745;--low:#00c383;--net:#65f6bb;--glint:#ebfff7;--glow:rgba(0,214,143,.42);--spin:26s}
+/* ───── 상태 구슬(앱의 구슬 그림 그대로, 내 응답 필요만 둘레의 빛이 숨 쉰다) ───── */
+.orb{--s:56px;position:relative;display:inline-block;width:var(--s);height:var(--s);flex:none;border-radius:50%;background:center/100% 100% no-repeat}
+.orb.working{background-image:url(img/orb-working-mark.webp)}
+.orb.calling{background-image:url(img/orb-calling-mark.webp)}
+.orb.done{background-image:url(img/orb-done-mark.webp)}
+.orb.idle{background-image:url(img/orb-idle-mark.webp)}
+.orb.calling::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:0 0 calc(var(--s)*.26) calc(var(--s)*.04) rgba(190,140,255,.85);animation:orb-breathe 4.2s ease-in-out infinite}
 .orb.s-sm{--s:34px}.orb.s-md{--s:56px}.orb.s-lg{--s:84px}.orb.s-xl{--s:120px}
-@keyframes orb-spin{to{transform:rotate(360deg)}}
-@keyframes orb-breathe{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
+@keyframes orb-breathe{0%,100%{opacity:.5}50%{opacity:1}}
 
 /* ───── 홈(제품 소개) ───── */
 .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}

@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../../assets/ezer.css?v=3">
+  <link rel="stylesheet" href="../../assets/ezer.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -75,19 +75,19 @@
 
 <h2 id="states">네 가지 상태<a class="anchor" href="#states" aria-label="이 절로 연결되는 링크">#</a></h2>
 
-<p>동그란 상태 표시는 물이 담긴 구슬 모양입니다. 물의 색과 움직임이 상태를 알려 주며, 상태 이름은 항상 옆에 표시됩니다.</p>
+<p>동그란 상태 표시는 물이 담긴 구슬 모양입니다. 물의 색과 움직임이 상태를 알려 주며, 상태 이름은 옆에 표시됩니다.</p>
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="표(좁은 화면에서는 옆으로 밀어 봅니다)"><table class="state-table"><thead><tr><th>상태</th><th>뜻</th></tr></thead>
 <tbody>
-<tr><td><span class="orb working s-sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5v11l9-5.5z"/></svg></span><br><strong>작업 중</strong></td><td>세션이 요청을 처리하고 있습니다. 파도치는 주황색 물.</td></tr>
-<tr><td><span class="orb calling s-sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6.5h14v9H11l-4 3.5v-3.5H5z"/></svg></span><br><strong>내 응답 필요</strong></td><td>세션이 내 답을 기다립니다. 승인할 권한이나 질문입니다. 천천히 숨 쉬는 보라색 물.</td></tr>
-<tr><td><span class="orb done s-sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9"/></svg></span><br><strong>답변 완료</strong></td><td>아직 확인하지 않은 답변이 끝났습니다. 초록색 물.</td></tr>
-<tr><td><span class="orb idle s-sm" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11"/></svg></span><br><strong>대기</strong></td><td>실행 중인 일이 없고 다음 요청을 기다립니다. 어둡고 잔잔한 물.</td></tr>
+<tr><td><span class="orb working s-sm" aria-hidden="true"></span><br><strong>작업 중</strong></td><td>세션이 요청을 처리하고 있습니다. 파도치는 주황색 물.</td></tr>
+<tr><td><span class="orb calling s-sm" aria-hidden="true"></span><br><strong>내 응답 필요</strong></td><td>세션이 내 답을 기다립니다. 승인할 권한이나 질문입니다. 천천히 숨 쉬는 보라색 물.</td></tr>
+<tr><td><span class="orb done s-sm" aria-hidden="true"></span><br><strong>답변 완료</strong></td><td>아직 확인하지 않은 답변이 끝났습니다. 초록색 물.</td></tr>
+<tr><td><span class="orb idle s-sm" aria-hidden="true"></span><br><strong>대기</strong></td><td>실행 중인 일이 없고 다음 요청을 기다립니다. 어둡고 잔잔한 물.</td></tr>
 </tbody></table></div>
 
 <div class="callout note"><span class="c-label">참고</span>기본 테마의 색입니다. 테마 프리셋은 상태 색을 바꾸므로 상태 이름을 읽어 확인합니다. 창이 트레이에 있거나 최소화되었을 때, Windows의 애니메이션 효과를 껐을 때는 모든 움직임이 멈춥니다.</div>
 
-<figure class="shot narrow"><a href="../../assets/img/g-orb-list-ko.webp" target="_blank" rel="noopener"><img src="../../assets/img/g-orb-list-ko.webp" srcset="../../assets/img/g-orb-list-ko.webp 864w" sizes="340px" width="864" height="1108" alt="내 응답 필요, 작업 중 둘, 대기, 답변 완료의 상태 표시 다섯 개가 있는 사이드바 세션 목록." loading="lazy" decoding="async"></a><figcaption>사이드바 목록.</figcaption></figure>
+<figure class="shot narrow"><a href="../../assets/img/g-orb-list-ko.webp" target="_blank" rel="noopener"><img src="../../assets/img/g-orb-list-ko.webp" srcset="../../assets/img/g-orb-list-ko.webp 912w" sizes="340px" width="912" height="1148" alt="내 응답 필요, 작업 중 둘, 대기, 답변 완료의 상태 표시 다섯 개가 있는 사이드바 세션 목록." loading="lazy" decoding="async"></a><figcaption>사이드바 목록.</figcaption></figure>
 
 <h2 id="my-turn">내 차례를 먼저<a class="anchor" href="#my-turn" aria-label="이 절로 연결되는 링크">#</a></h2>
 
@@ -125,7 +125,7 @@
   <li>페이지: <strong>세션 지도</strong>, <strong>작업</strong>, <strong>사용량</strong>, <strong>탭 히스토리</strong>, <strong>설정</strong>.</li>
 </ul>
 
-<p>사이드바를 아이콘으로 접으려면 <kbd>Ctrl</kbd> + <kbd>B</kbd>를 누르거나 사이드바와 본문 사이 경계선의 작은 손잡이를 누릅니다. Ezer가 선택을 기억합니다.</p>
+<p>사이드바를 아이콘으로 접으려면 <kbd>Ctrl</kbd> + <kbd>B</kbd>를 누르거나 사이드바와 본문 사이 경계선의 작은 손잡이를 누릅니다. Ezer가 선택을 기억합니다. 접으면 상태 이름이 보이지 않으므로 상태 표시 모서리에 작은 표시가 붙습니다. 느낌표는 내 응답 필요, 체크는 답변 완료, 두 줄은 대기이고, 작업 중에는 붙지 않습니다.</p>
 
 <figure class="shot mid"><a href="../../assets/img/g-folded-ko.webp" target="_blank" rel="noopener"><img src="../../assets/img/g-folded-ko.webp" srcset="../../assets/img/g-folded-ko-800.webp 800w, ../../assets/img/g-folded-ko-1600.webp 1600w, ../../assets/img/g-folded-ko-3200.webp 3200w, ../../assets/img/g-folded-ko.webp 4720w" sizes="(min-width:760px) 680px, 94vw" width="4720" height="3680" alt="사이드바를 아이콘으로 접은 주 창." loading="lazy" decoding="async"></a><figcaption>접힌 사이드바.</figcaption></figure>
 
@@ -172,7 +172,7 @@
   </div>
   <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">맨 위로 ↑</a></div>
 </footer>
-<script src="../../assets/search-ko.js?v=1"></script>
+<script src="../../assets/search-ko.js?v=2"></script>
 <script src="../../assets/ezer.js?v=2" defer></script>
 </body>
 </html>
