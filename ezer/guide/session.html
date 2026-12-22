@@ -58,7 +58,7 @@
     <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html">Ezer</a> / <a href="index.html">Guide</a> / Chapter 3</nav>
     <h1>Working in a session</h1>
     <p class="intro">Open a session to read its conversation and send requests from Ezer.</p>
-    <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#open">Open a session</a></li><li class="l3"><a href="#reading">Reading the conversation</a></li><li class="l3"><a href="#open-files">Open files and addresses</a></li><li class="l2"><a href="#send">Send a request</a></li><li class="l3"><a href="#send-rules">When Ezer does not send</a></li><li class="l3"><a href="#queue-stop">Queue or stop</a></li><li class="l3"><a href="#multi">Several requests and pictures</a></li><li class="l3"><a href="#suggestion">Suggested next request</a></li><li class="l2"><a href="#change">Clear, end, model and effort</a></li><li class="l2"><a href="#menu">Session menu</a></li><li class="l2"><a href="#terminal">Go to terminal</a></li></ul></details>
+    <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#open">Open a session</a></li><li class="l3"><a href="#reading">Reading the conversation</a></li><li class="l3"><a href="#open-files">Open files and addresses</a></li><li class="l2"><a href="#send">Send a request</a></li><li class="l3"><a href="#answer">Answer a question</a></li><li class="l3"><a href="#send-rules">When Ezer does not send</a></li><li class="l3"><a href="#queue-stop">Queue or stop</a></li><li class="l3"><a href="#multi">Several requests and pictures</a></li><li class="l3"><a href="#suggestion">Suggested next request</a></li><li class="l2"><a href="#change">Clear, end, model and effort</a></li><li class="l2"><a href="#menu">Session menu</a></li><li class="l2"><a href="#terminal">Go to terminal</a></li></ul></details>
     <div class="article-body">
 <h2 id="open">Open a session<a class="anchor" href="#open" aria-label="Link to this section">#</a></h2>
 
@@ -88,41 +88,72 @@
 
 <p>Hold <kbd>Ctrl</kbd> and click a highlighted file name or path to open it in your IDE (<a href="settings.html#ide">Settings → IDE</a>). A web address opens in your browser. Ezer opens only <code>http</code> and <code>https</code> addresses and files that exist on your PC. A program (<code>.exe</code>, <code>.msi</code> and similar) is never opened directly: a small menu shows its full path and offers <strong>Run</strong> or <strong>Open parent folder</strong>.</p>
 
+<p>To see only where a file is, hold <kbd>Ctrl</kbd> and <strong>right-click</strong> it. Nothing is opened or run and no menu appears: File Explorer shows the parent folder with the file selected. For a folder path, <kbd>Ctrl</kbd> + click opens that folder, and <kbd>Ctrl</kbd> + right-click opens the folder that contains it. Web addresses have no parent folder, so this does not apply to them.</p>
+
 <h2 id="send">Send a request<a class="anchor" href="#send" aria-label="Link to this section">#</a></h2>
 
-<p>Type in the input line and press <kbd>Enter</kbd>; <kbd>Shift</kbd> + <kbd>Enter</kbd> adds a line. Ezer types your text into that session's Claude Code, as if you had typed it in the terminal. You can switch this off in <strong>Settings → Requests → Send requests from the app</strong>.</p>
+<p>Type in the input line at the bottom of the session screen and press <kbd>Enter</kbd>; <kbd>Shift</kbd> + <kbd>Enter</kbd> adds a line. Ezer types your text into that session's Claude Code, as if you had typed it in the terminal. You can send to sessions opened inside Ezer and to sessions running in a terminal on this PC. You can switch this off in <strong>Settings → Requests → Send requests from the app</strong>.</p>
 
-<div class="callout warn"><span class="c-label">Heads-up</span>Requests use tokens. Claude Code handles them exactly as if you had typed them, so they count against your plan.</div>
+<div class="callout warn"><span class="c-label">Heads-up</span>Requests use tokens. Claude Code handles them exactly as if you had typed them, so they count against your plan. If a session has been idle long enough for its prompt cache to expire, a note above the input line says that the next request re-reads the whole context and uses more.</div>
+
+<p>After sending, Ezer watches the conversation. It shows <em>Delivered</em> when the request arrives, or asks you to check the terminal if it could not confirm delivery within 15 seconds. Unsent text is kept per session, so it is still there when you come back.</p>
+
+<h3 id="answer">Answer a question<a class="anchor" href="#answer" aria-label="Link to this section">#</a></h3>
+
+<p>When a session waits for you, its permission request, choice question, plan approval or folder trust check appears right above the input line. Answer it there without switching to the terminal.</p>
+
+<figure class="shot "><a href="../assets/img/g-ask-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-ask-en.webp" srcset="../assets/img/g-ask-en-800.webp 800w, ../assets/img/g-ask-en-1600.webp 1600w, ../assets/img/g-ask-en-3200.webp 3200w, ../assets/img/g-ask-en.webp 5640w" sizes="(min-width:1100px) 820px, 94vw" width="5640" height="1284" alt="A permission request: the command npm test -- checkout, the question Do you want to proceed?, the options Yes, Yes and don&#x27;t ask again, and No, with the input line, Cancel and Send below." loading="lazy" decoding="async"></a><figcaption>Check the command, then click an option or type its number.</figcaption></figure>
+
+<ul>
+  <li>Click an option, or type its number in the input line and press <kbd>Enter</kbd>.</li>
+  <li>For a choice question you can also type an answer of your own.</li>
+  <li>To add a note to a permission request, type it first and then click <strong>Yes</strong> or <strong>No</strong>.</li>
+  <li>To have a plan reworked, type what to change and send it.</li>
+  <li><strong>Cancel</strong> is the same as <kbd>Esc</kbd> in the terminal.</li>
+</ul>
+
+<p>When several options can be picked, click to tick or untick them, then press <strong>Send</strong> or <strong>Next</strong>. With several questions, move between them with <strong>‹ ›</strong> and submit on the final review screen.</p>
+
+<figure class="shot "><a href="../assets/img/g-ask-multi-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-ask-multi-en.webp" srcset="../assets/img/g-ask-multi-en-800.webp 800w, ../assets/img/g-ask-multi-en-1600.webp 1600w, ../assets/img/g-ask-multi-en-3200.webp 3200w, ../assets/img/g-ask-multi-en.webp 5640w" sizes="(min-width:1100px) 820px, 94vw" width="5640" height="1122" alt="A question with several choices: the steps Scope, Approach and Submit, three options with checkboxes, an input line for your own answer, and Cancel and Next buttons." loading="lazy" decoding="async"></a><figcaption>Two options ticked, ready for the next question.</figcaption></figure>
+
+<p>Questions and options appear as Claude Code writes them. The choice is always yours; Ezer never picks or approves for you. If the question changes while you are answering, nothing is sent and you are told. A request you were writing is set aside and comes back after you answer.</p>
+
+<div class="callout limit"><span class="c-label">Limits</span>Long commands and files are looked up in the conversation record and shown in full. If they cannot be found, Ezer says only part is shown, so check the terminal before you choose. For menus such as <code>/model</code> and screens Ezer does not recognize, a session inside Ezer opens its CLI screen below the conversation, and a session in an outside terminal gets the buttons <strong>1</strong>, <strong>2</strong>, <strong>3</strong>, <strong>Enter</strong> and <strong>Esc</strong>.</div>
 
 <h3 id="send-rules">When Ezer does not send<a class="anchor" href="#send-rules" aria-label="Link to this section">#</a></h3>
 
+<p>Ezer does not send a request in these cases.</p>
+
 <ul>
-  <li><strong>The session waits for your answer.</strong> The input line is replaced by the buttons <strong>1</strong>, <strong>2</strong>, <strong>3</strong>, <strong>Enter (default)</strong> and <strong>Esc (cancel)</strong>, which send the option shown in the terminal. Read the question first.</li>
   <li><strong>The text starts with <code>/</code> or <code>!</code></strong> in a session that runs in an outside terminal. Type it in that terminal. Sessions inside Ezer accept both.</li>
   <li><strong>The session does not run in a terminal on this PC</strong>, such as a background task.</li>
+  <li><strong>The session is still starting.</strong></li>
+  <li><strong>The text is longer than 20,000 characters.</strong></li>
 </ul>
 
-<figure class="shot "><a href="../assets/img/g-answer-bar-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-answer-bar-en.webp" srcset="../assets/img/g-answer-bar-en-800.webp 800w, ../assets/img/g-answer-bar-en-1600.webp 1600w, ../assets/img/g-answer-bar-en-3200.webp 3200w, ../assets/img/g-answer-bar-en.webp 3744w" sizes="(min-width:1100px) 820px, 94vw" width="3744" height="356" alt="The answer bar of a session that needs you: buttons 1, 2, 3, Enter (default) and Esc (cancel) with the hint that this sends the option number shown in the terminal." loading="lazy" decoding="async"></a><figcaption>The answer bar replaces the input line when a session needs you.</figcaption></figure>
-
-<p>After sending, Ezer watches the conversation. It shows <em>Delivered</em> when the request arrives, or tells you it could not confirm delivery after 15 seconds.</p>
+<p>While a session waits for your answer, the input line becomes the <a href="#answer">place to answer</a>.</p>
 
 <h3 id="queue-stop">Queue or stop<a class="anchor" href="#queue-stop" aria-label="Link to this section">#</a></h3>
 
-<p>While a session works, you can still write the next request and press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> (<kbd>Enter</kbd> works too) to send it. Claude Code queues it and handles it after the next step or when the work is done.</p>
+<p>While a session works, you can still write the next request and press <kbd>Enter</kbd> or <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to send it. Claude Code queues it and handles it after the next step or when the work is done.</p>
 
-<p>To stop the work, press <strong>Stop (Shift+Esc)</strong> or <kbd>Shift</kbd> + <kbd>Esc</kbd>. This sends one <kbd>Esc</kbd>, Claude Code's own interrupt key, to the terminal. A queued request is handled next.</p>
+<figure class="shot "><a href="../assets/img/g-queue-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-queue-en.webp" srcset="../assets/img/g-queue-en-800.webp 800w, ../assets/img/g-queue-en-1600.webp 1600w, ../assets/img/g-queue-en-3200.webp 3200w, ../assets/img/g-queue-en.webp 5640w" sizes="(min-width:1100px) 820px, 94vw" width="5640" height="306" alt="The input line of a working session with the hint to press Ctrl+Enter to send the next request, and the add request, attach, Stop (Shift+Esc) and Send buttons." loading="lazy" decoding="async"></a><figcaption>Send the next request or stop the work while a session is busy.</figcaption></figure>
+
+<p>To stop the work, press <strong>Stop (Shift+Esc)</strong> or <kbd>Shift</kbd> + <kbd>Esc</kbd>. This sends one <kbd>Esc</kbd>, Claude Code's own interrupt key, to the terminal. A queued request is handled next. If you stop before any reply, the request you sent returns to the input line.</p>
 
 <h3 id="multi">Several requests and pictures<a class="anchor" href="#multi" aria-label="Link to this section">#</a></h3>
 
-<p>The <strong>+</strong> button adds more request fields, up to 8. Ezer merges them into one message in the style you choose and shows <em>This is how it will be sent</em> first. Your wording is never changed. To attach pictures, press the paperclip, drag them in or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd>: PNG, JPG, GIF or WebP, up to 5 pictures of 20 MB each.</p>
+<p>The <strong>+</strong> button adds more request fields, up to 8. With two or more, Ezer merges them into one message in the style you choose (<strong>Connected sentence</strong>, <strong>Numbered list</strong>, or a bullet, square or dash list) and shows <em>This is what will be sent</em> first. What you asked stays the same; only the joining words and punctuation are adjusted. You can edit those words in <strong>Settings → Requests</strong>.</p>
 
-<figure class="shot "><a href="../assets/img/g-draft-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-draft-en.webp" srcset="../assets/img/g-draft-en-800.webp 800w, ../assets/img/g-draft-en-1600.webp 1600w, ../assets/img/g-draft-en-3200.webp 3200w, ../assets/img/g-draft-en.webp 3736w" sizes="(min-width:1100px) 820px, 94vw" width="3736" height="712" alt="Three request fields above the Send button, two picture previews and the style buttons Connected sentence, Numbered list, Bullet list, Square list and Dash list." loading="lazy" decoding="async"></a><figcaption>Three requests merged into one message.</figcaption></figure>
+<p>To attach pictures, press the paperclip, drag them in or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd>: PNG, JPG, GIF or WebP, up to 5 pictures of 20 MB each, sent along as file paths. Video is not attached.</p>
+
+<figure class="shot "><a href="../assets/img/g-draft-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-draft-en.webp" srcset="../assets/img/g-draft-en-800.webp 800w, ../assets/img/g-draft-en-1600.webp 1600w, ../assets/img/g-draft-en-3200.webp 3200w, ../assets/img/g-draft-en.webp 5640w" sizes="(min-width:1100px) 820px, 94vw" width="5640" height="1710" alt="Three request fields, two picture previews, the style buttons Connected sentence, Numbered list, Bullet list, Square list and Dash list, and a This is what will be sent box with the merged text and picture paths." loading="lazy" decoding="async"></a><figcaption>Three requests and two pictures merged into one message.</figcaption></figure>
 
 <h3 id="suggestion">Suggested next request<a class="anchor" href="#suggestion" aria-label="Link to this section">#</a></h3>
 
 <p>When a session is idle and its screen is open, Ezer shows Claude Code's suggested next request in the empty input line. Press <kbd>→</kbd> to fill it in. It is never sent automatically.</p>
 
-<figure class="shot "><a href="../assets/img/g-suggestion-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-suggestion-en.webp" srcset="../assets/img/g-suggestion-en-800.webp 800w, ../assets/img/g-suggestion-en-1600.webp 1600w, ../assets/img/g-suggestion-en-3200.webp 3200w, ../assets/img/g-suggestion-en.webp 3744w" sizes="(min-width:1100px) 820px, 94vw" width="3744" height="240" alt="The input line of an idle session showing the suggestion &quot;Run the tests again&quot; and the hint to press the right arrow to fill it in." loading="lazy" decoding="async"></a><figcaption>A suggestion in the input line.</figcaption></figure>
+<figure class="shot "><a href="../assets/img/g-suggestion-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-suggestion-en.webp" srcset="../assets/img/g-suggestion-en-800.webp 800w, ../assets/img/g-suggestion-en-1600.webp 1600w, ../assets/img/g-suggestion-en-3200.webp 3200w, ../assets/img/g-suggestion-en.webp 5640w" sizes="(min-width:1100px) 820px, 94vw" width="5640" height="306" alt="The input line of an idle session showing the suggestion &quot;Run the tests again&quot; and the hint to press the right arrow to fill it in." loading="lazy" decoding="async"></a><figcaption>A suggestion in the input line.</figcaption></figure>
 
 <h2 id="change">Clear, end, model and effort<a class="anchor" href="#change" aria-label="Link to this section">#</a></h2>
 
@@ -150,7 +181,7 @@
     <nav class="pager" aria-label="User guide"><a class="prev" href="screens.html" rel="prev"><small>Previous</small>← Reading the screens</a><a class="next" href="time.html" rel="next"><small>Next</small>Time left, usage and cache →</a></nav>
     <p class="updated">Screens show sample data.</p>
   </main>
-  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#open">Open a session</a></li><li class="l3"><a href="#reading">Reading the conversation</a></li><li class="l3"><a href="#open-files">Open files and addresses</a></li><li class="l2"><a href="#send">Send a request</a></li><li class="l3"><a href="#send-rules">When Ezer does not send</a></li><li class="l3"><a href="#queue-stop">Queue or stop</a></li><li class="l3"><a href="#multi">Several requests and pictures</a></li><li class="l3"><a href="#suggestion">Suggested next request</a></li><li class="l2"><a href="#change">Clear, end, model and effort</a></li><li class="l2"><a href="#menu">Session menu</a></li><li class="l2"><a href="#terminal">Go to terminal</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#open">Open a session</a></li><li class="l3"><a href="#reading">Reading the conversation</a></li><li class="l3"><a href="#open-files">Open files and addresses</a></li><li class="l2"><a href="#send">Send a request</a></li><li class="l3"><a href="#answer">Answer a question</a></li><li class="l3"><a href="#send-rules">When Ezer does not send</a></li><li class="l3"><a href="#queue-stop">Queue or stop</a></li><li class="l3"><a href="#multi">Several requests and pictures</a></li><li class="l3"><a href="#suggestion">Suggested next request</a></li><li class="l2"><a href="#change">Clear, end, model and effort</a></li><li class="l2"><a href="#menu">Session menu</a></li><li class="l2"><a href="#terminal">Go to terminal</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="footer-grid">

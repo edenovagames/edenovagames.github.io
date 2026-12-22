@@ -30,35 +30,66 @@
 
 <p>Hold <kbd>Ctrl</kbd> and click a highlighted file name or path to open it in your IDE (<a href="settings.html#ide">Settings → IDE</a>). A web address opens in your browser. Ezer opens only <code>http</code> and <code>https</code> addresses and files that exist on your PC. A program (<code>.exe</code>, <code>.msi</code> and similar) is never opened directly: a small menu shows its full path and offers <strong>Run</strong> or <strong>Open parent folder</strong>.</p>
 
+<p>To see only where a file is, hold <kbd>Ctrl</kbd> and <strong>right-click</strong> it. Nothing is opened or run and no menu appears: File Explorer shows the parent folder with the file selected. For a folder path, <kbd>Ctrl</kbd> + click opens that folder, and <kbd>Ctrl</kbd> + right-click opens the folder that contains it. Web addresses have no parent folder, so this does not apply to them.</p>
+
 <h2 id="send">Send a request</h2>
 
-<p>Type in the input line and press <kbd>Enter</kbd>; <kbd>Shift</kbd> + <kbd>Enter</kbd> adds a line. Ezer types your text into that session's Claude Code, as if you had typed it in the terminal. You can switch this off in <strong>Settings → Requests → Send requests from the app</strong>.</p>
+<p>Type in the input line at the bottom of the session screen and press <kbd>Enter</kbd>; <kbd>Shift</kbd> + <kbd>Enter</kbd> adds a line. Ezer types your text into that session's Claude Code, as if you had typed it in the terminal. You can send to sessions opened inside Ezer and to sessions running in a terminal on this PC. You can switch this off in <strong>Settings → Requests → Send requests from the app</strong>.</p>
 
-{{warn}}Requests use tokens. Claude Code handles them exactly as if you had typed them, so they count against your plan.{{/warn}}
+{{warn}}Requests use tokens. Claude Code handles them exactly as if you had typed them, so they count against your plan. If a session has been idle long enough for its prompt cache to expire, a note above the input line says that the next request re-reads the whole context and uses more.{{/warn}}
+
+<p>After sending, Ezer watches the conversation. It shows <em>Delivered</em> when the request arrives, or asks you to check the terminal if it could not confirm delivery within 15 seconds. Unsent text is kept per session, so it is still there when you come back.</p>
+
+<h3 id="answer">Answer a question</h3>
+
+<p>When a session waits for you, its permission request, choice question, plan approval or folder trust check appears right above the input line. Answer it there without switching to the terminal.</p>
+
+{{shot:g-ask|A permission request: the command npm test -- checkout, the question Do you want to proceed?, the options Yes, Yes and don't ask again, and No, with the input line, Cancel and Send below.|Check the command, then click an option or type its number.}}
+
+<ul>
+  <li>Click an option, or type its number in the input line and press <kbd>Enter</kbd>.</li>
+  <li>For a choice question you can also type an answer of your own.</li>
+  <li>To add a note to a permission request, type it first and then click <strong>Yes</strong> or <strong>No</strong>.</li>
+  <li>To have a plan reworked, type what to change and send it.</li>
+  <li><strong>Cancel</strong> is the same as <kbd>Esc</kbd> in the terminal.</li>
+</ul>
+
+<p>When several options can be picked, click to tick or untick them, then press <strong>Send</strong> or <strong>Next</strong>. With several questions, move between them with <strong>‹ ›</strong> and submit on the final review screen.</p>
+
+{{shot:g-ask-multi|A question with several choices: the steps Scope, Approach and Submit, three options with checkboxes, an input line for your own answer, and Cancel and Next buttons.|Two options ticked, ready for the next question.}}
+
+<p>Questions and options appear as Claude Code writes them. The choice is always yours; Ezer never picks or approves for you. If the question changes while you are answering, nothing is sent and you are told. A request you were writing is set aside and comes back after you answer.</p>
+
+{{limit}}Long commands and files are looked up in the conversation record and shown in full. If they cannot be found, Ezer says only part is shown, so check the terminal before you choose. For menus such as <code>/model</code> and screens Ezer does not recognize, a session inside Ezer opens its CLI screen below the conversation, and a session in an outside terminal gets the buttons <strong>1</strong>, <strong>2</strong>, <strong>3</strong>, <strong>Enter</strong> and <strong>Esc</strong>.{{/limit}}
 
 <h3 id="send-rules">When Ezer does not send</h3>
 
+<p>Ezer does not send a request in these cases.</p>
+
 <ul>
-  <li><strong>The session waits for your answer.</strong> The input line is replaced by the buttons <strong>1</strong>, <strong>2</strong>, <strong>3</strong>, <strong>Enter (default)</strong> and <strong>Esc (cancel)</strong>, which send the option shown in the terminal. Read the question first.</li>
   <li><strong>The text starts with <code>/</code> or <code>!</code></strong> in a session that runs in an outside terminal. Type it in that terminal. Sessions inside Ezer accept both.</li>
   <li><strong>The session does not run in a terminal on this PC</strong>, such as a background task.</li>
+  <li><strong>The session is still starting.</strong></li>
+  <li><strong>The text is longer than 20,000 characters.</strong></li>
 </ul>
 
-{{shot:g-answer-bar|The answer bar of a session that needs you: buttons 1, 2, 3, Enter (default) and Esc (cancel) with the hint that this sends the option number shown in the terminal.|The answer bar replaces the input line when a session needs you.}}
-
-<p>After sending, Ezer watches the conversation. It shows <em>Delivered</em> when the request arrives, or tells you it could not confirm delivery after 15 seconds.</p>
+<p>While a session waits for your answer, the input line becomes the <a href="#answer">place to answer</a>.</p>
 
 <h3 id="queue-stop">Queue or stop</h3>
 
-<p>While a session works, you can still write the next request and press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> (<kbd>Enter</kbd> works too) to send it. Claude Code queues it and handles it after the next step or when the work is done.</p>
+<p>While a session works, you can still write the next request and press <kbd>Enter</kbd> or <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to send it. Claude Code queues it and handles it after the next step or when the work is done.</p>
 
-<p>To stop the work, press <strong>Stop (Shift+Esc)</strong> or <kbd>Shift</kbd> + <kbd>Esc</kbd>. This sends one <kbd>Esc</kbd>, Claude Code's own interrupt key, to the terminal. A queued request is handled next.</p>
+{{shot:g-queue|The input line of a working session with the hint to press Ctrl+Enter to send the next request, and the add request, attach, Stop (Shift+Esc) and Send buttons.|Send the next request or stop the work while a session is busy.}}
+
+<p>To stop the work, press <strong>Stop (Shift+Esc)</strong> or <kbd>Shift</kbd> + <kbd>Esc</kbd>. This sends one <kbd>Esc</kbd>, Claude Code's own interrupt key, to the terminal. A queued request is handled next. If you stop before any reply, the request you sent returns to the input line.</p>
 
 <h3 id="multi">Several requests and pictures</h3>
 
-<p>The <strong>+</strong> button adds more request fields, up to 8. Ezer merges them into one message in the style you choose and shows <em>This is how it will be sent</em> first. Your wording is never changed. To attach pictures, press the paperclip, drag them in or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd>: PNG, JPG, GIF or WebP, up to 5 pictures of 20 MB each.</p>
+<p>The <strong>+</strong> button adds more request fields, up to 8. With two or more, Ezer merges them into one message in the style you choose (<strong>Connected sentence</strong>, <strong>Numbered list</strong>, or a bullet, square or dash list) and shows <em>This is what will be sent</em> first. What you asked stays the same; only the joining words and punctuation are adjusted. You can edit those words in <strong>Settings → Requests</strong>.</p>
 
-{{shot:g-draft|Three request fields above the Send button, two picture previews and the style buttons Connected sentence, Numbered list, Bullet list, Square list and Dash list.|Three requests merged into one message.}}
+<p>To attach pictures, press the paperclip, drag them in or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd>: PNG, JPG, GIF or WebP, up to 5 pictures of 20 MB each, sent along as file paths. Video is not attached.</p>
+
+{{shot:g-draft|Three request fields, two picture previews, the style buttons Connected sentence, Numbered list, Bullet list, Square list and Dash list, and a This is what will be sent box with the merged text and picture paths.|Three requests and two pictures merged into one message.}}
 
 <h3 id="suggestion">Suggested next request</h3>
 
