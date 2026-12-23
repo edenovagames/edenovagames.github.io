@@ -2,4 +2,4 @@
 .brand-logo img{width:auto;height:46px;border-radius:0;object-fit:contain}@media(max-width:480px){.brand-logo img{height:38px}}
 .site-header nav a{white-space:nowrap}@media(max-width:360px){.site-header{padding:0 16px}.site-header nav{gap:12px}}
 .work-item+.work-item{margin-top:clamp(64px,9vw,112px);padding-top:clamp(64px,9vw,112px);border-top:1px solid rgba(255,255,255,.07)}.work-note{margin:14px 0 0;color:#85878b;font-size:12px;line-height:1.6}.work-section>.work-item:first-child .work-actions{margin-top:24px}
-.footer-bottom.with-social{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:12px}.with-social>a:last-child{justify-self:end}.footer-bottom .youtube-link{display:flex;padding:6px;color:#85878b}.youtube-link svg{width:18px;height:13px;fill:currentColor}
+.footer-bottom>span{display:flex;align-items:center;gap:4px}.footer-bottom .youtube-link{display:flex;margin:-6px 0;padding:6px;color:#85878b}.footer-bottom .youtube-link:hover{color:#bebfc2}.youtube-link svg{width:16px;height:11px;fill:currentColor}
