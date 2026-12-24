@@ -4,7 +4,7 @@ import os, re, sys, posixpath
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ALLOWED_EXT = ("https://fonts.googleapis.com", "https://fonts.gstatic.com", "https://cdn.jsdelivr.net", "https://discord.gg/8FfDSK63Q",
+ALLOWED_EXT = ("https://fonts.googleapis.com", "https://fonts.gstatic.com", "https://cdn.jsdelivr.net", "https://discord.gg/Gcs8RuXbwp",
                "https://edenovagames.github.io/", "mailto:edenovagames@gmail.com")
 errors, warns = [], []
 

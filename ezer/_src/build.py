@@ -8,7 +8,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # .../ezer
 SRC = os.path.join(ROOT, "_src")
 BASE = "https://edenovagames.github.io/ezer/"
-DISCORD = "https://discord.gg/8FfDSK63Q"
+DISCORD = "https://discord.gg/Gcs8RuXbwp"
 EMAIL = "edenovagames@gmail.com"
 
 CHAPTERS = ["start", "screens", "session", "time", "create", "settings", "privacy", "help"]
