@@ -58,7 +58,7 @@
     <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html">Ezer</a> / <a href="index.html">가이드</a> / 장 5</nav>
     <h1>새 세션, 지도, 히스토리</h1>
     <p class="intro">Ezer에서 세션을 시작하고, 이전 세션을 이어 가고, 세션과 작업의 관계를 확인합니다.</p>
-    <details class="inline-toc"><summary>이 페이지에서</summary><ul><li class="l2"><a href="#new">새 세션 시작</a></li><li class="l3"><a href="#where">열리는 곳</a></li><li class="l2"><a href="#continue">새 세션에서 이어가기</a></li><li class="l3"><a href="#resume-fork">이어서 열기와 갈라서 열기</a></li><li class="l2"><a href="#keep">앱을 끝낼 때</a></li><li class="l2"><a href="#palette">명령 팔레트</a></li><li class="l2"><a href="#map">세션 지도</a></li><li class="l3"><a href="#broadcast">여러 세션에 같은 요청 보내기</a></li><li class="l2"><a href="#tasks">작업</a></li><li class="l2"><a href="#history">탭 히스토리</a></li></ul></details>
+    <details class="inline-toc"><summary>이 페이지에서</summary><ul><li class="l2"><a href="#new">새 세션 시작</a></li><li class="l3"><a href="#where">열리는 곳</a></li><li class="l2"><a href="#continue">새 세션에서 이어가기</a></li><li class="l3"><a href="#resume-fork">이어서 열기와 갈라서 열기</a></li><li class="l2"><a href="#keep">앱을 끝낼 때</a></li><li class="l2"><a href="#palette">명령 팔레트</a></li><li class="l2"><a href="#map">세션 지도</a></li><li class="l3"><a href="#broadcast">여러 세션에 같은 요청 보내기</a></li><li class="l2"><a href="#tasks">작업</a></li><li class="l2"><a href="#history">세션 히스토리</a></li></ul></details>
     <div class="article-body">
 <h2 id="new">새 세션 시작<a class="anchor" href="#new" aria-label="이 절로 연결되는 링크">#</a></h2>
 
@@ -93,7 +93,7 @@
 
 <h3 id="resume-fork">이어서 열기와 갈라서 열기<a class="anchor" href="#resume-fork" aria-label="이 절로 연결되는 링크">#</a></h3>
 
-<p>탭 히스토리나 지도에서 이전 세션을 열 때 <strong>이어서 열기</strong>나 <strong>갈라서 열기</strong>를 고릅니다. 갈라서 열면 모든 것을 기억하는 새 세션에 쓰며, 원래 세션은 그대로 남습니다. 이미 실행 중인 대화는 이어서 열지 않습니다. 한 대화에 세션 둘이 쓰면 대화가 갈라지기 때문입니다.</p>
+<p>세션 히스토리나 지도에서 이전 세션을 열 때 <strong>이어서 열기</strong>나 <strong>갈라서 열기</strong>를 고릅니다. 갈라서 열면 모든 것을 기억하는 새 세션에 쓰며, 원래 세션은 그대로 남습니다. 이미 실행 중인 대화는 이어서 열지 않습니다. 한 대화에 세션 둘이 쓰면 대화가 갈라지기 때문입니다.</p>
 
 <h2 id="keep">앱을 끝낼 때<a class="anchor" href="#keep" aria-label="이 절로 연결되는 링크">#</a></h2>
 
@@ -132,11 +132,11 @@
 
 <figure class="shot mid"><a href="../../assets/img/g-tasks-ko.webp" target="_blank" rel="noopener"><img src="../../assets/img/g-tasks-ko.webp" srcset="../../assets/img/g-tasks-ko-800.webp 800w, ../../assets/img/g-tasks-ko-1600.webp 1600w, ../../assets/img/g-tasks-ko-3200.webp 3200w, ../../assets/img/g-tasks-ko.webp 3720w" sizes="(min-width:760px) 680px, 94vw" width="3720" height="2000" alt="서브에이전트와 백그라운드 명령의 목록과 오른쪽 상세 패널이 있는 작업 화면." loading="lazy" decoding="async"></a><figcaption>작업 화면.</figcaption></figure>
 
-<h2 id="history">탭 히스토리<a class="anchor" href="#history" aria-label="이 절로 연결되는 링크">#</a></h2>
+<h2 id="history">세션 히스토리<a class="anchor" href="#history" aria-label="이 절로 연결되는 링크">#</a></h2>
 
-<p>PC를 다시 시작하면 터미널 탭은 사라지지만 세션은 남아 있습니다. <strong>탭 히스토리</strong>는 쓴 세션을 <strong>날짜별</strong> 또는 <strong>폴더 경로별</strong>로 나열합니다. 다시 열 세션을 체크하고 아래의 열기 단추를 누르면, Ezer가 각각을 Ezer 안에서 <code>claude --resume</code>으로 엽니다. 하나는 대화로 열리고, 여럿은 세션 목록으로 갑니다.</p>
+<p>PC를 다시 시작하면 터미널 탭은 사라지지만 세션은 남아 있습니다. <strong>세션 히스토리</strong>는 쓴 세션을 <strong>날짜별</strong> 또는 <strong>폴더 경로별</strong>로 나열합니다. 다시 열 세션을 체크하고 아래의 열기 단추를 누르면, Ezer가 각각을 Ezer 안에서 <code>claude --resume</code>으로 엽니다. 하나는 대화로 열리고, 여럿은 세션 목록으로 갑니다.</p>
 
-<figure class="shot "><a href="../../assets/img/g-history-ko.webp" target="_blank" rel="noopener"><img src="../../assets/img/g-history-ko.webp" srcset="../../assets/img/g-history-ko-800.webp 800w, ../../assets/img/g-history-ko-1600.webp 1600w, ../../assets/img/g-history-ko-3200.webp 3200w, ../../assets/img/g-history-ko.webp 3720w" sizes="(min-width:1100px) 820px, 94vw" width="3720" height="3600" alt="체크박스, 검색창, 모두 펼치기·모두 접기, 아래쪽 열기 단추가 있는 날짜별 탭 히스토리." loading="lazy" decoding="async"></a><figcaption>날짜별로 정렬한 탭 히스토리.</figcaption></figure>
+<figure class="shot "><a href="../../assets/img/g-history-ko.webp" target="_blank" rel="noopener"><img src="../../assets/img/g-history-ko.webp" srcset="../../assets/img/g-history-ko-800.webp 800w, ../../assets/img/g-history-ko-1600.webp 1600w, ../../assets/img/g-history-ko-3200.webp 3200w, ../../assets/img/g-history-ko.webp 3720w" sizes="(min-width:1100px) 820px, 94vw" width="3720" height="3600" alt="체크박스, 검색창, 모두 펼치기·모두 접기, 아래쪽 열기 단추가 있는 날짜별 세션 히스토리." loading="lazy" decoding="async"></a><figcaption>날짜별로 정렬한 세션 히스토리.</figcaption></figure>
 
 <ul>
   <li><kbd>Ctrl</kbd> + <kbd>F</kbd>로 검색합니다. 입력한 낱말이 모두 제목, 폴더, 첫 요청에 있어야 목록에 남습니다.</li>
@@ -149,7 +149,7 @@
     <nav class="pager" aria-label="사용 가이드"><a class="prev" href="time.html" rel="prev"><small>이전</small>← 남은 시간, 사용량, 캐시</a><a class="next" href="settings.html" rel="next"><small>다음</small>설정, IDE, 테마 →</a></nav>
     <p class="updated">화면의 내용은 예시 데이터입니다.</p>
   </main>
-  <aside class="toc" aria-label="이 페이지에서"><h2>이 페이지에서</h2><ul><li class="l2"><a href="#new">새 세션 시작</a></li><li class="l3"><a href="#where">열리는 곳</a></li><li class="l2"><a href="#continue">새 세션에서 이어가기</a></li><li class="l3"><a href="#resume-fork">이어서 열기와 갈라서 열기</a></li><li class="l2"><a href="#keep">앱을 끝낼 때</a></li><li class="l2"><a href="#palette">명령 팔레트</a></li><li class="l2"><a href="#map">세션 지도</a></li><li class="l3"><a href="#broadcast">여러 세션에 같은 요청 보내기</a></li><li class="l2"><a href="#tasks">작업</a></li><li class="l2"><a href="#history">탭 히스토리</a></li></ul></aside>
+  <aside class="toc" aria-label="이 페이지에서"><h2>이 페이지에서</h2><ul><li class="l2"><a href="#new">새 세션 시작</a></li><li class="l3"><a href="#where">열리는 곳</a></li><li class="l2"><a href="#continue">새 세션에서 이어가기</a></li><li class="l3"><a href="#resume-fork">이어서 열기와 갈라서 열기</a></li><li class="l2"><a href="#keep">앱을 끝낼 때</a></li><li class="l2"><a href="#palette">명령 팔레트</a></li><li class="l2"><a href="#map">세션 지도</a></li><li class="l3"><a href="#broadcast">여러 세션에 같은 요청 보내기</a></li><li class="l2"><a href="#tasks">작업</a></li><li class="l2"><a href="#history">세션 히스토리</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="footer-grid">
