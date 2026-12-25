@@ -4,7 +4,7 @@
 
 <h2 id="open">Open a session</h2>
 
-<p>Click a card or a name in the sidebar. The header shows the state, title, model and thinking level. Below it are three tabs and the action buttons:</p>
+<p>Click a card or a name in the sidebar. The header shows the state and title. The model and thinking level are to the left of the send button in the input line. Below the header are three tabs and the action buttons:</p>
 
 <ul>
   <li><strong>Conversation</strong>: your requests, the replies and the work in between. New lines appear as the session works.</li>
@@ -44,19 +44,19 @@
 
 <p>When a session waits for you, its permission request, choice question, plan approval or folder trust check appears right above the input line. Answer it there without switching to the terminal.</p>
 
-{{shot:g-ask|A permission request: the command npm test -- checkout, the question Do you want to proceed?, the options Yes, Yes and don't ask again, and No, with the input line, Cancel and Send below.|Check the command, then click an option or type its number.}}
+{{shot:g-ask|A permission request: the command npm test -- checkout, the question Do you want to proceed?, the options Yes, Yes and don't ask again, and No, with the input line and the cancel button below.|Check the command, then click an option or type its number.}}
 
 <ul>
   <li>Click an option, or type its number in the input line and press <kbd>Enter</kbd>.</li>
   <li>For a choice question you can also type an answer of your own.</li>
   <li>To add a note to a permission request, type it first and then click <strong>Yes</strong> or <strong>No</strong>.</li>
   <li>To have a plan reworked, type what to change and send it.</li>
-  <li><strong>Cancel</strong> is the same as <kbd>Esc</kbd> in the terminal.</li>
+  <li><strong>Cancel (✕)</strong> is the same as <kbd>Esc</kbd> in the terminal.</li>
 </ul>
 
-<p>When several options can be picked, click to tick or untick them, then press <strong>Send</strong> or <strong>Next</strong>. With several questions, move between them with <strong>‹ ›</strong> and submit on the final review screen.</p>
+<p>When several options can be picked, click to tick or untick them, then press <strong>Send (↑)</strong> or <strong>Next (→)</strong>. With several questions, move between them with <strong>‹ ›</strong> and submit on the final review screen.</p>
 
-{{shot:g-ask-multi|A question with several choices: the steps Scope, Approach and Submit, three options with checkboxes, an input line for your own answer, and Cancel and Next buttons.|Two options ticked, ready for the next question.}}
+{{shot:g-ask-multi|A question with several choices: the steps Scope, Approach and Submit, three options with checkboxes, an input line for your own answer, and the next button.|Two options ticked, ready for the next question.}}
 
 <p>Questions and options appear as Claude Code writes them. The choice is always yours; Ezer never picks or approves for you. If the question changes while you are answering, nothing is sent and you are told. A request you were writing is set aside and comes back after you answer.</p>
 
@@ -79,13 +79,13 @@
 
 <p>While a session works, you can still write the next request and press <kbd>Enter</kbd> or <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to send it. Claude Code queues it and handles it after the next step or when the work is done.</p>
 
-{{shot:g-queue|The input line of a working session with the hint to press Ctrl+Enter to send the next request, and the add request, attach, Stop (Shift+Esc) and Send buttons.|Send the next request or stop the work while a session is busy.}}
+{{shot:g-queue|The input line of a working session with the hint to press Ctrl+Enter to send the next request, the add request and attach buttons, the model name and the stop button.|Send the next request or stop the work while a session is busy.}}
 
-<p>To stop the work, press <strong>Stop (Shift+Esc)</strong> or <kbd>Shift</kbd> + <kbd>Esc</kbd>. This sends one <kbd>Esc</kbd>, Claude Code's own interrupt key, to the terminal. A queued request is handled next. If you stop before any reply, the request you sent returns to the input line.</p>
+<p>To stop the work, press <strong>Stop (■)</strong> at the right of the input line or <kbd>Shift</kbd> + <kbd>Esc</kbd>. While you type, that button becomes <strong>Send (↑)</strong>. Stopping sends one <kbd>Esc</kbd>, Claude Code's own interrupt key, to the terminal. A queued request is handled next. If you stop before any reply, the request you sent returns to the input line.</p>
 
 <h3 id="multi">Several requests and pictures</h3>
 
-<p>The <strong>+</strong> button adds more request fields, up to 8. With two or more, Ezer merges them into one message in the style you choose (<strong>Connected sentence</strong>, <strong>Numbered list</strong>, or a bullet, square or dash list) and shows <em>This is what will be sent</em> first. What you asked stays the same; only the joining words and punctuation are adjusted. You can edit those words in <strong>Settings → Requests</strong>.</p>
+<p>The <strong>Add a request</strong> button (the list icon beside the input line) adds more request fields, up to 8. With two or more, Ezer merges them into one message in the style you choose (<strong>Connected sentence</strong>, <strong>Numbered list</strong>, or a bullet, square or dash list) and shows <em>This is what will be sent</em> first. What you asked stays the same; only the joining words and punctuation are adjusted. You can edit those words in <strong>Settings → Requests</strong>.</p>
 
 <p>To attach pictures, press the paperclip, drag them in or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd>: PNG, JPG, GIF or WebP, up to 5 pictures of 20 MB each, sent along as file paths. Video is not attached. Attached pictures show as small previews: click one to see it larger, or press the <strong>×</strong> in its corner to remove it.</p>
 
@@ -104,7 +104,7 @@
 <ul>
   <li><strong>Clear</strong> runs <code>/clear</code> and follows the session into its new, empty conversation. You can reopen the old one from <a href="create.html#history">Session history</a>.</li>
   <li><strong>End</strong> runs <code>/exit</code>. Press it twice (<em>Click again to end</em>). Ezer never kills the process.</li>
-  <li><strong>Model · Effort</strong> sets the model (<code>/model</code>) and the thinking level (<code>/effort</code>), from the next request on.</li>
+  <li>The <strong>model name</strong>, to the left of the send button, sets the model (<code>/model</code>) and the thinking level (<code>/effort</code>), from the next request on.</li>
 </ul>
 
 {{warn}}A new model starts a new prompt cache, so the next request reads the whole context again and uses more tokens. Ezer says so before you choose. The choice is also saved as Claude Code's default for new sessions, except effort <em>max</em>, which applies to this session only.{{/warn}}

@@ -17,6 +17,9 @@
 }
 :root:lang(ko){font-family:var(--font-ko);--font-head:var(--font-ko)}
 *{box-sizing:border-box}
+/* 이미지는 끌 수 없다(스크립트를 꺼도 같다). 오른쪽 클릭으로 저장하는 것은 그대로 되도록 pointer-events 는 건드리지 않는다. */
+img,picture,svg,video{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none}a:has(img),a:has(svg){-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none}
+html:has(img:active,svg:active,video:active) *{-webkit-user-select:none!important;user-select:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 24px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--body);font-size:17px;line-height:1.75}
 :lang(ko){word-break:keep-all;overflow-wrap:break-word}

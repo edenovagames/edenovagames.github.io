@@ -28,12 +28,12 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../../assets/ezer.css?v=5">
+  <link rel="stylesheet" href="../../assets/ezer.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="lnav" id="top">
-  <a class="wordmark" href="../index.html" aria-label="Ezer"><img src="../../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
+  <a class="wordmark" draggable="false" href="../index.html" aria-label="Ezer"><img draggable="false" src="../../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
   <nav class="lnav-links" aria-label="Ezer">
     <a href="../index.html#overview">개요</a><a href="../index.html#highlights">하이라이트</a><a href="../index.html#features">기능</a><a href="../index.html#privacy">개인정보</a><a href="index.html" aria-current="page">가이드</a>
   </nav>
@@ -70,7 +70,7 @@
   <li><strong>세션 열기</strong>를 누릅니다.</li>
 </ol>
 
-<figure class="shot mid"><a href="../../assets/img/g-newsession-ko.webp" target="_blank" rel="noopener"><img src="../../assets/img/g-newsession-ko.webp" srcset="../../assets/img/g-newsession-ko-800.webp 800w, ../../assets/img/g-newsession-ko-1600.webp 1600w, ../../assets/img/g-newsession-ko.webp 3120w" sizes="(min-width:760px) 680px, 94vw" width="3120" height="2052" alt="작업 폴더, 첫 요청, 고급 옵션과 백그라운드로 시작·취소·세션 열기 단추가 있는 새 세션 창." loading="lazy" decoding="async"></a><figcaption>새 세션 창.</figcaption></figure>
+<figure class="shot mid"><a href="../../assets/img/g-newsession-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-newsession-ko.webp" srcset="../../assets/img/g-newsession-ko-800.webp 800w, ../../assets/img/g-newsession-ko-1600.webp 1600w, ../../assets/img/g-newsession-ko.webp 3200w" sizes="(min-width:760px) 680px, 94vw" width="3200" height="1760" alt="작업 폴더, 첫 요청, 고급 옵션과 백그라운드로 시작·취소·세션 열기 단추가 있는 새 세션 창." loading="lazy" decoding="async"></a><figcaption>새 세션 창.</figcaption></figure>
 
 <p><strong>고급 옵션</strong>에서 이름, 모델, 생각 정도, 권한 방식, git worktree, 에이전트, 추가 폴더, MCP 설정 파일을 정합니다. <em>기본</em>으로 둔 항목은 아무것도 넘기지 않으므로 Claude Code가 자기 설정을 그대로 씁니다. Ezer는 권한을 대신 승인하지 않습니다.</p>
 
@@ -114,7 +114,7 @@
 
 <p><strong>세션 지도</strong>를 열거나 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>을 누릅니다. 프로젝트, 세션, 서브에이전트, 백그라운드 작업을 트리로 보여 주며 색은 다른 화면과 같습니다. 내 응답이 필요한 상자는 보라색 테두리로 강조됩니다.</p>
 
-<figure class="shot "><a href="../../assets/img/g-map-ko.webp" target="_blank" rel="noopener"><img src="../../assets/img/g-map-ko.webp" srcset="../../assets/img/g-map-ko-800.webp 800w, ../../assets/img/g-map-ko-1600.webp 1600w, ../../assets/img/g-map-ko-3200.webp 3200w, ../../assets/img/g-map-ko.webp 3702w" sizes="(min-width:1100px) 820px, 94vw" width="3702" height="2478" alt="프로젝트 상자 셋과 각 세션, 서브에이전트, 작업, 맨 위 개수 막대가 보이는 세션 지도." loading="lazy" decoding="async"></a><figcaption>예시 데이터로 그린 세션 지도.</figcaption></figure>
+<figure class="shot "><a href="../../assets/img/g-map-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-map-ko.webp" srcset="../../assets/img/g-map-ko-800.webp 800w, ../../assets/img/g-map-ko-1600.webp 1600w, ../../assets/img/g-map-ko-3200.webp 3200w, ../../assets/img/g-map-ko.webp 3760w" sizes="(min-width:1100px) 820px, 94vw" width="3760" height="3200" alt="프로젝트 상자 셋과 각 세션, 서브에이전트, 작업, 맨 위 개수 막대가 보이는 세션 지도." loading="lazy" decoding="async"></a><figcaption>예시 데이터로 그린 세션 지도.</figcaption></figure>
 
 <ul>
   <li>맨 위 막대는 지도에 있는 것의 개수를 세고, 필터로도 쓰입니다.</li>
@@ -130,13 +130,13 @@
 
 <p><strong>작업</strong>은 서브에이전트, 백그라운드 명령, 백그라운드 세션을 상태와 실행 시간과 함께 나열합니다. <strong>전체</strong>, <strong>실행 중</strong>, <strong>작업 완료</strong>, <strong>실패</strong>로 거르고, 하나를 골라 자세한 내용과 출력을 따라 봅니다. 진행률은 표시되지 않습니다.</p>
 
-<figure class="shot mid"><a href="../../assets/img/g-tasks-ko.webp" target="_blank" rel="noopener"><img src="../../assets/img/g-tasks-ko.webp" srcset="../../assets/img/g-tasks-ko-800.webp 800w, ../../assets/img/g-tasks-ko-1600.webp 1600w, ../../assets/img/g-tasks-ko-3200.webp 3200w, ../../assets/img/g-tasks-ko.webp 3720w" sizes="(min-width:760px) 680px, 94vw" width="3720" height="2000" alt="서브에이전트와 백그라운드 명령의 목록과 오른쪽 상세 패널이 있는 작업 화면." loading="lazy" decoding="async"></a><figcaption>작업 화면.</figcaption></figure>
+<figure class="shot mid"><a href="../../assets/img/g-tasks-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-tasks-ko.webp" srcset="../../assets/img/g-tasks-ko-800.webp 800w, ../../assets/img/g-tasks-ko-1600.webp 1600w, ../../assets/img/g-tasks-ko-3200.webp 3200w, ../../assets/img/g-tasks-ko.webp 3760w" sizes="(min-width:760px) 680px, 94vw" width="3760" height="2480" alt="서브에이전트와 백그라운드 명령의 목록과 오른쪽 상세 패널이 있는 작업 화면." loading="lazy" decoding="async"></a><figcaption>작업 화면.</figcaption></figure>
 
 <h2 id="history">세션 히스토리<a class="anchor" href="#history" aria-label="이 절로 연결되는 링크">#</a></h2>
 
 <p>PC를 다시 시작하면 터미널 탭은 사라지지만 세션은 남아 있습니다. <strong>세션 히스토리</strong>는 쓴 세션을 <strong>날짜별</strong> 또는 <strong>폴더 경로별</strong>로 나열합니다. 다시 열 세션을 체크하고 아래의 열기 단추를 누르면, Ezer가 각각을 Ezer 안에서 <code>claude --resume</code>으로 엽니다. 하나는 대화로 열리고, 여럿은 세션 목록으로 갑니다.</p>
 
-<figure class="shot "><a href="../../assets/img/g-history-ko.webp" target="_blank" rel="noopener"><img src="../../assets/img/g-history-ko.webp" srcset="../../assets/img/g-history-ko-800.webp 800w, ../../assets/img/g-history-ko-1600.webp 1600w, ../../assets/img/g-history-ko-3200.webp 3200w, ../../assets/img/g-history-ko.webp 3720w" sizes="(min-width:1100px) 820px, 94vw" width="3720" height="3600" alt="체크박스, 검색창, 모두 펼치기·모두 접기, 아래쪽 열기 단추가 있는 날짜별 세션 히스토리." loading="lazy" decoding="async"></a><figcaption>날짜별로 정렬한 세션 히스토리.</figcaption></figure>
+<figure class="shot "><a href="../../assets/img/g-history-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-history-ko.webp" srcset="../../assets/img/g-history-ko-800.webp 800w, ../../assets/img/g-history-ko-1600.webp 1600w, ../../assets/img/g-history-ko-3200.webp 3200w, ../../assets/img/g-history-ko.webp 3760w" sizes="(min-width:1100px) 820px, 94vw" width="3760" height="3600" alt="체크박스, 검색창, 모두 펼치기·모두 접기, 아래쪽 열기 단추가 있는 날짜별 세션 히스토리." loading="lazy" decoding="async"></a><figcaption>날짜별로 정렬한 세션 히스토리.</figcaption></figure>
 
 <ul>
   <li><kbd>Ctrl</kbd> + <kbd>F</kbd>로 검색합니다. 입력한 낱말이 모두 제목, 폴더, 첫 요청에 있어야 목록에 남습니다.</li>
@@ -174,7 +174,7 @@
   </div>
   <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">맨 위로 ↑</a></div>
 </footer>
-<script src="../../assets/search-ko.js?v=2"></script>
+<script src="../../assets/search-ko.js?v=3"></script>
 <script src="../../assets/ezer.js?v=2" defer></script>
 </body>
 </html>

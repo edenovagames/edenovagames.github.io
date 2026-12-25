@@ -122,8 +122,8 @@ def expand(body, lang, ui, depth_assets, chapters_html=""):
         w, h = img_dims(name, lang)
         src = f"{A}img/{name}-{lang}.webp"
         c = f"<figcaption>{cap}</figcaption>" if cap else ""
-        return (f'<figure class="shot {cls}"><a href="{src}" target="_blank" rel="noopener">'
-                f'<img src="{src}" srcset="{srcset(name + "-" + lang, A)}" sizes="{sizes("shot", cls)}" width="{w}" height="{h}" alt="{html.escape(alt, quote=True)}" loading="lazy" decoding="async"></a>{c}</figure>')
+        return (f'<figure class="shot {cls}"><a href="{src}" target="_blank" rel="noopener" draggable="false">'
+                f'<img draggable="false" src="{src}" srcset="{srcset(name + "-" + lang, A)}" sizes="{sizes("shot", cls)}" width="{w}" height="{h}" alt="{html.escape(alt, quote=True)}" loading="lazy" decoding="async"></a>{c}</figure>')
 
     def pic(m):
         parts = [p.strip() for p in m.group(1).split("|")]
@@ -131,7 +131,7 @@ def expand(body, lang, ui, depth_assets, chapters_html=""):
         eager = len(parts) > 2 and parts[2] == "eager"
         w, h = img_dims(name, lang)
         extra = ' id="hero-shot" fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
-        return f'<img src="{A}img/{name}-{lang}-1600.webp" srcset="{srcset(name + "-" + lang, A)}" sizes="{sizes(name)}" width="{w}" height="{h}" alt="{html.escape(alt, quote=True)}"{extra}>'
+        return f'<img draggable="false" src="{A}img/{name}-{lang}-1600.webp" srcset="{srcset(name + "-" + lang, A)}" sizes="{sizes(name)}" width="{w}" height="{h}" alt="{html.escape(alt, quote=True)}"{extra}>'
 
     def demo(m):
         # 홈의 재생 데모(assets/demo-<이름>.js 가 채운다). 누를 수 있는 것은 장면 이름뿐이다(map-card 는 움직이는 그림).
@@ -145,7 +145,7 @@ def expand(body, lang, ui, depth_assets, chapters_html=""):
 
     def ball(m):
         name = f"orb-{m.group(1)}"
-        still = f'<img src="{A}img/{name}-800.webp" srcset="{srcset(name, A)}" sizes="{SIZES["orb"]}" width="1539" height="1539" alt="{html.escape(m.group(2).strip(), quote=True)}" loading="lazy" decoding="async">'
+        still = f'<img draggable="false" src="{A}img/{name}-800.webp" srcset="{srcset(name, A)}" sizes="{SIZES["orb"]}" width="1539" height="1539" alt="{html.escape(m.group(2).strip(), quote=True)}" loading="lazy" decoding="async">'
         # 물이 흐르는 GIF(바탕색은 .chap.dark 와 같다). 선명도가 더 필요한 화면만 1200 판을 받는다.
         # 동작 줄이기를 켠 방문자에게는 <img> 의 정지 그림이 보인다.
         for w in ORB_STEPS:
@@ -238,7 +238,7 @@ def head(lang, ui, path, title, desc, og_image, extra_alt=True, extra=""):
   {'<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>' if lang == "ko" else ''}
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   {f'<link rel="stylesheet" href="{PRETENDARD}">' if lang == "ko" else ''}
-  <link rel="stylesheet" href="{A}ezer.css?v=5">{extra}
+  <link rel="stylesheet" href="{A}ezer.css?v=6">{extra}
 </head>
 '''
 
@@ -266,7 +266,7 @@ def site_header(lang, ui, path, current):
     return f'''<body>
 <a class="skip" href="#main">{ui["skip"]}</a>
 <header class="lnav" id="top">
-  <a class="wordmark" href="{home}" aria-label="Ezer"><img src="{A}ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
+  <a class="wordmark" draggable="false" href="{home}" aria-label="Ezer"><img draggable="false" src="{A}ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
   <nav class="lnav-links" aria-label="Ezer">
     {sec("overview", ui["nav_home"])}{sec("highlights", ui["nav_hl"])}{sec("features", ui["nav_ft"])}{sec("privacy", ui["nav_pv"])}{gsec}
   </nav>
@@ -409,7 +409,7 @@ def build_guide_page(lang, slug):
 </div>
 '''
     out += site_footer(lang, ui, path)
-    out += f'<script src="{A}search-{lang}.js?v=2"></script>\n<script src="{A}ezer.js?v=2" defer></script>\n</body>\n</html>\n'
+    out += f'<script src="{A}search-{lang}.js?v=3"></script>\n<script src="{A}ezer.js?v=2" defer></script>\n</body>\n</html>\n'
     write(path, out)
     SEARCH[lang].extend(search_sections(body, title_h1 if slug else ui["guide_label"], posixpath.basename(path)))
     return heads
@@ -428,14 +428,14 @@ def build_home(lang):
     body = expand(body, lang, ui, A)
     desc = meta["desc"]
     # 데모는 앱의 글꼴(Pretendard)을 쓴다. 영어 쪽에는 이 글꼴이 없으므로 여기서만 더한다.
-    extra = f'\n  <link rel="stylesheet" href="{A}demo-reply.css?v=4">\n  <link rel="stylesheet" href="{A}demo-map.css?v=3">'
+    extra = f'\n  <link rel="stylesheet" href="{A}demo-reply.css?v=5">\n  <link rel="stylesheet" href="{A}demo-map.css?v=3">'
     if lang == "en":
         extra = f'\n  <link rel="stylesheet" href="{PRETENDARD}">' + extra
     out = head(lang, ui, path, ui["home_title"], desc, f"og-ezer-{lang}.png", extra=extra)
     out += site_header(lang, ui, path, "home")
     out += f'<main id="main">\n{body}\n</main>\n'
     out += site_footer(lang, ui, path)
-    out += f'<script src="{A}ezer.js?v=2" defer></script>\n<script src="{A}demo-reply.js?v=4" defer></script>\n<script src="{A}demo-map.js?v=3" defer></script>\n</body>\n</html>\n'
+    out += f'<script src="{A}ezer.js?v=2" defer></script>\n<script src="{A}demo-reply.js?v=5" defer></script>\n<script src="{A}demo-map.js?v=3" defer></script>\n</body>\n</html>\n'
     write(path, out)
 
 def clean():

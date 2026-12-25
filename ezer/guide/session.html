@@ -28,12 +28,12 @@
   
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="../assets/ezer.css?v=5">
+  <link rel="stylesheet" href="../assets/ezer.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="lnav" id="top">
-  <a class="wordmark" href="../index.html" aria-label="Ezer"><img src="../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
+  <a class="wordmark" draggable="false" href="../index.html" aria-label="Ezer"><img draggable="false" src="../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
   <nav class="lnav-links" aria-label="Ezer">
     <a href="../index.html#overview">Overview</a><a href="../index.html#highlights">Highlights</a><a href="../index.html#features">Features</a><a href="../index.html#privacy">Privacy</a><a href="index.html" aria-current="page">Guide</a>
   </nav>
@@ -62,7 +62,7 @@
     <div class="article-body">
 <h2 id="open">Open a session<a class="anchor" href="#open" aria-label="Link to this section">#</a></h2>
 
-<p>Click a card or a name in the sidebar. The header shows the state, title, model and thinking level. Below it are three tabs and the action buttons:</p>
+<p>Click a card or a name in the sidebar. The header shows the state and title. The model and thinking level are to the left of the send button in the input line. Below the header are three tabs and the action buttons:</p>
 
 <ul>
   <li><strong>Conversation</strong>: your requests, the replies and the work in between. New lines appear as the session works.</li>
@@ -70,7 +70,7 @@
   <li><strong>Requests only</strong>: every request in this session, newest first.</li>
 </ul>
 
-<figure class="shot "><a href="../assets/img/g-chat-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-chat-en.webp" srcset="../assets/img/g-chat-en-800.webp 800w, ../assets/img/g-chat-en-1600.webp 1600w, ../assets/img/g-chat-en-3200.webp 3200w, ../assets/img/g-chat-en.webp 4720w" sizes="(min-width:1100px) 820px, 94vw" width="4720" height="3600" alt="A session open on the Conversation tab: requests, replies, a grouped line of four tool calls, a file change and the input line at the bottom." loading="lazy" decoding="async"></a><figcaption>A working session: action buttons at the top, the conversation in the middle and the input line below.</figcaption></figure>
+<figure class="shot "><a href="../assets/img/g-chat-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-chat-en.webp" srcset="../assets/img/g-chat-en-800.webp 800w, ../assets/img/g-chat-en-1600.webp 1600w, ../assets/img/g-chat-en-3200.webp 3200w, ../assets/img/g-chat-en.webp 4720w" sizes="(min-width:1100px) 820px, 94vw" width="4720" height="3600" alt="A session open on the Conversation tab: requests, replies, a grouped line of four tool calls, a file change and the input line at the bottom." loading="lazy" decoding="async"></a><figcaption>A working session: action buttons at the top, the conversation in the middle and the input line below.</figcaption></figure>
 
 <p>The <strong>Session ▾</strong> button opens a panel over the conversation with all of the session's numbers, <strong>Continue in a new session</strong>, <strong>Mute this session</strong> and <strong>Prompt cache</strong>. Press <kbd>Esc</kbd> to close it.</p>
 
@@ -102,19 +102,19 @@
 
 <p>When a session waits for you, its permission request, choice question, plan approval or folder trust check appears right above the input line. Answer it there without switching to the terminal.</p>
 
-<figure class="shot "><a href="../assets/img/g-ask-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-ask-en.webp" srcset="../assets/img/g-ask-en-800.webp 800w, ../assets/img/g-ask-en-1600.webp 1600w, ../assets/img/g-ask-en-3200.webp 3200w, ../assets/img/g-ask-en.webp 5640w" sizes="(min-width:1100px) 820px, 94vw" width="5640" height="1284" alt="A permission request: the command npm test -- checkout, the question Do you want to proceed?, the options Yes, Yes and don&#x27;t ask again, and No, with the input line, Cancel and Send below." loading="lazy" decoding="async"></a><figcaption>Check the command, then click an option or type its number.</figcaption></figure>
+<figure class="shot "><a href="../assets/img/g-ask-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-ask-en.webp" srcset="../assets/img/g-ask-en-800.webp 800w, ../assets/img/g-ask-en-1600.webp 1600w, ../assets/img/g-ask-en-3200.webp 3200w, ../assets/img/g-ask-en.webp 3760w" sizes="(min-width:1100px) 820px, 94vw" width="3760" height="856" alt="A permission request: the command npm test -- checkout, the question Do you want to proceed?, the options Yes, Yes and don&#x27;t ask again, and No, with the input line and the cancel button below." loading="lazy" decoding="async"></a><figcaption>Check the command, then click an option or type its number.</figcaption></figure>
 
 <ul>
   <li>Click an option, or type its number in the input line and press <kbd>Enter</kbd>.</li>
   <li>For a choice question you can also type an answer of your own.</li>
   <li>To add a note to a permission request, type it first and then click <strong>Yes</strong> or <strong>No</strong>.</li>
   <li>To have a plan reworked, type what to change and send it.</li>
-  <li><strong>Cancel</strong> is the same as <kbd>Esc</kbd> in the terminal.</li>
+  <li><strong>Cancel (✕)</strong> is the same as <kbd>Esc</kbd> in the terminal.</li>
 </ul>
 
-<p>When several options can be picked, click to tick or untick them, then press <strong>Send</strong> or <strong>Next</strong>. With several questions, move between them with <strong>‹ ›</strong> and submit on the final review screen.</p>
+<p>When several options can be picked, click to tick or untick them, then press <strong>Send (↑)</strong> or <strong>Next (→)</strong>. With several questions, move between them with <strong>‹ ›</strong> and submit on the final review screen.</p>
 
-<figure class="shot "><a href="../assets/img/g-ask-multi-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-ask-multi-en.webp" srcset="../assets/img/g-ask-multi-en-800.webp 800w, ../assets/img/g-ask-multi-en-1600.webp 1600w, ../assets/img/g-ask-multi-en-3200.webp 3200w, ../assets/img/g-ask-multi-en.webp 5640w" sizes="(min-width:1100px) 820px, 94vw" width="5640" height="1122" alt="A question with several choices: the steps Scope, Approach and Submit, three options with checkboxes, an input line for your own answer, and Cancel and Next buttons." loading="lazy" decoding="async"></a><figcaption>Two options ticked, ready for the next question.</figcaption></figure>
+<figure class="shot "><a href="../assets/img/g-ask-multi-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-ask-multi-en.webp" srcset="../assets/img/g-ask-multi-en-800.webp 800w, ../assets/img/g-ask-multi-en-1600.webp 1600w, ../assets/img/g-ask-multi-en-3200.webp 3200w, ../assets/img/g-ask-multi-en.webp 3760w" sizes="(min-width:1100px) 820px, 94vw" width="3760" height="748" alt="A question with several choices: the steps Scope, Approach and Submit, three options with checkboxes, an input line for your own answer, and the next button." loading="lazy" decoding="async"></a><figcaption>Two options ticked, ready for the next question.</figcaption></figure>
 
 <p>Questions and options appear as Claude Code writes them. The choice is always yours; Ezer never picks or approves for you. If the question changes while you are answering, nothing is sent and you are told. A request you were writing is set aside and comes back after you answer.</p>
 
@@ -137,23 +137,23 @@
 
 <p>While a session works, you can still write the next request and press <kbd>Enter</kbd> or <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to send it. Claude Code queues it and handles it after the next step or when the work is done.</p>
 
-<figure class="shot "><a href="../assets/img/g-queue-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-queue-en.webp" srcset="../assets/img/g-queue-en-800.webp 800w, ../assets/img/g-queue-en-1600.webp 1600w, ../assets/img/g-queue-en-3200.webp 3200w, ../assets/img/g-queue-en.webp 5640w" sizes="(min-width:1100px) 820px, 94vw" width="5640" height="306" alt="The input line of a working session with the hint to press Ctrl+Enter to send the next request, and the add request, attach, Stop (Shift+Esc) and Send buttons." loading="lazy" decoding="async"></a><figcaption>Send the next request or stop the work while a session is busy.</figcaption></figure>
+<figure class="shot "><a href="../assets/img/g-queue-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-queue-en.webp" srcset="../assets/img/g-queue-en-800.webp 800w, ../assets/img/g-queue-en-1600.webp 1600w, ../assets/img/g-queue-en-3200.webp 3200w, ../assets/img/g-queue-en.webp 3760w" sizes="(min-width:1100px) 820px, 94vw" width="3760" height="204" alt="The input line of a working session with the hint to press Ctrl+Enter to send the next request, the add request and attach buttons, the model name and the stop button." loading="lazy" decoding="async"></a><figcaption>Send the next request or stop the work while a session is busy.</figcaption></figure>
 
-<p>To stop the work, press <strong>Stop (Shift+Esc)</strong> or <kbd>Shift</kbd> + <kbd>Esc</kbd>. This sends one <kbd>Esc</kbd>, Claude Code's own interrupt key, to the terminal. A queued request is handled next. If you stop before any reply, the request you sent returns to the input line.</p>
+<p>To stop the work, press <strong>Stop (■)</strong> at the right of the input line or <kbd>Shift</kbd> + <kbd>Esc</kbd>. While you type, that button becomes <strong>Send (↑)</strong>. Stopping sends one <kbd>Esc</kbd>, Claude Code's own interrupt key, to the terminal. A queued request is handled next. If you stop before any reply, the request you sent returns to the input line.</p>
 
 <h3 id="multi">Several requests and pictures<a class="anchor" href="#multi" aria-label="Link to this section">#</a></h3>
 
-<p>The <strong>+</strong> button adds more request fields, up to 8. With two or more, Ezer merges them into one message in the style you choose (<strong>Connected sentence</strong>, <strong>Numbered list</strong>, or a bullet, square or dash list) and shows <em>This is what will be sent</em> first. What you asked stays the same; only the joining words and punctuation are adjusted. You can edit those words in <strong>Settings → Requests</strong>.</p>
+<p>The <strong>Add a request</strong> button (the list icon beside the input line) adds more request fields, up to 8. With two or more, Ezer merges them into one message in the style you choose (<strong>Connected sentence</strong>, <strong>Numbered list</strong>, or a bullet, square or dash list) and shows <em>This is what will be sent</em> first. What you asked stays the same; only the joining words and punctuation are adjusted. You can edit those words in <strong>Settings → Requests</strong>.</p>
 
 <p>To attach pictures, press the paperclip, drag them in or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd>: PNG, JPG, GIF or WebP, up to 5 pictures of 20 MB each, sent along as file paths. Video is not attached. Attached pictures show as small previews: click one to see it larger, or press the <strong>×</strong> in its corner to remove it.</p>
 
-<figure class="shot "><a href="../assets/img/g-draft-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-draft-en.webp" srcset="../assets/img/g-draft-en-800.webp 800w, ../assets/img/g-draft-en-1600.webp 1600w, ../assets/img/g-draft-en-3200.webp 3200w, ../assets/img/g-draft-en.webp 5640w" sizes="(min-width:1100px) 820px, 94vw" width="5640" height="1710" alt="Three request fields, previews of two attached pictures (a payment screen and an error screen), the style buttons Connected sentence, Numbered list, Bullet list, Square list and Dash list, and a This is what will be sent box with the merged text and picture paths." loading="lazy" decoding="async"></a><figcaption>Three requests and two pictures merged into one message. The small images left of the style buttons are the attached pictures.</figcaption></figure>
+<figure class="shot "><a href="../assets/img/g-draft-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-draft-en.webp" srcset="../assets/img/g-draft-en-800.webp 800w, ../assets/img/g-draft-en-1600.webp 1600w, ../assets/img/g-draft-en-3200.webp 3200w, ../assets/img/g-draft-en.webp 3760w" sizes="(min-width:1100px) 820px, 94vw" width="3760" height="1140" alt="Three request fields, previews of two attached pictures (a payment screen and an error screen), the style buttons Connected sentence, Numbered list, Bullet list, Square list and Dash list, and a This is what will be sent box with the merged text and picture paths." loading="lazy" decoding="async"></a><figcaption>Three requests and two pictures merged into one message. The small images left of the style buttons are the attached pictures.</figcaption></figure>
 
 <h3 id="suggestion">Suggested next request<a class="anchor" href="#suggestion" aria-label="Link to this section">#</a></h3>
 
 <p>When a session is idle and its screen is open, Ezer shows Claude Code's suggested next request in the empty input line. Press <kbd>→</kbd> to fill it in. It is never sent automatically.</p>
 
-<figure class="shot "><a href="../assets/img/g-suggestion-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-suggestion-en.webp" srcset="../assets/img/g-suggestion-en-800.webp 800w, ../assets/img/g-suggestion-en-1600.webp 1600w, ../assets/img/g-suggestion-en-3200.webp 3200w, ../assets/img/g-suggestion-en.webp 5640w" sizes="(min-width:1100px) 820px, 94vw" width="5640" height="306" alt="The input line of an idle session showing the suggestion &quot;Run the tests again&quot; and the hint to press the right arrow to fill it in." loading="lazy" decoding="async"></a><figcaption>A suggestion in the input line.</figcaption></figure>
+<figure class="shot "><a href="../assets/img/g-suggestion-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-suggestion-en.webp" srcset="../assets/img/g-suggestion-en-800.webp 800w, ../assets/img/g-suggestion-en-1600.webp 1600w, ../assets/img/g-suggestion-en-3200.webp 3200w, ../assets/img/g-suggestion-en.webp 3760w" sizes="(min-width:1100px) 820px, 94vw" width="3760" height="204" alt="The input line of an idle session showing the suggestion &quot;Run the tests again&quot; and the hint to press the right arrow to fill it in." loading="lazy" decoding="async"></a><figcaption>A suggestion in the input line.</figcaption></figure>
 
 <h2 id="change">Clear, end, model and effort<a class="anchor" href="#change" aria-label="Link to this section">#</a></h2>
 
@@ -162,7 +162,7 @@
 <ul>
   <li><strong>Clear</strong> runs <code>/clear</code> and follows the session into its new, empty conversation. You can reopen the old one from <a href="create.html#history">Session history</a>.</li>
   <li><strong>End</strong> runs <code>/exit</code>. Press it twice (<em>Click again to end</em>). Ezer never kills the process.</li>
-  <li><strong>Model · Effort</strong> sets the model (<code>/model</code>) and the thinking level (<code>/effort</code>), from the next request on.</li>
+  <li>The <strong>model name</strong>, to the left of the send button, sets the model (<code>/model</code>) and the thinking level (<code>/effort</code>), from the next request on.</li>
 </ul>
 
 <div class="callout warn"><span class="c-label">Heads-up</span>A new model starts a new prompt cache, so the next request reads the whole context again and uses more tokens. Ezer says so before you choose. The choice is also saved as Claude Code's default for new sessions, except effort <em>max</em>, which applies to this session only.</div>
@@ -206,7 +206,7 @@
   </div>
   <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
 </footer>
-<script src="../assets/search-en.js?v=2"></script>
+<script src="../assets/search-en.js?v=3"></script>
 <script src="../assets/ezer.js?v=2" defer></script>
 </body>
 </html>

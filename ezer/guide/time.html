@@ -28,12 +28,12 @@
   
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="../assets/ezer.css?v=5">
+  <link rel="stylesheet" href="../assets/ezer.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="lnav" id="top">
-  <a class="wordmark" href="../index.html" aria-label="Ezer"><img src="../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
+  <a class="wordmark" draggable="false" href="../index.html" aria-label="Ezer"><img draggable="false" src="../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
   <nav class="lnav-links" aria-label="Ezer">
     <a href="../index.html#overview">Overview</a><a href="../index.html#highlights">Highlights</a><a href="../index.html#features">Features</a><a href="../index.html#privacy">Privacy</a><a href="index.html" aria-current="page">Guide</a>
   </nav>
@@ -62,12 +62,12 @@
     <div class="article-body">
 <h2 id="usage">Weekly usage<a class="anchor" href="#usage" aria-label="Link to this section">#</a></h2>
 
-<p>Open <strong>Usage</strong> in the sidebar. The top card shows how much of this week's limit is used and whether you are on pace to stay under it. The thin line marks how far through the week you are. The main window's header shows the same number with the reset time.</p>
+<p>Open <strong>Usage</strong> in the sidebar. At the top, each agent (Claude, Codex, Antigravity) has a card that shows how much of this week's limit is used and whether you are on pace to stay under it. The line on a bar marks how much of the time has passed. The status bar at the bottom of the window also shows weekly usage for each agent.</p>
 
-<figure class="shot "><a href="../assets/img/g-usage-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-usage-en.webp" srcset="../assets/img/g-usage-en-800.webp 800w, ../assets/img/g-usage-en-1600.webp 1600w, ../assets/img/g-usage-en-3200.webp 3200w, ../assets/img/g-usage-en.webp 3708w" sizes="(min-width:1100px) 820px, 94vw" width="3708" height="3600" alt="The Usage screen: the weekly limit at 48.5 percent with a pace marker, a chart of the last 30 days and a breakdown by session." loading="lazy" decoding="async"></a><figcaption>The Usage screen with sample numbers.</figcaption></figure>
+<figure class="shot "><a href="../assets/img/g-usage-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-usage-en.webp" srcset="../assets/img/g-usage-en-800.webp 800w, ../assets/img/g-usage-en-1600.webp 1600w, ../assets/img/g-usage-en-3200.webp 3200w, ../assets/img/g-usage-en.webp 3760w" sizes="(min-width:1100px) 820px, 94vw" width="3760" height="4440" alt="The Usage screen: weekly usage cards for Claude at 48, Codex at 58 and Antigravity at 12 percent, this week&#x27;s forecast, a chart of the last 30 days and a breakdown by session." loading="lazy" decoding="async"></a><figcaption>The Usage screen with sample numbers.</figcaption></figure>
 
 <ul>
-  <li>The percentage is the number Claude Code keeps for your account. Ezer reads it and does not calculate it.</li>
+  <li>The Claude percentage is the number Claude Code keeps for your account. Ezer reads it and does not calculate it.</li>
   <li>Below it are the last 30 days, one bar per day, and a breakdown by <strong>Sessions</strong>, <strong>Projects</strong>, <strong>Models</strong> or <strong>Token kind</strong>, for this week or the last 30 days.</li>
   <li>Dollar amounts are costs converted at API prices. They let you compare items and are not a bill.</li>
   <li>Ezer notifies you at 80% and 90%.</li>
@@ -81,7 +81,7 @@
 
 <p>Each card shows how full the model's context window is, for example <em>~42% · 84k / 200k</em>. From 85% it says <em>May auto-compact soon</em>, because Claude Code then summarizes the conversation to make room. The window size is estimated from the model name, so read the bar as approximate.</p>
 
-<p>The two token counts on a card add up new input, cache writes, cache reads and output, for the last request and for the whole session. <em>week ≈0.31%</em> beside each is its estimated share of the weekly limit.</p>
+<p>The two token counts on a card add up new input, cache writes, cache reads and output, for the last request and for the whole session. <em>week ~0.31%</em> below each is its estimated share of the weekly limit.</p>
 
 <h2 id="cache">Prompt cache<a class="anchor" href="#cache" aria-label="Link to this section">#</a></h2>
 
@@ -89,7 +89,7 @@
 
 <p>A resting card shows <em>Cache cold · 12 min ago</em> once the time has passed. <strong>Session ▾ → Prompt cache</strong> shows the state (<em>Cache warm</em>, <em>Cache expiring</em>, <em>Cache cold</em> or <em>Cache not seen yet</em>), when it was last used, the hit rate and the tokens read and written. Before you send a request to a cold session, or change its model, Ezer tells you how large the context is. It never blocks you.</p>
 
-<figure class="shot "><a href="../assets/img/g-cache-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-cache-en.webp" srcset="../assets/img/g-cache-en-800.webp 800w, ../assets/img/g-cache-en-1600.webp 1600w, ../assets/img/g-cache-en-3200.webp 3200w, ../assets/img/g-cache-en.webp 3692w" sizes="(min-width:1100px) 820px, 94vw" width="3692" height="2852" alt="The prompt cache panel: Cache warm with 12 minutes left, hit rate 96.9 percent, requests and misses 41 and 1, and the keep-warm section." loading="lazy" decoding="async"></a><figcaption>The prompt cache panel of a session.</figcaption></figure>
+<figure class="shot "><a href="../assets/img/g-cache-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-cache-en.webp" srcset="../assets/img/g-cache-en-800.webp 800w, ../assets/img/g-cache-en-1600.webp 1600w, ../assets/img/g-cache-en.webp 3088w" sizes="(min-width:1100px) 820px, 94vw" width="3088" height="2978" alt="The prompt cache panel: Cache warm with 12 minutes left, hit rate 96.9 percent, requests and misses 41 and 1, and the keep-warm section." loading="lazy" decoding="async"></a><figcaption>The prompt cache panel of a session.</figcaption></figure>
 
 <h3 id="keepalive">Keep the cache warm<a class="anchor" href="#keepalive" aria-label="Link to this section">#</a></h3>
 
@@ -130,7 +130,7 @@
   </div>
   <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
 </footer>
-<script src="../assets/search-en.js?v=2"></script>
+<script src="../assets/search-en.js?v=3"></script>
 <script src="../assets/ezer.js?v=2" defer></script>
 </body>
 </html>

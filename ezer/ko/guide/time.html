@@ -28,12 +28,12 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../../assets/ezer.css?v=5">
+  <link rel="stylesheet" href="../../assets/ezer.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="lnav" id="top">
-  <a class="wordmark" href="../index.html" aria-label="Ezer"><img src="../../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
+  <a class="wordmark" draggable="false" href="../index.html" aria-label="Ezer"><img draggable="false" src="../../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
   <nav class="lnav-links" aria-label="Ezer">
     <a href="../index.html#overview">개요</a><a href="../index.html#highlights">하이라이트</a><a href="../index.html#features">기능</a><a href="../index.html#privacy">개인정보</a><a href="index.html" aria-current="page">가이드</a>
   </nav>
@@ -62,12 +62,12 @@
     <div class="article-body">
 <h2 id="usage">주간 사용량<a class="anchor" href="#usage" aria-label="이 절로 연결되는 링크">#</a></h2>
 
-<p>사이드바의 <strong>사용량</strong>을 엽니다. 맨 위 카드는 이번 주 한도 중 쓴 비율과, 한도 안에서 쓰고 있는지를 보여 줍니다. 가는 세로선은 이번 주가 얼마나 지났는지 나타냅니다. 주 창의 머리에도 같은 숫자와 초기화 시각이 보입니다.</p>
+<p>사이드바의 <strong>사용량</strong>을 엽니다. 맨 위에는 에이전트(Claude, Codex, Antigravity)마다 카드가 하나씩 있어, 이번 주 한도 중 쓴 비율과 한도 안에서 쓰고 있는지를 보여 줍니다. 막대의 세로선은 시간이 얼마나 지났는지 나타냅니다. 창 맨 아래의 상태 줄에도 에이전트별 주간 사용량이 보입니다.</p>
 
-<figure class="shot "><a href="../../assets/img/g-usage-ko.webp" target="_blank" rel="noopener"><img src="../../assets/img/g-usage-ko.webp" srcset="../../assets/img/g-usage-ko-800.webp 800w, ../../assets/img/g-usage-ko-1600.webp 1600w, ../../assets/img/g-usage-ko-3200.webp 3200w, ../../assets/img/g-usage-ko.webp 3708w" sizes="(min-width:1100px) 820px, 94vw" width="3708" height="3600" alt="주간 한도 48.5%와 속도 표시, 최근 30일 그래프, 세션별 내역이 보이는 사용량 화면." loading="lazy" decoding="async"></a><figcaption>예시 숫자가 든 사용량 화면.</figcaption></figure>
+<figure class="shot "><a href="../../assets/img/g-usage-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-usage-ko.webp" srcset="../../assets/img/g-usage-ko-800.webp 800w, ../../assets/img/g-usage-ko-1600.webp 1600w, ../../assets/img/g-usage-ko-3200.webp 3200w, ../../assets/img/g-usage-ko.webp 3760w" sizes="(min-width:1100px) 820px, 94vw" width="3760" height="4440" alt="Claude 48%, Codex 58%, Antigravity 12%의 주간 사용 카드와 이번 주 예측, 최근 30일 그래프, 세션별 내역이 보이는 사용량 화면." loading="lazy" decoding="async"></a><figcaption>예시 숫자가 든 사용량 화면.</figcaption></figure>
 
 <ul>
-  <li>비율은 Claude Code가 계정에 대해 보관하는 값입니다. Ezer는 이 값을 읽을 뿐 계산하지 않습니다.</li>
+  <li>Claude의 비율은 Claude Code가 계정에 대해 보관하는 값입니다. Ezer는 이 값을 읽을 뿐 계산하지 않습니다.</li>
   <li>그 아래에 최근 30일(하루에 막대 하나)과, 이번 주 또는 최근 30일의 <strong>세션</strong>, <strong>프로젝트</strong>, <strong>모델</strong>, <strong>토큰 종류</strong>별 내역이 있습니다.</li>
   <li>금액은 API 가격으로 환산한 비용입니다. 항목끼리 비교하는 용도이며 청구액이 아닙니다.</li>
   <li>80%와 90%를 넘으면 알립니다.</li>
@@ -79,9 +79,9 @@
 
 <h2 id="context">컨텍스트 막대<a class="anchor" href="#context" aria-label="이 절로 연결되는 링크">#</a></h2>
 
-<p>카드마다 모델의 컨텍스트 창이 얼마나 찼는지 <em>~42% · 84k / 200k</em>처럼 보입니다. 85%부터는 <em>곧 자동 압축될 수 있음</em>이 표시됩니다. Claude Code가 자리를 만들려고 대화를 요약하기 때문입니다. 창 크기는 모델 이름으로 추정하므로 막대는 대략적인 값으로 읽습니다.</p>
+<p>카드마다 모델의 컨텍스트 창이 얼마나 찼는지 <em>약 42%</em>, <em>84k / 200k</em>처럼 보입니다. 85%부터는 <em>곧 자동 압축될 수 있음</em>이 표시됩니다. Claude Code가 자리를 만들려고 대화를 요약하기 때문입니다. 창 크기는 모델 이름으로 추정하므로 막대는 대략적인 값으로 읽습니다.</p>
 
-<p>카드의 토큰 수 둘은 새 입력, 캐시 쓰기, 캐시 읽기, 출력을 합한 값이며, 마지막 요청과 세션 전체에 대해 보입니다. 옆의 <em>주간 ≈0.31%</em>는 그 값이 주간 한도에서 차지하는 추정 비율입니다.</p>
+<p>카드의 토큰 수 둘은 새 입력, 캐시 쓰기, 캐시 읽기, 출력을 합한 값이며, 마지막 요청과 세션 전체에 대해 보입니다. 아래의 <em>주간 약 0.31%</em>는 그 값이 주간 한도에서 차지하는 추정 비율입니다.</p>
 
 <h2 id="cache">프롬프트 캐시<a class="anchor" href="#cache" aria-label="이 절로 연결되는 링크">#</a></h2>
 
@@ -89,7 +89,7 @@
 
 <p>쉬는 카드는 시간이 지나면 <em>캐시 식음 · 12분 전</em>을 표시합니다. <strong>세션 정보 ▾ → 프롬프트 캐시</strong>에는 상태(<em>캐시 유지</em>, <em>캐시 곧 식음</em>, <em>캐시 식음</em>, <em>캐시 확인 전</em>), 마지막 사용 시각, 적중률, 읽고 쓴 토큰이 보입니다. 캐시가 식은 세션에 요청을 보내거나 모델을 바꾸기 전에 Ezer가 컨텍스트 크기를 알립니다. 막지는 않습니다.</p>
 
-<figure class="shot "><a href="../../assets/img/g-cache-ko.webp" target="_blank" rel="noopener"><img src="../../assets/img/g-cache-ko.webp" srcset="../../assets/img/g-cache-ko-800.webp 800w, ../../assets/img/g-cache-ko-1600.webp 1600w, ../../assets/img/g-cache-ko-3200.webp 3200w, ../../assets/img/g-cache-ko.webp 3692w" sizes="(min-width:1100px) 820px, 94vw" width="3692" height="2852" alt="프롬프트 캐시 패널. 12분 남은 캐시 유지, 적중률 96.9%, 요청 41건과 미스 1건, 자동 유지 항목이 보입니다." loading="lazy" decoding="async"></a><figcaption>세션의 프롬프트 캐시 패널.</figcaption></figure>
+<figure class="shot "><a href="../../assets/img/g-cache-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-cache-ko.webp" srcset="../../assets/img/g-cache-ko-800.webp 800w, ../../assets/img/g-cache-ko-1600.webp 1600w, ../../assets/img/g-cache-ko.webp 3088w" sizes="(min-width:1100px) 820px, 94vw" width="3088" height="2782" alt="프롬프트 캐시 패널. 12분 남은 캐시 유지, 적중률 96.9%, 요청 41건과 미스 1건, 자동 유지 항목이 보입니다." loading="lazy" decoding="async"></a><figcaption>세션의 프롬프트 캐시 패널.</figcaption></figure>
 
 <h3 id="keepalive">캐시 자동 유지<a class="anchor" href="#keepalive" aria-label="이 절로 연결되는 링크">#</a></h3>
 
@@ -130,7 +130,7 @@
   </div>
   <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">맨 위로 ↑</a></div>
 </footer>
-<script src="../../assets/search-ko.js?v=2"></script>
+<script src="../../assets/search-ko.js?v=3"></script>
 <script src="../../assets/ezer.js?v=2" defer></script>
 </body>
 </html>

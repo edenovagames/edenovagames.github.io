@@ -28,12 +28,12 @@
   
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="../assets/ezer.css?v=5">
+  <link rel="stylesheet" href="../assets/ezer.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="lnav" id="top">
-  <a class="wordmark" href="../index.html" aria-label="Ezer"><img src="../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
+  <a class="wordmark" draggable="false" href="../index.html" aria-label="Ezer"><img draggable="false" src="../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
   <nav class="lnav-links" aria-label="Ezer">
     <a href="../index.html#overview">Overview</a><a href="../index.html#highlights">Highlights</a><a href="../index.html#features">Features</a><a href="../index.html#privacy">Privacy</a><a href="index.html" aria-current="page">Guide</a>
   </nav>
@@ -67,8 +67,8 @@
 <ol>
   <li>The state mark, state word, title, model and thinking level, folder, and where the session runs.</li>
   <li>Your last request, and below it what the session is doing now or its last reply.</li>
-  <li>Times: <strong>This request</strong> (work time on your last request) and <strong>Session open</strong> (how long the session has existed, and how much of that it spent working).</li>
-  <li>The context bar and two token counts, for this request and for the whole session.</li>
+  <li>Three times: <strong>This request</strong> (work time on your last request), <strong>Session open</strong> (how long the session has existed) and <strong>Worked</strong> (how much of that it spent working).</li>
+  <li><strong>Context</strong> and two token counts, for this request and for the whole session.</li>
 </ol>
 
 <p>Click a card to open the session. The <strong>⋯</strong> button opens the session menu (see <a href="session.html#menu">Session menu</a>).</p>
@@ -87,13 +87,13 @@
 
 <div class="callout note"><span class="c-label">Note</span>These are the colors of the default theme. Theme presets recolor the states, so read the word. All motion stops when the window is hidden or minimized, and when Windows animation effects are off.</div>
 
-<figure class="shot narrow"><a href="../assets/img/g-orb-list-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-orb-list-en.webp" srcset="../assets/img/g-orb-list-en.webp 912w" sizes="340px" width="912" height="1148" alt="The sidebar session list with five state marks: Needs you, two Working, Idle and Done." loading="lazy" decoding="async"></a><figcaption>The sidebar list.</figcaption></figure>
+<figure class="shot narrow"><a href="../assets/img/g-orb-list-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-orb-list-en.webp" srcset="../assets/img/g-orb-list-en.webp 928w" sizes="340px" width="928" height="1520" alt="The sidebar session list grouped by project, with five state marks: Needs you, Done, two Working and Idle." loading="lazy" decoding="async"></a><figcaption>The sidebar list.</figcaption></figure>
 
 <h2 id="my-turn">Sessions that need you come first<a class="anchor" href="#my-turn" aria-label="Link to this section">#</a></h2>
 
 <p>When a session needs you, a banner appears at the top of the main window with the session title, the waiting time and an <strong>Open</strong> button. The banner, the count next to <strong>Needs you</strong> in the sidebar and the pop-up all point to the same session.</p>
 
-<figure class="shot "><a href="../assets/img/g-alert-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-alert-en.webp" srcset="../assets/img/g-alert-en-800.webp 800w, ../assets/img/g-alert-en-1600.webp 1600w, ../assets/img/g-alert-en-3200.webp 3200w, ../assets/img/g-alert-en.webp 3588w" sizes="(min-width:1100px) 820px, 94vw" width="3588" height="356" alt="The banner &quot;1 session is waiting for you&quot; with the title, the waiting time and an Open button." loading="lazy" decoding="async"></a><figcaption>The banner for a session that needs you.</figcaption></figure>
+<figure class="shot "><a href="../assets/img/g-alert-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-alert-en.webp" srcset="../assets/img/g-alert-en-800.webp 800w, ../assets/img/g-alert-en-1600.webp 1600w, ../assets/img/g-alert-en-3200.webp 3200w, ../assets/img/g-alert-en.webp 3584w" sizes="(min-width:1100px) 820px, 94vw" width="3584" height="348" alt="The banner &quot;1 session is waiting for you&quot; with the title, the waiting time and an Open button." loading="lazy" decoding="async"></a><figcaption>The banner for a session that needs you.</figcaption></figure>
 
 <h2 id="confirm">Done, and confirming it<a class="anchor" href="#confirm" aria-label="Link to this section">#</a></h2>
 
@@ -127,7 +127,7 @@
 
 <p>To fold the sidebar to icons, press <kbd>Ctrl</kbd> + <kbd>B</kbd> or click the small handle on the line between the sidebar and the content. Ezer remembers your choice. The folded sidebar has no state words, so a small badge sits at the corner of each state mark: an exclamation mark for Needs you, a check for Done and two bars for Idle. Working has no badge.</p>
 
-<figure class="shot mid"><a href="../assets/img/g-folded-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-folded-en.webp" srcset="../assets/img/g-folded-en-800.webp 800w, ../assets/img/g-folded-en-1600.webp 1600w, ../assets/img/g-folded-en-3200.webp 3200w, ../assets/img/g-folded-en.webp 4720w" sizes="(min-width:760px) 680px, 94vw" width="4720" height="3680" alt="The main window with the sidebar folded to icons." loading="lazy" decoding="async"></a><figcaption>The folded sidebar.</figcaption></figure>
+<figure class="shot mid"><a href="../assets/img/g-folded-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-folded-en.webp" srcset="../assets/img/g-folded-en-800.webp 800w, ../assets/img/g-folded-en-1600.webp 1600w, ../assets/img/g-folded-en-3200.webp 3200w, ../assets/img/g-folded-en.webp 4720w" sizes="(min-width:760px) 680px, 94vw" width="4720" height="3680" alt="The main window with the sidebar folded to icons." loading="lazy" decoding="async"></a><figcaption>The folded sidebar.</figcaption></figure>
 
 <p>Working sessions come first, the most recently asked on top. The other sessions follow by the time they last worked.</p>
 
@@ -141,7 +141,7 @@
 
 <p>The mini window stays on top and shows the same marks and the key numbers. Open it with <strong>Mini mode</strong> or from the tray menu, and return with <strong>Full view</strong>. It lists up to six sessions at once and scrolls beyond that. Drag it near a screen edge and it snaps there.</p>
 
-<figure class="shot narrow"><a href="../assets/img/ft-mini-en.webp" target="_blank" rel="noopener"><img src="../assets/img/ft-mini-en.webp" srcset="../assets/img/ft-mini-en-800.webp 800w, ../assets/img/ft-mini-en.webp 1600w" sizes="340px" width="1600" height="1876" alt="The mini window with five sessions, their times, models and states." loading="lazy" decoding="async"></a><figcaption>The mini window.</figcaption></figure>
+<figure class="shot narrow"><a href="../assets/img/ft-mini-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/ft-mini-en.webp" srcset="../assets/img/ft-mini-en-800.webp 800w, ../assets/img/ft-mini-en.webp 1600w" sizes="340px" width="1600" height="1876" alt="The mini window with five sessions, their times, models and states." loading="lazy" decoding="async"></a><figcaption>The mini window.</figcaption></figure>
 
     </div>
     <nav class="pager" aria-label="User guide"><a class="prev" href="start.html" rel="prev"><small>Previous</small>← Getting started</a><a class="next" href="session.html" rel="next"><small>Next</small>Working in a session →</a></nav>
@@ -172,7 +172,7 @@
   </div>
   <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
 </footer>
-<script src="../assets/search-en.js?v=2"></script>
+<script src="../assets/search-en.js?v=3"></script>
 <script src="../assets/ezer.js?v=2" defer></script>
 </body>
 </html>

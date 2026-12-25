@@ -75,7 +75,7 @@ h1 em{{font-style:normal;color:#7ea6ff}}
 """
 
 # hero 화면 안에서 미니 창이 있는 자리(원본 화소)
-MINI_BOX = (3805, 2183, 5300, 3945)
+MINI_BOX = (3805, 2184, 5300, 3937)
 
 
 def edge():

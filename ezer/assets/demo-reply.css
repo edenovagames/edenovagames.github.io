@@ -1,7 +1,7 @@
 /* 홈의 "여기서 바로 답하기" 데모(demo-reply.js). 색과 치수는 앱의 기본 다크 테마 값 그대로다. */
 .ezd{--w-bg:#121212;--card:#1d1d1d;--edge:#2e2e2e;--well:#151515;--field:#404040;--tx:#f3f3f3;--sub:#d3d3d3;--mute:#a1a1a1;--accent:#6c9cff;--good:#4fd3a0;--bad:#ff7b72;--warn:#f2b84b;--work:#ffb47a;
   margin:0;position:relative;text-align:left;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;container-type:inline-size;min-height:796px}
-.ezd img{max-width:none}
+.ezd img{max-width:none}.ezd noscript img{display:block;width:100%;max-width:100%;height:auto}.ezd:has(noscript img){min-height:0}
 .ezd svg{flex:none;display:block}
 .ezd [hidden]{display:none!important}
 /* 창은 재생만 한다: 마우스와 터치는 페이지로 지나간다(글도 골라지지 않는다). 누르는 것은 아래의 장면 이름뿐이다. */
