@@ -92,7 +92,7 @@ ORB_STEPS = (600, 1200)
 
 # 화면 크기에 맞는 해상도를 브라우저가 고른다(원본은 4배율 무손실). 작은 판은 <이름>-<폭>.webp
 STEPS = (800, 1600, 3200)
-SIZES = {"hero": "(min-width:1450px) 1360px, 94vw", "hl": "(min-width:530px) 430px, 82vw",
+SIZES = {"hero": "(min-width:1450px) 1360px, 94vw", "hl": "(min-width:1908px) 430px, (min-width:1500px) calc(25vw - 47px), (min-width:1050px) 450px, (min-width:760px) 45vw, (min-width:530px) 430px, 82vw",
          "ft": "(min-width:1260px) 1180px, 94vw", "orb": "(min-width:900px) 290px, 46vw",
          "narrow": "340px", "mid": "(min-width:760px) 680px, 94vw", "preset": "(min-width:760px) 420px, 94vw", "shot": "(min-width:1100px) 820px, 94vw"}
 
@@ -238,7 +238,7 @@ def head(lang, ui, path, title, desc, og_image, extra_alt=True, extra=""):
   {'<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>' if lang == "ko" else ''}
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   {f'<link rel="stylesheet" href="{PRETENDARD}">' if lang == "ko" else ''}
-  <link rel="stylesheet" href="{A}ezer.css?v=7">{extra}
+  <link rel="stylesheet" href="{A}ezer.css?v=8">{extra}
 </head>
 '''
 
@@ -409,7 +409,7 @@ def build_guide_page(lang, slug):
 </div>
 '''
     out += site_footer(lang, ui, path)
-    out += f'<script src="{A}search-{lang}.js?v=4"></script>\n<script src="{A}ezer.js?v=2" defer></script>\n</body>\n</html>\n'
+    out += f'<script src="{A}search-{lang}.js?v=4"></script>\n<script src="{A}ezer.js?v=3" defer></script>\n</body>\n</html>\n'
     write(path, out)
     SEARCH[lang].extend(search_sections(body, title_h1 if slug else ui["guide_label"], posixpath.basename(path)))
     return heads
@@ -428,14 +428,14 @@ def build_home(lang):
     body = expand(body, lang, ui, A)
     desc = meta["desc"]
     # 데모는 앱의 글꼴(Pretendard)을 쓴다. 영어 쪽에는 이 글꼴이 없으므로 여기서만 더한다.
-    extra = f'\n  <link rel="stylesheet" href="{A}demo-reply.css?v=5">\n  <link rel="stylesheet" href="{A}demo-map.css?v=3">'
+    extra = f'\n  <link rel="stylesheet" href="{A}demo-reply.css?v=5">\n  <link rel="stylesheet" href="{A}demo-map.css?v=4">'
     if lang == "en":
         extra = f'\n  <link rel="stylesheet" href="{PRETENDARD}">' + extra
     out = head(lang, ui, path, ui["home_title"], desc, f"og-ezer-{lang}.png", extra=extra)
     out += site_header(lang, ui, path, "home")
     out += f'<main id="main">\n{body}\n</main>\n'
     out += site_footer(lang, ui, path)
-    out += f'<script src="{A}ezer.js?v=2" defer></script>\n<script src="{A}demo-reply.js?v=5" defer></script>\n<script src="{A}demo-map.js?v=3" defer></script>\n</body>\n</html>\n'
+    out += f'<script src="{A}ezer.js?v=3" defer></script>\n<script src="{A}demo-reply.js?v=5" defer></script>\n<script src="{A}demo-map.js?v=3" defer></script>\n</body>\n</html>\n'
     write(path, out)
 
 def clean():

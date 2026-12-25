@@ -48,6 +48,8 @@
     var prev = doc.querySelector('.hl-prev'), next = doc.querySelector('.hl-next');
     var step = function () { var c = scroller.querySelector('.hl-card'); return c ? c.getBoundingClientRect().width + 20 : 360; };
     var sync = function () {
+      // 네 장이 모두 보이는 폭에서는 넘길 것이 없으므로 키보드로 멈추는 자리도 두지 않는다
+      if (scroller.scrollWidth > scroller.clientWidth + 8) scroller.setAttribute('tabindex', '0'); else scroller.removeAttribute('tabindex');
       if (prev) prev.disabled = scroller.scrollLeft < 8;
       if (next) next.disabled = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 8;
     };

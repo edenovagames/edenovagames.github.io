@@ -32,6 +32,8 @@
 /* 하이라이트 칸 */
 .hl-card .pic .ezm-card,.hl-card .pic .ezm-card canvas{display:block;width:100%;height:100%}
 .hl-card .pic .ezm-card{background:#121212}
+/* 지도가 제목 칸 경계에서 일직선으로 잘려 보이지 않게 위쪽을 옅게 한다 */
+.hl-card .pic .ezm-card{-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.25) 6%,#000 17%);mask-image:linear-gradient(transparent,rgba(0,0,0,.25) 6%,#000 17%)}
 
 @container (max-width:800px){.ezm .m-chip span{display:none}}
 @container (max-width:640px){
