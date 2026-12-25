@@ -7,12 +7,12 @@
   <script>document.documentElement.className+=' js'</script>
   <meta name="theme-color" content="#0e1013">
   <title>Ezer: 모든 세션을 한눈에</title>
-  <meta name="description" content="Ezer는 Claude Code 세션을 한 화면에 보여 주는 Windows 앱입니다. 작업 중인 세션, 내 응답이 필요한 세션, 남은 시간, 주간 사용량을 확인합니다.">
+  <meta name="description" content="Ezer는 Claude Code 세션을 한 화면에 보여 주는 Windows 앱입니다. 작업 중인 세션, 내 응답이 필요한 세션, 주간 사용량을 확인합니다.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="Ezer">
   <meta property="og:title" content="Ezer: 모든 세션을 한눈에">
-  <meta property="og:description" content="Ezer는 Claude Code 세션을 한 화면에 보여 주는 Windows 앱입니다. 작업 중인 세션, 내 응답이 필요한 세션, 남은 시간, 주간 사용량을 확인합니다.">
+  <meta property="og:description" content="Ezer는 Claude Code 세션을 한 화면에 보여 주는 Windows 앱입니다. 작업 중인 세션, 내 응답이 필요한 세션, 주간 사용량을 확인합니다.">
   <meta property="og:image" content="https://edenovagames.github.io/ezer/assets/og-ezer-ko.png">
   <meta property="og:url" content="https://edenovagames.github.io/ezer/ko/">
   <meta name="twitter:card" content="summary_large_image">
@@ -29,8 +29,8 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../assets/ezer.css?v=5">
-  <link rel="stylesheet" href="../assets/demo-reply.css?v=3">
-  <link rel="stylesheet" href="../assets/demo-map.css?v=2">
+  <link rel="stylesheet" href="../assets/demo-reply.css?v=4">
+  <link rel="stylesheet" href="../assets/demo-map.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -45,7 +45,7 @@
 <section class="hero" id="overview">
   <p class="soon rise">Windows · 출시 예정</p>
   <h1 class="rise d1">모든 세션을 한눈에.</h1>
-  <p class="lead rise d2">Claude Code 세션의 진행 상황과 응답 대기, 남은 시간을 한 창에서 확인합니다.</p>
+  <p class="lead rise d2">Claude Code 세션의 진행 상황과 응답 대기, 사용량을 한 창에서 확인합니다.</p>
   <div class="cta-row rise d2">
     <a class="btn primary pill" href="guide/index.html">가이드 보기</a>
     <a class="btn ghost pill" href="https://discord.gg/y9m83Y4SRe" target="_blank" rel="noopener noreferrer">Discord에서 소식 받기</a>
@@ -69,8 +69,7 @@
   </div>
   <ul class="hl-scroller" tabindex="0" aria-label="하이라이트">
     <li class="hl-card"><h3>응답이 필요한 세션부터.</h3><div class="pic"><img src="../assets/img/hl-turn-ko-1600.webp" srcset="../assets/img/hl-turn-ko-800.webp 800w, ../assets/img/hl-turn-ko-1600.webp 1600w, ../assets/img/hl-turn-ko.webp 3200w" sizes="(min-width:530px) 430px, 82vw" width="3200" height="2560" alt="응답이 필요한 세션을 나타내는 보랏빛 구슬 앞에 배너와 알림창이 겹쳐 있습니다." loading="lazy" decoding="async"></div></li>
-    <li class="hl-card"><h3>남은 시간을 범위로.</h3><div class="pic"><img src="../assets/img/hl-eta-ko-1600.webp" srcset="../assets/img/hl-eta-ko-800.webp 800w, ../assets/img/hl-eta-ko-1600.webp 1600w, ../assets/img/hl-eta-ko.webp 3200w" sizes="(min-width:530px) 430px, 82vw" width="3200" height="2560" alt="남은 예상 시간 약 9분, 전체 약 30분과 범위 막대." loading="lazy" decoding="async"></div></li>
-    <li class="hl-card"><h3>창을 옮기지 않고 답하기.</h3><div class="pic"><img src="../assets/img/hl-reply-ko-1600.webp" srcset="../assets/img/hl-reply-ko-800.webp 800w, ../assets/img/hl-reply-ko-1600.webp 1600w, ../assets/img/hl-reply-ko.webp 3200w" sizes="(min-width:530px) 430px, 82vw" width="3200" height="2560" alt="완료된 답변과 다음 요청, 중단·보내기 단추가 있는 입력줄." loading="lazy" decoding="async"></div></li>
+    <li class="hl-card"><h3>창을 옮기지 않고 답하기.</h3><div class="pic"><img src="../assets/img/hl-reply-ko-1600.webp" srcset="../assets/img/hl-reply-ko-800.webp 800w, ../assets/img/hl-reply-ko-1600.webp 1600w, ../assets/img/hl-reply-ko.webp 3200w" sizes="(min-width:530px) 430px, 82vw" width="3200" height="2560" alt="완료된 답변 아래, 다음 요청을 써 둔 입력 칸과 보내기 단추." loading="lazy" decoding="async"></div></li>
     <li class="hl-card"><h3>사용량과 캐시를 한곳에.</h3><div class="pic"><img src="../assets/img/hl-usage-ko-1600.webp" srcset="../assets/img/hl-usage-ko-800.webp 800w, ../assets/img/hl-usage-ko-1600.webp 1600w, ../assets/img/hl-usage-ko.webp 3200w" sizes="(min-width:530px) 430px, 82vw" width="3200" height="2560" alt="이번 주 한도 48.5%와 캐시 유지 12분 남음 표시." loading="lazy" decoding="async"></div></li>
     <li class="hl-card"><h3>프로젝트를 지도로.</h3><div class="pic"><div class="ezm-card" role="img" aria-label="프로젝트 프레임 안에서 세션이 가지로 이어진 세션 지도." data-img="../assets/img/"><noscript><img src="../assets/img/hl-map-ko-1600.webp" srcset="../assets/img/hl-map-ko-800.webp 800w, ../assets/img/hl-map-ko-1600.webp 1600w, ../assets/img/hl-map-ko.webp 1600w" sizes="(min-width:530px) 430px, 82vw" width="1600" height="1280" alt="프로젝트 프레임 안에서 세션이 가지로 이어진 세션 지도." loading="lazy" decoding="async"></noscript></div></div></li>
   </ul>
@@ -102,16 +101,6 @@
   <div class="stage reveal"><figure class="cut"><img src="../assets/img/ft-answer-ko-1600.webp" srcset="../assets/img/ft-answer-ko-800.webp 800w, ../assets/img/ft-answer-ko-1600.webp 1600w, ../assets/img/ft-answer-ko-3200.webp 3200w, ../assets/img/ft-answer-ko.webp 4720w" sizes="(min-width:1260px) 1180px, 94vw" width="4720" height="2080" alt="보랏빛 구슬 옆에 응답이 필요한 세션 배너, 1·2·3·Enter·Esc 응답 단추, 알림창이 차례로 놓여 있습니다." loading="lazy" decoding="async"></figure></div>
 </section>
 
-<section class="chap dark split flip">
-  <div class="head reveal">
-    <h2>남은 시간을 범위로.</h2>
-    <p class="sub">예상 시간과 범위를 함께 봅니다.</p>
-    <p class="text">큰 숫자는 지금부터 남은 시간이고, 아래에는 전체 예상 시간과 범위 막대가 있습니다. 예상값이므로 실제 시간은 작업에 따라 크게 달라질 수 있습니다.</p>
-    <a class="more" href="guide/time.html">예상 읽는 법</a>
-  </div>
-  <div class="stage reveal"><figure class="cut"><img src="../assets/img/ft-eta-ko-1600.webp" srcset="../assets/img/ft-eta-ko-800.webp 800w, ../assets/img/ft-eta-ko-1600.webp 1600w, ../assets/img/ft-eta-ko.webp 3040w" sizes="(min-width:900px) 620px, 94vw" width="3040" height="2800" alt="작업 중인 세션 카드와, 그중 남은 예상 시간 약 9분과 범위 막대를 확대한 모습." loading="lazy" decoding="async"></figure></div>
-</section>
-
 <section class="chap">
   <div class="head reveal">
     <h2>여기서 바로 답하기.</h2>
@@ -119,7 +108,7 @@
     <p class="text">Ezer에 다음 요청을 쓰면 그 세션의 Claude Code로 전달됩니다. 작업 중에 보낸 요청은 대기열에 들어가고, 진행 중인 작업은 중단할 수 있습니다. Claude Code가 제안한 다음 요청은 입력 칸에 채워 쓸 수 있습니다.</p>
     <a class="more" href="guide/session.html">세션 다루기</a>
   </div>
-  <div class="stage reveal"><div class="ezd" role="img" aria-label="요청을 보내고, 대기열에 넣고, 중단하는 과정을 보여 주는 Ezer 세션 화면" data-img="../assets/img/"><noscript><img src="../assets/img/ft-reply-ko-1600.webp" srcset="../assets/img/ft-reply-ko-800.webp 800w, ../assets/img/ft-reply-ko-1600.webp 1600w, ../assets/img/ft-reply-ko-3200.webp 3200w, ../assets/img/ft-reply-ko.webp 4720w" sizes="(min-width:1260px) 1180px, 94vw" width="4720" height="2760" alt="요청을 보내고, 대기열에 넣고, 중단하는 과정을 보여 주는 Ezer 세션 화면" loading="lazy" decoding="async"></noscript></div></div>
+  <div class="stage reveal"><div class="ezd" role="group" aria-label="요청을 보내고, 대기열에 넣고, 중단하는 과정을 보여 주는 Ezer 세션 화면" data-img="../assets/img/"><noscript><img src="../assets/img/ft-reply-ko-1600.webp" srcset="../assets/img/ft-reply-ko-800.webp 800w, ../assets/img/ft-reply-ko-1600.webp 1600w, ../assets/img/ft-reply-ko-3200.webp 3200w, ../assets/img/ft-reply-ko.webp 4720w" sizes="(min-width:1260px) 1180px, 94vw" width="4720" height="2760" alt="요청을 보내고, 대기열에 넣고, 중단하는 과정을 보여 주는 Ezer 세션 화면" loading="lazy" decoding="async"></noscript></div></div>
 </section>
 
 <section class="chap dark">
@@ -139,7 +128,7 @@
     <p class="text">세션 지도에서 프로젝트, 세션, 서브에이전트, 백그라운드 작업의 관계를 확인합니다.<br>세션 히스토리에서는 지난 세션을 골라 Ezer 안에서 다시 엽니다.</p>
     <a class="more" href="guide/create.html">새 세션·지도·히스토리</a>
   </div>
-  <div class="stage reveal"><div class="ezd ezm" role="img" aria-label="프로젝트 프레임 안에 세션, 서브에이전트, 백그라운드 작업이 이어진 세션 지도." data-img="../assets/img/"><noscript><img src="../assets/img/ft-map-ko-1600.webp" srcset="../assets/img/ft-map-ko-800.webp 800w, ../assets/img/ft-map-ko-1600.webp 1600w, ../assets/img/ft-map-ko-3200.webp 3200w, ../assets/img/ft-map-ko.webp 3240w" sizes="(min-width:1260px) 1180px, 94vw" width="3240" height="2040" alt="프로젝트 프레임 안에 세션, 서브에이전트, 백그라운드 작업이 이어진 세션 지도." loading="lazy" decoding="async"></noscript></div></div>
+  <div class="stage reveal"><div class="ezd ezm" role="group" aria-label="프로젝트 프레임 안에 세션, 서브에이전트, 백그라운드 작업이 이어진 세션 지도." data-img="../assets/img/"><noscript><img src="../assets/img/ft-map-ko-1600.webp" srcset="../assets/img/ft-map-ko-800.webp 800w, ../assets/img/ft-map-ko-1600.webp 1600w, ../assets/img/ft-map-ko-3200.webp 3200w, ../assets/img/ft-map-ko.webp 3240w" sizes="(min-width:1260px) 1180px, 94vw" width="3240" height="2040" alt="프로젝트 프레임 안에 세션, 서브에이전트, 백그라운드 작업이 이어진 세션 지도." loading="lazy" decoding="async"></noscript></div></div>
 </section>
 </div>
 
@@ -159,7 +148,7 @@
 
 <section class="door" id="guide">
   <h2 class="section-title reveal">가이드.</h2>
-  <div class="door-links reveal"><a href="guide/start.html"><b>01</b>시작하기</a><a href="guide/screens.html"><b>02</b>화면 읽기</a><a href="guide/session.html"><b>03</b>세션 다루기</a><a href="guide/time.html"><b>04</b>남은 시간, 사용량, 캐시</a><a href="guide/create.html"><b>05</b>새 세션, 지도, 히스토리</a><a href="guide/settings.html"><b>06</b>설정, IDE, 테마</a><a href="guide/privacy.html"><b>07</b>개인정보와 토큰</a><a href="guide/help.html"><b>08</b>문제 해결과 FAQ</a></div>
+  <div class="door-links reveal"><a href="guide/start.html"><b>01</b>시작하기</a><a href="guide/screens.html"><b>02</b>화면 읽기</a><a href="guide/session.html"><b>03</b>세션 다루기</a><a href="guide/time.html"><b>04</b>사용량, 컨텍스트, 캐시</a><a href="guide/create.html"><b>05</b>새 세션, 지도, 히스토리</a><a href="guide/settings.html"><b>06</b>설정, IDE, 테마</a><a href="guide/privacy.html"><b>07</b>개인정보와 토큰</a><a href="guide/help.html"><b>08</b>문제 해결과 FAQ</a></div>
   <div class="cta-row reveal"><a class="btn primary pill" href="guide/index.html">가이드 보기</a></div>
   <p class="contact reveal"><span>문의와 소식:</span><a href="https://discord.gg/y9m83Y4SRe" target="_blank" rel="noopener noreferrer">Discord</a><a href="mailto:edenovagames@gmail.com">edenovagames@gmail.com</a></p>
 </section>
@@ -174,7 +163,7 @@
     </div>
     <div>
       <h2>가이드</h2>
-      <ul><li><a href="guide/index.html">가이드 첫 화면</a></li><li><a href="guide/start.html">시작하기</a></li><li><a href="guide/screens.html">화면 읽기</a></li><li><a href="guide/session.html">세션 다루기</a></li><li><a href="guide/time.html">남은 시간, 사용량, 캐시</a></li><li><a href="guide/create.html">새 세션, 지도, 히스토리</a></li><li><a href="guide/settings.html">설정, IDE, 테마</a></li><li><a href="guide/privacy.html">개인정보와 토큰</a></li><li><a href="guide/help.html">문제 해결과 FAQ</a></li></ul>
+      <ul><li><a href="guide/index.html">가이드 첫 화면</a></li><li><a href="guide/start.html">시작하기</a></li><li><a href="guide/screens.html">화면 읽기</a></li><li><a href="guide/session.html">세션 다루기</a></li><li><a href="guide/time.html">사용량, 컨텍스트, 캐시</a></li><li><a href="guide/create.html">새 세션, 지도, 히스토리</a></li><li><a href="guide/settings.html">설정, IDE, 테마</a></li><li><a href="guide/privacy.html">개인정보와 토큰</a></li><li><a href="guide/help.html">문제 해결과 FAQ</a></li></ul>
     </div>
     <div>
       <h2>문의</h2>
@@ -189,7 +178,7 @@
   <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">맨 위로 ↑</a></div>
 </footer>
 <script src="../assets/ezer.js?v=2" defer></script>
-<script src="../assets/demo-reply.js?v=3" defer></script>
-<script src="../assets/demo-map.js?v=2" defer></script>
+<script src="../assets/demo-reply.js?v=4" defer></script>
+<script src="../assets/demo-map.js?v=3" defer></script>
 </body>
 </html>

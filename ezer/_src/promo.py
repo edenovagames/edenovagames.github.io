@@ -16,12 +16,12 @@ TEXT = {
     "en": dict(
         lang="en", sub="for Windows", eyebrow="A COMPANION APP FOR CLAUDE CODE",
         head="Every session, <em>at a glance.</em>",
-        lead="See what each one is doing, how long it has left, and when it needs you.",
+        lead="See what each one is doing and when it needs you.",
         pill_you="Sessions that need you, first", pill_mini="Mini window"),
     "ko": dict(
         lang="ko", sub="for Windows", eyebrow="CLAUDE CODE 세션 관제 앱",
         head="모든 세션을, <em>한눈에.</em>",
-        lead="무엇을 하는지, 얼마나 남았는지, 내 답을 기다리는지 바로 확인합니다.",
+        lead="무엇을 하는지, 내 답을 기다리는지 바로 확인합니다.",
         pill_you="응답이 필요한 세션부터", pill_mini="미니 창"),
 }
 

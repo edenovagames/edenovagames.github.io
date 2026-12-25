@@ -6,12 +6,12 @@
   <script src="../../lang.js?v=1" data-ko="../ko/guide/time.html"></script>
   <script>document.documentElement.className+=' js'</script>
   <meta name="theme-color" content="#0e1013">
-  <title>Time left, usage and cache — Ezer user guide</title>
+  <title>Usage, context and cache — Ezer user guide</title>
   <meta name="description" content="How to read the numbers on a card, and how to avoid reading the same context again.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Ezer">
-  <meta property="og:title" content="Time left, usage and cache — Ezer user guide">
+  <meta property="og:title" content="Usage, context and cache — Ezer user guide">
   <meta property="og:description" content="How to read the numbers on a card, and how to avoid reading the same context again.">
   <meta property="og:image" content="https://edenovagames.github.io/ezer/assets/og-ezer-en.png">
   <meta property="og:url" content="https://edenovagames.github.io/ezer/guide/time.html">
@@ -51,39 +51,15 @@
       </div>
       <h2>Guide</h2>
       <a class="nav-home" href="index.html">Guide home</a>
-      <ol><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html" aria-current="page">Time left, usage and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ol>
+      <ol><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html" aria-current="page">Usage, context and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ol>
     </nav>
   </div>
   <main class="article" id="main">
     <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html">Ezer</a> / <a href="index.html">Guide</a> / Chapter 4</nav>
-    <h1>Time left, usage and cache</h1>
+    <h1>Usage, context and cache</h1>
     <p class="intro">How to read the numbers on a card, and how to avoid reading the same context again.</p>
-    <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#eta">Time left</a></li><li class="l3"><a href="#eta-states">When there is no number</a></li><li class="l2"><a href="#usage">Weekly usage</a></li><li class="l2"><a href="#context">Context bar</a></li><li class="l2"><a href="#cache">Prompt cache</a></li><li class="l3"><a href="#keepalive">Keep the cache warm</a></li></ul></details>
+    <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#usage">Weekly usage</a></li><li class="l2"><a href="#context">Context bar</a></li><li class="l2"><a href="#cache">Prompt cache</a></li><li class="l3"><a href="#keepalive">Keep the cache warm</a></li></ul></details>
     <div class="article-body">
-<h2 id="eta">Time left<a class="anchor" href="#eta" aria-label="Link to this section">#</a></h2>
-
-<p>On a card and in the Session panel, the middle number is <strong>Time left</strong>.</p>
-
-<figure class="shot narrow"><a href="../assets/img/g-eta-card-en.webp" target="_blank" rel="noopener"><img src="../assets/img/g-eta-card-en.webp" srcset="../assets/img/g-eta-card-en-800.webp 800w, ../assets/img/g-eta-card-en.webp 1752w" sizes="340px" width="1752" height="412" alt="A card&#x27;s three numbers: This request 21m 30s, Time left about 9 minutes with about 30 minutes in total and a range bar, and Session open 2h 23m." loading="lazy" decoding="async"></a><figcaption>The three numbers of a working session.</figcaption></figure>
-
-<ul>
-  <li><strong>The big number</strong> (<em>~9m</em>) is the time left from now.</li>
-  <li><strong>The line under it</strong> (<em>~30m total</em>) is the whole task: the work time shown beside it plus the time left.</li>
-  <li><strong>The bar</strong> shows the range. The left end is when the request started, the dot is now, the tick is the expected end, and the lighter band is where the end falls about half of the time.</li>
-</ul>
-
-<p>Point at the number for the exact range. When a task list exists, Ezer counts completed items instead and says, for example, "tasks 3 of 7 done".</p>
-
-<h3 id="eta-states">When there is no number<a class="anchor" href="#eta-states" aria-label="Link to this section">#</a></h3>
-
-<ul>
-  <li><strong>Measuring</strong>, with a loading spinner: a request has just started. A value appears after 5 seconds. With fewer than 100 finished tasks on your PC to learn from, it appears after 3 minutes, and a countdown shows when.</li>
-  <li><strong>After reply</strong>: the session waits for your answer.</li>
-  <li>A dash and <em>Nothing running</em>: the session is idle.</li>
-</ul>
-
-<div class="callout limit"><span class="c-label">Limits</span>Time left is an estimate, and how long a task takes can vary a great deal. Use it to decide whether to wait; it is not suited to planning a schedule.</div>
-
 <h2 id="usage">Weekly usage<a class="anchor" href="#usage" aria-label="Link to this section">#</a></h2>
 
 <p>Open <strong>Usage</strong> in the sidebar. The top card shows how much of this week's limit is used and whether you are on pace to stay under it. The thin line marks how far through the week you are. The main window's header shows the same number with the reset time.</p>
@@ -129,7 +105,7 @@
     <nav class="pager" aria-label="User guide"><a class="prev" href="session.html" rel="prev"><small>Previous</small>← Working in a session</a><a class="next" href="create.html" rel="next"><small>Next</small>New sessions, map and history →</a></nav>
     <p class="updated">Screens show sample data.</p>
   </main>
-  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#eta">Time left</a></li><li class="l3"><a href="#eta-states">When there is no number</a></li><li class="l2"><a href="#usage">Weekly usage</a></li><li class="l2"><a href="#context">Context bar</a></li><li class="l2"><a href="#cache">Prompt cache</a></li><li class="l3"><a href="#keepalive">Keep the cache warm</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#usage">Weekly usage</a></li><li class="l2"><a href="#context">Context bar</a></li><li class="l2"><a href="#cache">Prompt cache</a></li><li class="l3"><a href="#keepalive">Keep the cache warm</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="footer-grid">
@@ -140,7 +116,7 @@
     </div>
     <div>
       <h2>Guide</h2>
-      <ul><li><a href="index.html">Guide home</a></li><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html">Time left, usage and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ul>
+      <ul><li><a href="index.html">Guide home</a></li><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html">Usage, context and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ul>
     </div>
     <div>
       <h2>Contact</h2>

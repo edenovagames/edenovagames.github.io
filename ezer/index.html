@@ -7,12 +7,12 @@
   <script>document.documentElement.className+=' js'</script>
   <meta name="theme-color" content="#0e1013">
   <title>Ezer: every session, at a glance</title>
-  <meta name="description" content="Ezer is a Windows app that shows your Claude Code sessions in one place: what is working, what needs you, how long it will take and your weekly usage.">
+  <meta name="description" content="Ezer is a Windows app that shows your Claude Code sessions in one place: what is working, what needs you and your weekly usage.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Ezer">
   <meta property="og:title" content="Ezer: every session, at a glance">
-  <meta property="og:description" content="Ezer is a Windows app that shows your Claude Code sessions in one place: what is working, what needs you, how long it will take and your weekly usage.">
+  <meta property="og:description" content="Ezer is a Windows app that shows your Claude Code sessions in one place: what is working, what needs you and your weekly usage.">
   <meta property="og:image" content="https://edenovagames.github.io/ezer/assets/og-ezer-en.png">
   <meta property="og:url" content="https://edenovagames.github.io/ezer/">
   <meta name="twitter:card" content="summary_large_image">
@@ -30,8 +30,8 @@
   
   <link rel="stylesheet" href="assets/ezer.css?v=5">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="assets/demo-reply.css?v=3">
-  <link rel="stylesheet" href="assets/demo-map.css?v=2">
+  <link rel="stylesheet" href="assets/demo-reply.css?v=4">
+  <link rel="stylesheet" href="assets/demo-map.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
 <section class="hero" id="overview">
   <p class="soon rise">Windows · Coming soon</p>
   <h1 class="rise d1">Every session, at a glance.</h1>
-  <p class="lead rise d2">See what each Claude Code session is doing, which one needs you, and how long it will take.</p>
+  <p class="lead rise d2">See what each Claude Code session is doing, which one needs you, and how much you have used.</p>
   <div class="cta-row rise d2">
     <a class="btn primary pill" href="guide/index.html">Read the guide</a>
     <a class="btn ghost pill" href="https://discord.gg/y9m83Y4SRe" target="_blank" rel="noopener noreferrer">Get news on Discord</a>
@@ -70,8 +70,7 @@
   </div>
   <ul class="hl-scroller" tabindex="0" aria-label="Highlights">
     <li class="hl-card"><h3>Sessions that need you, first.</h3><div class="pic"><img src="assets/img/hl-turn-en-1600.webp" srcset="assets/img/hl-turn-en-800.webp 800w, assets/img/hl-turn-en-1600.webp 1600w, assets/img/hl-turn-en.webp 3200w" sizes="(min-width:530px) 430px, 82vw" width="3200" height="2560" alt="A purple orb for a session that needs you, with the banner and pop-up in front." loading="lazy" decoding="async"></div></li>
-    <li class="hl-card"><h3>Time left, as a range.</h3><div class="pic"><img src="assets/img/hl-eta-en-1600.webp" srcset="assets/img/hl-eta-en-800.webp 800w, assets/img/hl-eta-en-1600.webp 1600w, assets/img/hl-eta-en.webp 3200w" sizes="(min-width:530px) 430px, 82vw" width="3200" height="2560" alt="About 9 minutes left of about 30, with a range bar." loading="lazy" decoding="async"></div></li>
-    <li class="hl-card"><h3>Reply without switching windows.</h3><div class="pic"><img src="assets/img/hl-reply-en-1600.webp" srcset="assets/img/hl-reply-en-800.webp 800w, assets/img/hl-reply-en-1600.webp 1600w, assets/img/hl-reply-en.webp 3200w" sizes="(min-width:530px) 430px, 82vw" width="3200" height="2560" alt="A finished reply, the next request, and the input line with Stop and Send buttons." loading="lazy" decoding="async"></div></li>
+    <li class="hl-card"><h3>Reply without switching windows.</h3><div class="pic"><img src="assets/img/hl-reply-en-1600.webp" srcset="assets/img/hl-reply-en-800.webp 800w, assets/img/hl-reply-en-1600.webp 1600w, assets/img/hl-reply-en.webp 3200w" sizes="(min-width:530px) 430px, 82vw" width="3200" height="2560" alt="A finished reply, with the next request typed in the box beside the Send button." loading="lazy" decoding="async"></div></li>
     <li class="hl-card"><h3>Usage and cache, side by side.</h3><div class="pic"><img src="assets/img/hl-usage-en-1600.webp" srcset="assets/img/hl-usage-en-800.webp 800w, assets/img/hl-usage-en-1600.webp 1600w, assets/img/hl-usage-en.webp 3200w" sizes="(min-width:530px) 430px, 82vw" width="3200" height="2560" alt="This week&#x27;s limit at 48.5 percent and a warm cache with 12 minutes left." loading="lazy" decoding="async"></div></li>
     <li class="hl-card"><h3>Your projects, mapped.</h3><div class="pic"><div class="ezm-card" role="img" aria-label="A session map with sessions branching inside a project frame." data-img="assets/img/"><noscript><img src="assets/img/hl-map-en-1600.webp" srcset="assets/img/hl-map-en-800.webp 800w, assets/img/hl-map-en-1600.webp 1600w, assets/img/hl-map-en.webp 1600w" sizes="(min-width:530px) 430px, 82vw" width="1600" height="1280" alt="A session map with sessions branching inside a project frame." loading="lazy" decoding="async"></noscript></div></div></li>
   </ul>
@@ -103,16 +102,6 @@
   <div class="stage reveal"><figure class="cut"><img src="assets/img/ft-answer-en-1600.webp" srcset="assets/img/ft-answer-en-800.webp 800w, assets/img/ft-answer-en-1600.webp 1600w, assets/img/ft-answer-en-3200.webp 3200w, assets/img/ft-answer-en.webp 4720w" sizes="(min-width:1260px) 1180px, 94vw" width="4720" height="2080" alt="A purple orb beside the banner for a session that needs you, the 1, 2, 3, Enter and Esc answer buttons, and the pop-up." loading="lazy" decoding="async"></figure></div>
 </section>
 
-<section class="chap dark split flip">
-  <div class="head reveal">
-    <h2>Time left, as a range.</h2>
-    <p class="sub">The estimate and the likely range.</p>
-    <p class="text">The big number counts from now. Below it are the estimate for the whole task and a bar with the likely range. It is an estimate, and real times can vary a lot.</p>
-    <a class="more" href="guide/time.html">Reading the estimate</a>
-  </div>
-  <div class="stage reveal"><figure class="cut"><img src="assets/img/ft-eta-en-1600.webp" srcset="assets/img/ft-eta-en-800.webp 800w, assets/img/ft-eta-en-1600.webp 1600w, assets/img/ft-eta-en.webp 3040w" sizes="(min-width:900px) 620px, 94vw" width="3040" height="2800" alt="A working session card, with its time left of about 9 minutes and range bar enlarged." loading="lazy" decoding="async"></figure></div>
-</section>
-
 <section class="chap">
   <div class="head reveal">
     <h2>Reply from here.</h2>
@@ -120,7 +109,7 @@
     <p class="text">Write the next request in Ezer and it goes to that session's Claude Code. Requests sent while it works are queued, and you can stop the current work. You can also fill in Claude Code's suggestion for the next request.</p>
     <a class="more" href="guide/session.html">Working in a session</a>
   </div>
-  <div class="stage reveal"><div class="ezd" role="img" aria-label="An Ezer session showing requests being sent, queued and stopped" data-img="assets/img/"><noscript><img src="assets/img/ft-reply-en-1600.webp" srcset="assets/img/ft-reply-en-800.webp 800w, assets/img/ft-reply-en-1600.webp 1600w, assets/img/ft-reply-en-3200.webp 3200w, assets/img/ft-reply-en.webp 4720w" sizes="(min-width:1260px) 1180px, 94vw" width="4720" height="2760" alt="An Ezer session showing requests being sent, queued and stopped" loading="lazy" decoding="async"></noscript></div></div>
+  <div class="stage reveal"><div class="ezd" role="group" aria-label="An Ezer session showing requests being sent, queued and stopped" data-img="assets/img/"><noscript><img src="assets/img/ft-reply-en-1600.webp" srcset="assets/img/ft-reply-en-800.webp 800w, assets/img/ft-reply-en-1600.webp 1600w, assets/img/ft-reply-en-3200.webp 3200w, assets/img/ft-reply-en.webp 4720w" sizes="(min-width:1260px) 1180px, 94vw" width="4720" height="2760" alt="An Ezer session showing requests being sent, queued and stopped" loading="lazy" decoding="async"></noscript></div></div>
 </section>
 
 <section class="chap dark">
@@ -140,7 +129,7 @@
     <p class="text">The session map shows how projects, sessions, sub-agents and background tasks relate. In Session history, pick past sessions and reopen them inside Ezer.</p>
     <a class="more" href="guide/create.html">New sessions, map and history</a>
   </div>
-  <div class="stage reveal"><div class="ezd ezm" role="img" aria-label="A session map: sessions, sub-agents and background tasks linked inside project frames." data-img="assets/img/"><noscript><img src="assets/img/ft-map-en-1600.webp" srcset="assets/img/ft-map-en-800.webp 800w, assets/img/ft-map-en-1600.webp 1600w, assets/img/ft-map-en-3200.webp 3200w, assets/img/ft-map-en.webp 3240w" sizes="(min-width:1260px) 1180px, 94vw" width="3240" height="2040" alt="A session map: sessions, sub-agents and background tasks linked inside project frames." loading="lazy" decoding="async"></noscript></div></div>
+  <div class="stage reveal"><div class="ezd ezm" role="group" aria-label="A session map: sessions, sub-agents and background tasks linked inside project frames." data-img="assets/img/"><noscript><img src="assets/img/ft-map-en-1600.webp" srcset="assets/img/ft-map-en-800.webp 800w, assets/img/ft-map-en-1600.webp 1600w, assets/img/ft-map-en-3200.webp 3200w, assets/img/ft-map-en.webp 3240w" sizes="(min-width:1260px) 1180px, 94vw" width="3240" height="2040" alt="A session map: sessions, sub-agents and background tasks linked inside project frames." loading="lazy" decoding="async"></noscript></div></div>
 </section>
 </div>
 
@@ -160,7 +149,7 @@
 
 <section class="door" id="guide">
   <h2 class="section-title reveal">The guide.</h2>
-  <div class="door-links reveal"><a href="guide/start.html"><b>01</b>Getting started</a><a href="guide/screens.html"><b>02</b>Reading the screens</a><a href="guide/session.html"><b>03</b>Working in a session</a><a href="guide/time.html"><b>04</b>Time left, usage and cache</a><a href="guide/create.html"><b>05</b>New sessions, map and history</a><a href="guide/settings.html"><b>06</b>Settings, IDE and themes</a><a href="guide/privacy.html"><b>07</b>Privacy and tokens</a><a href="guide/help.html"><b>08</b>Troubleshooting and FAQ</a></div>
+  <div class="door-links reveal"><a href="guide/start.html"><b>01</b>Getting started</a><a href="guide/screens.html"><b>02</b>Reading the screens</a><a href="guide/session.html"><b>03</b>Working in a session</a><a href="guide/time.html"><b>04</b>Usage, context and cache</a><a href="guide/create.html"><b>05</b>New sessions, map and history</a><a href="guide/settings.html"><b>06</b>Settings, IDE and themes</a><a href="guide/privacy.html"><b>07</b>Privacy and tokens</a><a href="guide/help.html"><b>08</b>Troubleshooting and FAQ</a></div>
   <div class="cta-row reveal"><a class="btn primary pill" href="guide/index.html">Read the guide</a></div>
   <p class="contact reveal"><span>Questions or news:</span><a href="https://discord.gg/y9m83Y4SRe" target="_blank" rel="noopener noreferrer">Discord</a><a href="mailto:edenovagames@gmail.com">edenovagames@gmail.com</a></p>
 </section>
@@ -175,7 +164,7 @@
     </div>
     <div>
       <h2>Guide</h2>
-      <ul><li><a href="guide/index.html">Guide home</a></li><li><a href="guide/start.html">Getting started</a></li><li><a href="guide/screens.html">Reading the screens</a></li><li><a href="guide/session.html">Working in a session</a></li><li><a href="guide/time.html">Time left, usage and cache</a></li><li><a href="guide/create.html">New sessions, map and history</a></li><li><a href="guide/settings.html">Settings, IDE and themes</a></li><li><a href="guide/privacy.html">Privacy and tokens</a></li><li><a href="guide/help.html">Troubleshooting and FAQ</a></li></ul>
+      <ul><li><a href="guide/index.html">Guide home</a></li><li><a href="guide/start.html">Getting started</a></li><li><a href="guide/screens.html">Reading the screens</a></li><li><a href="guide/session.html">Working in a session</a></li><li><a href="guide/time.html">Usage, context and cache</a></li><li><a href="guide/create.html">New sessions, map and history</a></li><li><a href="guide/settings.html">Settings, IDE and themes</a></li><li><a href="guide/privacy.html">Privacy and tokens</a></li><li><a href="guide/help.html">Troubleshooting and FAQ</a></li></ul>
     </div>
     <div>
       <h2>Contact</h2>
@@ -190,7 +179,7 @@
   <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <script src="assets/ezer.js?v=2" defer></script>
-<script src="assets/demo-reply.js?v=3" defer></script>
-<script src="assets/demo-map.js?v=2" defer></script>
+<script src="assets/demo-reply.js?v=4" defer></script>
+<script src="assets/demo-map.js?v=3" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /* 홈 "여기서 바로 답하기"의 데모: 앱의 세션 상세 화면(기본 다크)을 HTML 로 다시 만든 것.
-   보내기 → 대기열 → 중단 → 제안 채우기를 정해진 차례대로 되풀이해 보여 준다. 방문자의 입력은 받지 않는다
-   (누를 수 있는 요소도 사건 처리기도 없고, 마우스와 터치는 페이지로 지나간다). 통신 코드가 없다.
+   보내기 → 대기열 → 중단 → 제안 채우기를 정해진 차례대로 되풀이해 보여 준다. 방문자가 누를 수 있는 것은
+   창 아래의 장면 이름뿐이고(누르면 그 장면부터 재생), 창 안의 마우스와 터치는 페이지로 지나간다. 통신 코드가 없다.
    색·치수·문구는 앱 소스(Theme.cs, DetailView, ChatPanel, DetailSend)의 값이다. 앱이 바뀌면 여기도 고친다. */
 (function () {
   'use strict';
@@ -26,7 +26,8 @@
     L('Claude Code가 제안한 다음 요청은 <kbd data-k="fill">→</kbd> 키로 채웁니다.', 'Press <kbd data-k="fill">→</kbd> to fill in the next request Claude Code suggests.')
   ];
   var SEG = [L('보내기', 'Send'), L('대기열', 'Queue'), L('중단', 'Stop'), L('제안 채우기', 'Suggestion')];
-  var LONG = [7000, 5400, 5400, 11000];   // 장면마다의 대략의 길이(진행 막대용)
+  var LONG = [7000, 5400, 5400, 11000];   // 장면마다의 대략의 길이(진행 막대용). 바로 골라 연 대기열·중단은 LEAD 만큼 길다
+  var LEAD = 900;
 
   // ───────────── 아이콘(직접 그린 선) ─────────────
   function svg(size, body, w, extra) {
@@ -105,8 +106,8 @@
   function wait(ms, tok) { return new Promise(function (go) { waits.push({ at: now + ms, go: go, tok: tok }); }); }
 
   // ───────────── 뼈대 ─────────────
-  var stage = make('<div class="ezd-live" aria-hidden="true">' +
-    '<div class="ezd-win" data-state="idle">' +
+  var stage = make('<div class="ezd-live">' +
+    '<div class="ezd-win" data-state="idle" aria-hidden="true">' +
       '<div class="top"><div class="title-row"><span class="ic back">' + I.back + '</span><span class="pill"></span><span class="title">' + L('가입 화면 검증 수정', 'Fix sign-up validation') + '</span>' +
         '<span class="caps" aria-hidden="true">' + [I.pin, I.shrink, I.min, I.max, I.close].map(function (i) { return '<i>' + i + '</i>'; }).join('') + '</span></div>' +
       '<div class="tools"><div class="tabs">' +
@@ -119,15 +120,15 @@
         '<span class="model">' + LOGO + '<span>Opus 5.6<span class="eff"> · ' + L('높음', 'High') + '</span></span><svg viewBox="0 0 9 6" width="9" height="6" aria-hidden="true"><path d="M1 1l3.500 3.500L8 1" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
         '<div class="act"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><g data-i="send">' + ACT.send + '</g><g data-i="stop">' + ACT.stop + '</g></svg></div></div></div>' +
     '</div>' +
-    (reduce ? '' : '<div class="ezd-steps">' + SEG.map(function (s, i) { return '<span style="--len:' + LONG[i] + 'ms">' + s + '<i></i></span>'; }).join('') + '</div>') +
+    '<div class="ezd-steps" role="group" aria-label="' + L('재생할 장면', 'Scenes to play') + '">' + SEG.map(function (s) { return '<button type="button">' + s + '<i></i></button>'; }).join('') + '</div>' +
     '<p class="ezd-cap"></p>' +
-    '<p class="ezd-fine">' + L('예시 세션을 재생하는 데모입니다.', 'A demo playing a sample session.') + '</p></div>');
+    '<p class="ezd-fine">' + L('장면 이름을 누르면 바로 재생됩니다. 내용은 예시입니다.', 'Click a scene name to play it. Sample session.') + '</p></div>');
   root.querySelectorAll('noscript').forEach(function (n) { n.remove(); });
   root.appendChild(stage);
 
   var $ = function (q) { return stage.querySelector(q); };
   var win = $('.ezd-win'), scroll = $('.scroll'), chat = $('.chat'), queue = $('.queue'), working = $('.working');
-  var ghost = $('.ghost'), act = $('.act'), noteEl = $('.note'), cap = $('.ezd-cap'), steps = stage.querySelectorAll('.ezd-steps span');
+  var ghost = $('.ghost'), act = $('.act'), noteEl = $('.note'), cap = $('.ezd-cap'), steps = stage.querySelectorAll('.ezd-steps button');
   var N = {}; stage.querySelectorAll('[data-n]').forEach(function (e) { N[e.getAttribute('data-n')] = e; });
   working.querySelector('img').src = IMG + 'orb-working-chip' + (reduce ? '-still' : '') + '.webp';
 
@@ -385,43 +386,85 @@
   function hit(k) {
     cap.querySelectorAll('kbd[data-k="' + k + '"]').forEach(function (e) { e.classList.add('hit'); setTimeout(function () { e.classList.remove('hit'); }, 420); });
   }
-  function mark(i) {
-    steps.forEach(function (e, n) { e.classList.toggle('on', n === i); });
+  function mark(i, ms) {
+    steps.forEach(function (e, n) {
+      e.classList.remove('on'); e.removeAttribute('aria-current');
+      if (n !== i) return;
+      void e.offsetWidth;   // 같은 장면을 다시 눌러도 막대가 처음부터 찬다
+      e.style.setProperty('--len', ms + 'ms'); e.classList.add('on'); e.setAttribute('aria-current', 'true');
+    });
     cap.innerHTML = CAP[i]; cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
   }
-  async function typeOut(v) {
+  async function typeOut(v, tok) {
     for (var i = 1; i <= v.length; i++) {
       typed = v.slice(0, i); compose(true);
-      await wait(v[i - 1] === ' ' ? 34 : (ko ? 62 : 30) + (i * 37 % 29));
+      await wait(v[i - 1] === ' ' ? 34 : (ko ? 62 : 30) + (i * 37 % 29), tok);
     }
   }
   function tap(k) { hit(k); held = 0; press(); }
-  async function until(ok, most) { var end = now + most; while (!ok() && now < end) await wait(80); }
+  async function until(ok, most, tok) { var end = now + most; while (!ok() && now < end) await wait(80, tok); }
   /** 처음 모습으로 돌아가 새로 시작한다. */
-  function fresh() { reset(); win.classList.remove('swap'); void win.offsetWidth; win.classList.add('swap'); }
-  async function tell() {
-    for (;;) {
-      // 보내기
-      fresh(); mark(0); await wait(1100); hold = {};
-      await typeOut(R.i18n); await wait(520); tap('enter'); await wait(3300);
-      // 대기열: 앞의 작업이 아직 도는 동안 하나 더 보낸다
-      mark(1); await wait(300);
-      await typeOut(R.readme); await wait(480); tap('enter'); await wait(3000);
-      // 중단: 대기하던 요청이 받아들여져 그 작업이 도는 동안에 멈춘다
-      mark(2); hold = null; await until(function () { return !S.waiting.length && S.tool; }, 9000);
-      await wait(1450); tap('stop'); await wait(2900);
-      // 제안 채우기
-      fresh(); mark(3); await wait(1700);
+  function fresh() { reset(); ghost.classList.remove('sweep'); win.classList.remove('swap'); void win.offsetWidth; win.classList.add('swap'); }
+  /** 앞 장면에서 이어지지 않고 바로 열 때의 시작 모습. 대기열은 앞의 작업이 도는 중, 중단은 다음 작업이 도는 중이다. */
+  function open(i) {
+    fresh();
+    if (i === 1) { hold = {}; turn(R.i18n); }
+    if (i === 2) {
+      put(you(R.i18n), true); S.requests.push({ text: R.i18n, at: new Date() });
+      plan(R.i18n).forEach(function (s) { if (s.t) s.t.done = true; put(s.t ? tool(s.t) : claude(s.say), true); });
+      turn(R.readme);
+    }
+    bottom();
+  }
+  var SCENES = [
+    // 보내기
+    async function (tok) {
+      await wait(1100, tok); hold = {};
+      await typeOut(R.i18n, tok); await wait(520, tok); tap('enter'); await wait(3300, tok);
+    },
+    // 대기열: 앞의 작업이 아직 도는 동안 하나 더 보낸다
+    async function (tok, on) {
+      await wait(on ? 300 : 300 + LEAD, tok);
+      await typeOut(R.readme, tok); await wait(480, tok); tap('enter'); await wait(3000, tok);
+    },
+    // 중단: 대기하던 요청이 받아들여져 그 작업이 도는 동안에 멈춘다
+    async function (tok, on) {
+      if (on) { hold = null; await until(function () { return !S.waiting.length && S.tool; }, 9000, tok); await wait(1450, tok); }
+      else await wait(2500 + LEAD, tok);
+      tap('stop'); await wait(2900, tok);
+    },
+    // 제안 채우기
+    async function (tok) {
+      await wait(1700, tok);
       hit('fill'); typed = R.commit; compose(true); ghost.classList.add('sweep');
-      await wait(1100); ghost.classList.remove('sweep');
-      tap('enter'); await until(function () { return !S.busy; }, 12000); await wait(2200);
+      await wait(1100, tok); ghost.classList.remove('sweep');
+      tap('enter'); await until(function () { return !S.busy; }, 12000, tok); await wait(2200, tok);
+    }
+  ];
+  var tale = null;
+  /** i 장면부터 차례대로 되풀이한다. 동작 줄이기에서는 고른 장면 하나만 보여 주고 멈춘다. */
+  async function play(i) {
+    if (tale) tale.dead = true;
+    var tok = tale = { dead: false };
+    for (var on = false; ; on = i < 2, i = (i + 1) % 4) {
+      if (!on) open(i);
+      mark(i, LONG[i] + (on || i !== 1 && i !== 2 ? 0 : LEAD));
+      await SCENES[i](tok, on);
+      if (reduce) return;
     }
   }
+  steps.forEach(function (e, i) {
+    e.addEventListener('click', function () {
+      started = true;
+      if (!seen) win.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });   // 창이 거의 가려져 있으면 보이는 만큼만 넘긴다
+      play(i); wake();
+    });
+  });
 
   // ───────────── 시작: 동작 줄이기를 켠 방문자에게는 멈춘 화면을 보인다 ─────────────
   var started = false;
-  reset(); mark(reduce ? 3 : 0);
-  function begin() { if (!started) { started = true; if (!reduce) tell(); } wake(); }
+  reset(); mark(reduce ? 3 : 0, LONG[0]);
+  function begin() { if (!started) { started = true; if (!reduce) play(0); } wake(); }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) {
       es.forEach(function (en) { seen = en.isIntersecting && en.intersectionRatio > .25; });

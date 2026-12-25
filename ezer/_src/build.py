@@ -23,7 +23,7 @@ UI = {
         anchor="Link to this section", chapter="Chapter", crumb_home="Ezer",
         site_desc="Ezer shows every Claude Code session in one Windows app.",
         og_title="Ezer",
-        guide_desc="The Ezer user guide: getting started, reading the screens, working in a session, time left, usage and cache, new sessions, settings, privacy and troubleshooting.",
+        guide_desc="The Ezer user guide: getting started, reading the screens, working in a session, usage and cache, new sessions, settings, privacy and troubleshooting.",
         footer_about="Ezer is made by Edenova Games.",
         footer_disclaimer="Ezer is an unofficial tool and is not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.",
         f_guide="Guide", f_contact="Contact", f_studio="Edenova Games", f_discord="Discord community", f_email="E-mail", f_studio_home="Studio home", f_portfolio="Portfolio",
@@ -39,7 +39,7 @@ UI = {
         anchor="이 절로 연결되는 링크", chapter="장", crumb_home="Ezer",
         site_desc="Ezer는 모든 Claude Code 세션을 한 화면에 보여 주는 Windows 앱입니다.",
         og_title="Ezer",
-        guide_desc="Ezer 사용 가이드: 시작하기, 화면 읽기, 세션 다루기, 남은 시간·사용량·캐시, 새 세션, 설정, 개인정보, 문제 해결.",
+        guide_desc="Ezer 사용 가이드: 시작하기, 화면 읽기, 세션 다루기, 사용량·캐시, 새 세션, 설정, 개인정보, 문제 해결.",
         footer_about="Ezer는 Edenova Games가 만듭니다.",
         footer_disclaimer="Ezer는 Anthropic과 관계없는 비공식 도구입니다. Claude와 Claude Code는 Anthropic, PBC의 상표입니다.",
         f_guide="가이드", f_contact="문의", f_studio="Edenova Games", f_discord="Discord 커뮤니티", f_email="이메일", f_studio_home="스튜디오 홈", f_portfolio="포트폴리오",
@@ -92,7 +92,7 @@ ORB_STEPS = (600, 1200)
 
 # 화면 크기에 맞는 해상도를 브라우저가 고른다(원본은 4배율 무손실). 작은 판은 <이름>-<폭>.webp
 STEPS = (800, 1600, 3200)
-SIZES = {"hero": "(min-width:1450px) 1360px, 94vw", "hl": "(min-width:530px) 430px, 82vw", "ft-eta": "(min-width:900px) 620px, 94vw",
+SIZES = {"hero": "(min-width:1450px) 1360px, 94vw", "hl": "(min-width:530px) 430px, 82vw",
          "ft": "(min-width:1260px) 1180px, 94vw", "orb": "(min-width:900px) 290px, 46vw",
          "narrow": "340px", "mid": "(min-width:760px) 680px, 94vw", "preset": "(min-width:760px) 420px, 94vw", "shot": "(min-width:1100px) 820px, 94vw"}
 
@@ -134,13 +134,13 @@ def expand(body, lang, ui, depth_assets, chapters_html=""):
         return f'<img src="{A}img/{name}-{lang}-1600.webp" srcset="{srcset(name + "-" + lang, A)}" sizes="{sizes(name)}" width="{w}" height="{h}" alt="{html.escape(alt, quote=True)}"{extra}>'
 
     def demo(m):
-        # 홈의 재생 데모(assets/demo-<이름>.js 가 채운다). 입력을 받지 않으므로 이름 붙은 그림 하나로 알린다.
+        # 홈의 재생 데모(assets/demo-<이름>.js 가 채운다). 누를 수 있는 것은 장면 이름뿐이다(map-card 는 움직이는 그림).
         # 스크립트를 끈 방문자에게는 그림이 보인다.
         name, pic_name, alt = (p.strip() for p in m.group(1).split("|"))
         for ext in ("js", "css"):
             if not os.path.exists(os.path.join(ROOT, "assets", f"demo-{name.split('-')[0]}.{ext}")): raise SystemExit(f"데모 파일 없음: demo-{name}.{ext}")
-        cls = {"reply": "ezd", "map": "ezd ezm", "map-card": "ezm-card"}[name]
-        return (f'<div class="{cls}" role="img" aria-label="{html.escape(alt, quote=True)}" data-img="{A}img/">'
+        cls, role = {"reply": ("ezd", "group"), "map": ("ezd ezm", "group"), "map-card": ("ezm-card", "img")}[name]
+        return (f'<div class="{cls}" role="{role}" aria-label="{html.escape(alt, quote=True)}" data-img="{A}img/">'
                 f'<noscript>{pic(re.match(r"(.*)", f"{pic_name}|{alt}"))}</noscript></div>')
 
     def ball(m):
@@ -428,14 +428,14 @@ def build_home(lang):
     body = expand(body, lang, ui, A)
     desc = meta["desc"]
     # 데모는 앱의 글꼴(Pretendard)을 쓴다. 영어 쪽에는 이 글꼴이 없으므로 여기서만 더한다.
-    extra = f'\n  <link rel="stylesheet" href="{A}demo-reply.css?v=3">\n  <link rel="stylesheet" href="{A}demo-map.css?v=2">'
+    extra = f'\n  <link rel="stylesheet" href="{A}demo-reply.css?v=4">\n  <link rel="stylesheet" href="{A}demo-map.css?v=3">'
     if lang == "en":
         extra = f'\n  <link rel="stylesheet" href="{PRETENDARD}">' + extra
     out = head(lang, ui, path, ui["home_title"], desc, f"og-ezer-{lang}.png", extra=extra)
     out += site_header(lang, ui, path, "home")
     out += f'<main id="main">\n{body}\n</main>\n'
     out += site_footer(lang, ui, path)
-    out += f'<script src="{A}ezer.js?v=2" defer></script>\n<script src="{A}demo-reply.js?v=3" defer></script>\n<script src="{A}demo-map.js?v=2" defer></script>\n</body>\n</html>\n'
+    out += f'<script src="{A}ezer.js?v=2" defer></script>\n<script src="{A}demo-reply.js?v=4" defer></script>\n<script src="{A}demo-map.js?v=3" defer></script>\n</body>\n</html>\n'
     write(path, out)
 
 def clean():

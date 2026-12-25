@@ -42,3 +42,4 @@
   .ezm .m-corner{right:8px;bottom:8px}.ezm .m-mini canvas{width:104px;height:65px}
 }
 @media(max-width:640px){.ezm{min-height:760px}}
+@media(max-width:374px){.ezm{min-height:808px}}

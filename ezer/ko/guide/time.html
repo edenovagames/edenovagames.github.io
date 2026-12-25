@@ -6,12 +6,12 @@
   <script src="../../../lang.js?v=1"></script>
   <script>document.documentElement.className+=' js'</script>
   <meta name="theme-color" content="#0e1013">
-  <title>남은 시간, 사용량, 캐시 — Ezer 사용 가이드</title>
+  <title>사용량, 컨텍스트, 캐시 — Ezer 사용 가이드</title>
   <meta name="description" content="카드의 숫자를 읽는 법과, 같은 컨텍스트를 다시 읽는 비용을 줄이는 방법을 설명합니다.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="Ezer">
-  <meta property="og:title" content="남은 시간, 사용량, 캐시 — Ezer 사용 가이드">
+  <meta property="og:title" content="사용량, 컨텍스트, 캐시 — Ezer 사용 가이드">
   <meta property="og:description" content="카드의 숫자를 읽는 법과, 같은 컨텍스트를 다시 읽는 비용을 줄이는 방법을 설명합니다.">
   <meta property="og:image" content="https://edenovagames.github.io/ezer/assets/og-ezer-ko.png">
   <meta property="og:url" content="https://edenovagames.github.io/ezer/ko/guide/time.html">
@@ -51,39 +51,15 @@
       </div>
       <h2>가이드</h2>
       <a class="nav-home" href="index.html">가이드 첫 화면</a>
-      <ol><li><a href="start.html">시작하기</a></li><li><a href="screens.html">화면 읽기</a></li><li><a href="session.html">세션 다루기</a></li><li><a href="time.html" aria-current="page">남은 시간, 사용량, 캐시</a></li><li><a href="create.html">새 세션, 지도, 히스토리</a></li><li><a href="settings.html">설정, IDE, 테마</a></li><li><a href="privacy.html">개인정보와 토큰</a></li><li><a href="help.html">문제 해결과 FAQ</a></li></ol>
+      <ol><li><a href="start.html">시작하기</a></li><li><a href="screens.html">화면 읽기</a></li><li><a href="session.html">세션 다루기</a></li><li><a href="time.html" aria-current="page">사용량, 컨텍스트, 캐시</a></li><li><a href="create.html">새 세션, 지도, 히스토리</a></li><li><a href="settings.html">설정, IDE, 테마</a></li><li><a href="privacy.html">개인정보와 토큰</a></li><li><a href="help.html">문제 해결과 FAQ</a></li></ol>
     </nav>
   </div>
   <main class="article" id="main">
     <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html">Ezer</a> / <a href="index.html">가이드</a> / 장 4</nav>
-    <h1>남은 시간, 사용량, 캐시</h1>
+    <h1>사용량, 컨텍스트, 캐시</h1>
     <p class="intro">카드의 숫자를 읽는 법과, 같은 컨텍스트를 다시 읽는 비용을 줄이는 방법을 설명합니다.</p>
-    <details class="inline-toc"><summary>이 페이지에서</summary><ul><li class="l2"><a href="#eta">남은 시간</a></li><li class="l3"><a href="#eta-states">숫자가 없을 때</a></li><li class="l2"><a href="#usage">주간 사용량</a></li><li class="l2"><a href="#context">컨텍스트 막대</a></li><li class="l2"><a href="#cache">프롬프트 캐시</a></li><li class="l3"><a href="#keepalive">캐시 자동 유지</a></li></ul></details>
+    <details class="inline-toc"><summary>이 페이지에서</summary><ul><li class="l2"><a href="#usage">주간 사용량</a></li><li class="l2"><a href="#context">컨텍스트 막대</a></li><li class="l2"><a href="#cache">프롬프트 캐시</a></li><li class="l3"><a href="#keepalive">캐시 자동 유지</a></li></ul></details>
     <div class="article-body">
-<h2 id="eta">남은 시간<a class="anchor" href="#eta" aria-label="이 절로 연결되는 링크">#</a></h2>
-
-<p>카드와 세션 정보 패널에서 가운데 숫자가 <strong>남은 시간</strong>입니다.</p>
-
-<figure class="shot narrow"><a href="../../assets/img/g-eta-card-ko.webp" target="_blank" rel="noopener"><img src="../../assets/img/g-eta-card-ko.webp" srcset="../../assets/img/g-eta-card-ko-800.webp 800w, ../../assets/img/g-eta-card-ko.webp 1752w" sizes="340px" width="1752" height="412" alt="카드의 숫자 셋. 이번 요청 작업 21분 30초, 남은 시간 약 9분과 전체 약 30분 및 범위 막대, 세션 활성 시간 2시간 23분." loading="lazy" decoding="async"></a><figcaption>작업 중인 세션의 숫자 셋.</figcaption></figure>
-
-<ul>
-  <li><strong>큰 숫자</strong>(<em>약 9분</em>)는 지금부터 남은 시간입니다.</li>
-  <li><strong>그 아래 줄</strong>(<em>전체 약 30분</em>)은 작업 전체의 예상입니다. 옆에 보이는 작업 시간에 남은 시간을 더한 값입니다.</li>
-  <li><strong>막대</strong>는 범위를 보여 줍니다. 왼쪽 끝은 요청을 시작한 때, 점은 지금, 세로 눈금은 예상 끝, 옅은 띠는 실제 끝이 절반쯤 그 안에 드는 범위입니다.</li>
-</ul>
-
-<p>숫자에 커서를 올리면 정확한 범위가 보입니다. 작업 목록이 있으면 완료한 항목 수로 계산하고 "작업 7개 중 3개 완료"처럼 표시합니다.</p>
-
-<h3 id="eta-states">숫자가 없을 때<a class="anchor" href="#eta-states" aria-label="이 절로 연결되는 링크">#</a></h3>
-
-<ul>
-  <li><strong>측정 중</strong>과 로딩 아이콘: 요청이 방금 시작되었습니다. 5초 뒤에 값이 나타납니다. 학습할 완료 작업이 이 PC에 100건 미만이면 3분 뒤에 나타나며, 몇 초 뒤에 나오는지 카운트다운이 보입니다.</li>
-  <li><strong>응답 후</strong>: 세션이 내 답을 기다립니다.</li>
-  <li>대시(—)와 <em>진행 중인 작업 없음</em>: 세션이 쉬고 있습니다.</li>
-</ul>
-
-<div class="callout limit"><span class="c-label">한계</span>남은 시간은 예상이며, 작업에 따라 실제 시간이 크게 달라질 수 있습니다. 기다릴지 판단하는 참고용이며, 일정을 세우는 데에는 적합하지 않습니다.</div>
-
 <h2 id="usage">주간 사용량<a class="anchor" href="#usage" aria-label="이 절로 연결되는 링크">#</a></h2>
 
 <p>사이드바의 <strong>사용량</strong>을 엽니다. 맨 위 카드는 이번 주 한도 중 쓴 비율과, 한도 안에서 쓰고 있는지를 보여 줍니다. 가는 세로선은 이번 주가 얼마나 지났는지 나타냅니다. 주 창의 머리에도 같은 숫자와 초기화 시각이 보입니다.</p>
@@ -129,7 +105,7 @@
     <nav class="pager" aria-label="사용 가이드"><a class="prev" href="session.html" rel="prev"><small>이전</small>← 세션 다루기</a><a class="next" href="create.html" rel="next"><small>다음</small>새 세션, 지도, 히스토리 →</a></nav>
     <p class="updated">화면의 내용은 예시 데이터입니다.</p>
   </main>
-  <aside class="toc" aria-label="이 페이지에서"><h2>이 페이지에서</h2><ul><li class="l2"><a href="#eta">남은 시간</a></li><li class="l3"><a href="#eta-states">숫자가 없을 때</a></li><li class="l2"><a href="#usage">주간 사용량</a></li><li class="l2"><a href="#context">컨텍스트 막대</a></li><li class="l2"><a href="#cache">프롬프트 캐시</a></li><li class="l3"><a href="#keepalive">캐시 자동 유지</a></li></ul></aside>
+  <aside class="toc" aria-label="이 페이지에서"><h2>이 페이지에서</h2><ul><li class="l2"><a href="#usage">주간 사용량</a></li><li class="l2"><a href="#context">컨텍스트 막대</a></li><li class="l2"><a href="#cache">프롬프트 캐시</a></li><li class="l3"><a href="#keepalive">캐시 자동 유지</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="footer-grid">
@@ -140,7 +116,7 @@
     </div>
     <div>
       <h2>가이드</h2>
-      <ul><li><a href="index.html">가이드 첫 화면</a></li><li><a href="start.html">시작하기</a></li><li><a href="screens.html">화면 읽기</a></li><li><a href="session.html">세션 다루기</a></li><li><a href="time.html">남은 시간, 사용량, 캐시</a></li><li><a href="create.html">새 세션, 지도, 히스토리</a></li><li><a href="settings.html">설정, IDE, 테마</a></li><li><a href="privacy.html">개인정보와 토큰</a></li><li><a href="help.html">문제 해결과 FAQ</a></li></ul>
+      <ul><li><a href="index.html">가이드 첫 화면</a></li><li><a href="start.html">시작하기</a></li><li><a href="screens.html">화면 읽기</a></li><li><a href="session.html">세션 다루기</a></li><li><a href="time.html">사용량, 컨텍스트, 캐시</a></li><li><a href="create.html">새 세션, 지도, 히스토리</a></li><li><a href="settings.html">설정, IDE, 테마</a></li><li><a href="privacy.html">개인정보와 토큰</a></li><li><a href="help.html">문제 해결과 FAQ</a></li></ul>
     </div>
     <div>
       <h2>문의</h2>

@@ -1,7 +1,8 @@
 /* 홈의 세션 지도: 앱의 지도(MapLayout·MapPainter·MapCanvas, 기본 다크)를 캔버스에 다시 그린 것.
    배치·칸·선·의미 확대·접기·거르기는 앱의 계산을 그대로 옮겼다. 앱이 바뀌면 여기도 고친다.
    .ezm 은 네 장면을 정해진 차례대로 되풀이하는 데모, .ezm-card 는 하이라이트 칸의 움직이는 그림이다.
-   둘 다 방문자의 입력을 받지 않는다(사건 처리기가 없고, 마우스와 터치는 페이지로 지나간다). 예시 데이터이며 통신 코드가 없다. */
+   방문자가 누를 수 있는 것은 .ezm 창 아래의 장면 이름뿐이고(누르면 그 장면부터 재생), 그림 위의 마우스와 터치는
+   페이지로 지나간다. 예시 데이터이며 통신 코드가 없다. */
 (function () {
   'use strict';
   var demo = document.querySelector('.ezm'), card = document.querySelector('.ezm-card');
@@ -549,12 +550,12 @@
   function Clock(board, box, begin) {
     var me = this, raf = 0, last = 0, waits = [], first = true;
     this.seen = false; this.now = 0;
-    this.wait = function (ms) { return new Promise(function (go) { waits.push({ at: me.now + ms, go: go }); }); };
+    this.wait = function (ms, tok) { return new Promise(function (go) { waits.push({ at: me.now + ms, go: go, tok: tok }); }); };
     function beat(t) {
       raf = 0; if (!me.seen || document.hidden) { last = 0; return; }
       var dt = last ? Math.min(64, t - last) : 0; last = t;
       me.now += dt;
-      for (var i = 0; i < waits.length; i++) if (me.now >= waits[i].at) waits.splice(i--, 1)[0].go();
+      for (var i = 0; i < waits.length; i++) { var w = waits[i]; if (w.tok && w.tok.dead) waits.splice(i--, 1); else if (me.now >= w.at) { waits.splice(i--, 1); w.go(); } }
       life(dt); board.tick(dt);
       raf = requestAnimationFrame(beat);
     }
@@ -602,7 +603,7 @@
 
   // ───────────── 큰 데모 ─────────────
   function make(html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; }
-  var SEG = [L('전체 보기', 'Overview'), L('가지', 'Branches'), L('응답 필요', 'Needs you'), L('경로별', 'By path')], LONG = [7600, 8800, 9200, 7400];   // LONG: 장면마다의 대략의 길이(진행 막대용)
+  var SEG = [L('전체 보기', 'Overview'), L('가지', 'Branches'), L('응답 필요', 'Needs you'), L('경로별', 'By path')], LONG = [7300, 8900, 9200, 7400];   // LONG: 장면마다의 대략의 길이(진행 막대용)
   var CAP = [
     L('프로젝트마다 프레임 하나. 다가가면 모델, 시간, 지금 하는 일까지 보입니다.', 'One frame per project. Move closer to see the model, the time and what it is doing.'),
     L('서브에이전트와 백그라운드 작업이 세션에서 가지로 뻗고, 끝나면 정리됩니다.', 'Sub-agents and background tasks branch off their session, and clear away when done.'),
@@ -612,19 +613,19 @@
     ['input', 'input', L('입력 대기', 'Input'), C.wait], ['approval', 'approval', L('승인 대기', 'Approval'), C.wait], ['done', 'done', L('완료', 'Done'), C.done], ['failed', 'failed', L('실패', 'Failed'), C.bad]];
   var CAPS = ['m9.6 1.6 4.8 4.8-1.7.6-2.5 2.5-.5 3.3-6.5-6.5 3.3-.5L9 3.300zM6 10l-4.500 4.500', 'm14.500 1.500-5 5m0-3.800v3.800h3.800M1.500 14.500l5-5m0 3.800V9.500H2.700', 'M1.500 8h13', 'M3.200 2h9.600a1.200 1.200 0 0 1 1.200 1.200v9.600a1.200 1.200 0 0 1-1.200 1.200H3.200A1.200 1.200 0 0 1 2 12.800V3.200A1.200 1.200 0 0 1 3.200 2z', 'm2 2 12 12M14 2 2 14'];
   function tool(svg) { return '<span class="m-tool">' + svg + '</span>'; }
-  var stage = make('<div class="ezd-live" aria-hidden="true"><div class="ezd-win m-win">' +
+  var stage = make('<div class="ezd-live"><div class="ezd-win m-win" aria-hidden="true">' +
     '<div class="m-top"><span class="m-title">' + L('세션 지도', 'Session map') + '</span><span class="caps">' + CAPS.map(function (p) { return '<i>' + icon(p, 14) + '</i>'; }).join('') + '</span></div>' +
     '<div class="m-bar"><div class="m-chips">' + CHIPS.map(function (c, i) {
       return (i === 4 ? '<i class="m-line"></i>' : '') + '<div class="m-chip" data-f="' + c[0] + '"' + (c[3] ? ' style="--c:' + c[3] + '"' : '') + '>' + icon(c[1], 13, 1.15) + '<span>' + c[2] + '</span><b>0</b></div>'; }).join('') + '</div>' + tool(icon('search', 14)) + '</div>' +
     '<div class="m-paths"><div class="m-seg"><span class="on">' + L('모든 경로', 'All paths') + '</span><span>' + L('경로별', 'By path') + '</span></div><div class="m-list" hidden></div></div>' +
     '<div class="m-board"><canvas></canvas>' +
       '<div class="m-corner"><div class="m-float m-mini"><canvas></canvas><i class="m-tap"></i></div><div class="m-float m-zoom">' + tool(icon('M3 8h10', 14, 1.2)) + '<span class="m-pct"></span>' + tool(icon('M3 8h10M8 3v10', 14, 1.2)) + '<i class="m-line"></i>' + tool(icon('M4.700 2.500H3A1.500 1.500 0 0 0 1.500 4V5.500M11.300 2.500H13A1.500 1.500 0 0 1 14.500 4V5.500M4.700 13.500H3A1.500 1.500 0 0 1 1.500 12V10.500M11.300 13.500H13A1.500 1.500 0 0 0 14.500 12V10.500M4.700 5.700h6.600v4.600H4.700z', 15)) + '</div></div></div>' +
-    '</div>' + (reduce ? '' : '<div class="ezd-steps">' + SEG.map(function (s, i) { return '<span style="--len:' + LONG[i] + 'ms">' + s + '<i></i></span>'; }).join('') + '</div>') +
-    '<p class="ezd-cap"></p><p class="ezd-fine">' + L('예시 데이터를 재생하는 데모입니다.', 'A demo playing sample data.') + '</p></div>');
+    '</div>' + '<div class="ezd-steps" role="group" aria-label="' + L('재생할 장면', 'Scenes to play') + '">' + SEG.map(function (s) { return '<button type="button">' + s + '<i></i></button>'; }).join('') + '</div>' +
+    '<p class="ezd-cap"></p><p class="ezd-fine">' + L('장면 이름을 누르면 바로 재생됩니다. 내용은 예시입니다.', 'Click a scene name to play it. Sample data.') + '</p></div>');
   demo.querySelectorAll('noscript').forEach(function (n) { n.remove(); });
   demo.appendChild(stage);
   var $ = function (q) { return stage.querySelector(q); }, $$ = function (q) { return Array.prototype.slice.call(stage.querySelectorAll(q)); };
-  var win = $('.m-win'), cv = $('.m-board>canvas'), mini = $('.m-mini canvas'), miniBox = $('.m-mini'), cap = $('.ezd-cap'), listEl = $('.m-list'), tapEl = $('.m-tap'), bySeg = $$('.m-seg span');
+  var win = $('.m-win'), cv = $('.m-board>canvas'), mini = $('.m-mini canvas'), miniBox = $('.m-mini'), cap = $('.ezd-cap'), listEl = $('.m-list'), tapEl = $('.m-tap'), bySeg = $$('.m-seg span'), steps = $$('.ezd-steps button');
   var b = new Board(cv), byPath = false;
 
   // 머리의 수·경로 단추·미니맵
@@ -658,45 +659,73 @@
   /** 경로 하나만 크게 본다. */
   function view(path) {
     byPath = true; b.rules.path = path; b.refresh(false); b.fit(null, false);
-    cv.classList.remove('swap'); void cv.offsetWidth; cv.classList.add('swap');
+    swap();
   }
   // ───────────── 정해진 차례대로 보여 주기 ─────────────
   var clock, FAMILY = ['s1', 't1', 'a2', 'a3', 's4'], SOME = ['s1', 't1', 'a2'];
   function mark(i) {
-    $$('.ezd-steps span').forEach(function (e, n) { e.classList.toggle('on', n === i); });
+    steps.forEach(function (e, n) {
+      e.classList.remove('on'); e.removeAttribute('aria-current');
+      if (n !== i) return;
+      void e.offsetWidth;   // 같은 장면을 다시 눌러도 막대가 처음부터 찬다
+      e.style.setProperty('--len', LONG[i] + 'ms'); e.classList.add('on'); e.setAttribute('aria-current', 'true');
+    });
     cap.textContent = CAP[i]; cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
   }
   /** 좁은 화면에서는 가지 전체 대신 읽을 수 있는 만큼만 다가간다. */
   function near(keys, small, ms) { b.around(b.w > 700 ? keys : small, true, ms); }
   /** 미니맵에서 그 칸의 자리를 누른 표시. */
   function tap(k) { var i = b.lay.by[k]; if (!i || !map || miniBox.classList.contains('off')) return; var f = mini.clientWidth / 192; tapEl.style.left = 3 + ((i.ax + i.w / 2) * map.s + map.ox) * f + 'px'; tapEl.style.top = 3 + ((i.ay + i.h / 2) * map.s + map.oy) * f + 'px'; tapEl.classList.remove('on'); void tapEl.offsetWidth; tapEl.classList.add('on'); }
-  async function tell() {
-    var wait = clock.wait;
-    for (var again = false; ; again = true) {
-      // 전체 보기
-      mark(0);
-      if (again) { b.graph = world(); byPath = false; b.rules.path = null; b.refresh(true); b.fit(null, true, 900); }
-      await wait(again ? 2600 : 1900); near(FAMILY, ['s1'], 1900); await wait(5000);
-      // 가지
-      mark(1);
-      await wait(700); b.add('s1', NEW()); near(FAMILY.concat('a7'), ['a7'], 900);
+  function swap() { cv.classList.remove('swap'); void cv.offsetWidth; cv.classList.add('swap'); }
+  /** 앞 장면에서 이어지지 않고 바로 열 때: 예시를 처음으로 돌리고 그 장면의 자리에서 시작한다. */
+  function open(i) {
+    var was = byPath; b.graph = world(); byPath = false; b.rules.path = null; b.refresh(!was);
+    if (i === 1 || i === 2) b.around(b.w > 700 ? FAMILY : ['s1'], !was, 700); else b.fit(null, !was, 900);
+    if (was) swap();
+  }
+  var SCENES = [
+    // 전체 보기
+    async function (wait) { await wait(2300); near(FAMILY, ['s1'], 1900); await wait(5000); },
+    // 가지
+    async function (wait) {
+      await wait(800); b.add('s1', NEW()); near(FAMILY.concat('a7'), ['a7'], 900);
       await wait(2900); b.set('a3', { state: 'done' }); near(FAMILY.concat('a7'), ['a2', 'a7'], 900);
       await wait(2500); b.set('a7', { state: 'done' }); near(FAMILY, ['a2'], 900);
       await wait(2700);
-      // 응답 필요
-      mark(2);
+    },
+    // 응답 필요
+    async function (wait) {
       await wait(500); near(SOME, ['s1'], 700);
       await wait(900); tap('s2'); await wait(260); b.around(['s2'], true, 1500, 1.1);
       await wait(3300); b.set('s2', { state: 'working', act: 'Bash · git push origin main' });
       await wait(1700); tap('s5'); await wait(260); b.around(['s5'], true, 1500, 1.1);
       await wait(2300);
-      // 경로별
-      mark(3);
-      await wait(300); view('mobile'); await wait(2300); view('api'); await wait(2500); view('web'); await wait(2300);
+    },
+    // 경로별
+    async function (wait) { await wait(300); view('mobile'); await wait(2300); view('api'); await wait(2500); view('web'); await wait(2300); }
+  ];
+  var tale = null, started = false;
+  /** i 장면부터 차례대로 되풀이한다. 동작 줄이기에서는 고른 장면 하나만 보여 주고 멈춘다. */
+  async function play(i) {
+    if (tale) tale.dead = true;
+    var tok = tale = { dead: false };
+    function wait(ms) { return clock.wait(ms, tok); }
+    for (var on = false; ; on = i < 3, i = (i + 1) % 4) {
+      if (!on) open(i);
+      mark(i);
+      await SCENES[i](wait);
+      if (reduce) return;
     }
   }
+  steps.forEach(function (e, i) {
+    e.addEventListener('click', function () {
+      started = true;
+      if (!clock.seen) win.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });   // 창이 거의 가려져 있으면 보이는 만큼만 넘긴다
+      play(i); clock.wake();
+    });
+  });
   // 동작 줄이기를 켠 방문자에게는 멈춘 전체 보기를 보인다.
-  clock = new Clock(b, win, function () { if (!reduce) tell(); });
+  clock = new Clock(b, win, function () { if (!reduce && !started) play(0); });
   clock.saw = function (v) { stage.classList.toggle('away', !v); };
   b.size(); b.draw(); mark(0);
 })();
