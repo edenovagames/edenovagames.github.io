@@ -28,7 +28,9 @@
   
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="assets/ezer.css?v=4">
+  <link rel="stylesheet" href="assets/ezer.css?v=5">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="assets/demo-reply.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -70,7 +72,7 @@
     <li class="hl-card"><h3>Time left, as a range.</h3><div class="pic"><img src="assets/img/hl-eta-en-1600.webp" srcset="assets/img/hl-eta-en-800.webp 800w, assets/img/hl-eta-en-1600.webp 1600w, assets/img/hl-eta-en.webp 3200w" sizes="(min-width:530px) 430px, 82vw" width="3200" height="2560" alt="About 9 minutes left of about 30, with a range bar." loading="lazy" decoding="async"></div></li>
     <li class="hl-card"><h3>Reply without switching windows.</h3><div class="pic"><img src="assets/img/hl-reply-en-1600.webp" srcset="assets/img/hl-reply-en-800.webp 800w, assets/img/hl-reply-en-1600.webp 1600w, assets/img/hl-reply-en.webp 3200w" sizes="(min-width:530px) 430px, 82vw" width="3200" height="2560" alt="A finished reply, the next request, and the input line with Stop and Send buttons." loading="lazy" decoding="async"></div></li>
     <li class="hl-card"><h3>Usage and cache, side by side.</h3><div class="pic"><img src="assets/img/hl-usage-en-1600.webp" srcset="assets/img/hl-usage-en-800.webp 800w, assets/img/hl-usage-en-1600.webp 1600w, assets/img/hl-usage-en.webp 3200w" sizes="(min-width:530px) 430px, 82vw" width="3200" height="2560" alt="This week&#x27;s limit at 48.5 percent and a warm cache with 12 minutes left." loading="lazy" decoding="async"></div></li>
-    <li class="hl-card"><h3>Your projects, mapped.</h3><div class="pic"><img src="assets/img/hl-map-en-1600.webp" srcset="assets/img/hl-map-en-800.webp 800w, assets/img/hl-map-en-1600.webp 1600w, assets/img/hl-map-en.webp 3200w" sizes="(min-width:530px) 430px, 82vw" width="3200" height="2560" alt="The session map, with sessions branching from a project." loading="lazy" decoding="async"></div></li>
+    <li class="hl-card"><h3>Your projects, mapped.</h3><div class="pic"><picture><source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="assets/img/hl-map-anim-en-480.webp 480w, assets/img/hl-map-anim-en-960.webp 960w" sizes="(min-width:530px) 430px, 82vw"><img src="assets/img/hl-map-en-1600.webp" srcset="assets/img/hl-map-en-800.webp 800w, assets/img/hl-map-en-1600.webp 1600w, assets/img/hl-map-en.webp 3200w" sizes="(min-width:530px) 430px, 82vw" width="3200" height="2560" alt="The session map, with sessions branching from a project." loading="lazy" decoding="async"></picture></div></li>
   </ul>
 </section>
 
@@ -117,7 +119,7 @@
     <p class="text">Write the next request in Ezer and it goes to that session's Claude Code. Requests sent while it works are queued, and you can stop the current work. You can also fill in Claude Code's suggestion for the next request.</p>
     <a class="more" href="guide/session.html">Working in a session</a>
   </div>
-  <div class="stage reveal"><figure class="cut"><img src="assets/img/ft-reply-en-1600.webp" srcset="assets/img/ft-reply-en-800.webp 800w, assets/img/ft-reply-en-1600.webp 1600w, assets/img/ft-reply-en-3200.webp 3200w, assets/img/ft-reply-en.webp 4720w" sizes="(min-width:1260px) 1180px, 94vw" width="4720" height="2760" alt="A session conversation with tool calls, a file change and the input line with Stop and Send buttons." loading="lazy" decoding="async"></figure></div>
+  <div class="stage reveal"><div class="ezd" role="group" aria-label="A demo of an Ezer session where you can send, queue and stop requests" data-img="assets/img/"><noscript><img src="assets/img/ft-reply-en-1600.webp" srcset="assets/img/ft-reply-en-800.webp 800w, assets/img/ft-reply-en-1600.webp 1600w, assets/img/ft-reply-en-3200.webp 3200w, assets/img/ft-reply-en.webp 4720w" sizes="(min-width:1260px) 1180px, 94vw" width="4720" height="2760" alt="A demo of an Ezer session where you can send, queue and stop requests" loading="lazy" decoding="async"></noscript></div></div>
 </section>
 
 <section class="chap dark">
@@ -137,7 +139,7 @@
     <p class="text">The session map shows how projects, sessions, sub-agents and background tasks relate. In Session history, pick past sessions and reopen them inside Ezer.</p>
     <a class="more" href="guide/create.html">New sessions, map and history</a>
   </div>
-  <div class="stage reveal"><figure class="cut"><img src="assets/img/ft-map-en-1600.webp" srcset="assets/img/ft-map-en-800.webp 800w, assets/img/ft-map-en-1600.webp 1600w, assets/img/ft-map-en-3200.webp 3200w, assets/img/ft-map-en.webp 4720w" sizes="(min-width:1260px) 1180px, 94vw" width="4720" height="2360" alt="The session map: a project with its sessions, sub-agents and background tasks." loading="lazy" decoding="async"></figure></div>
+  <div class="stage reveal"><figure class="cut"><picture><source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="assets/img/ft-map-anim-en-800.webp 800w, assets/img/ft-map-anim-en-1600.webp 1600w, assets/img/ft-map-anim-en-2360.webp 2360w" sizes="(min-width:1260px) 1180px, 94vw"><img src="assets/img/ft-map-en-1600.webp" srcset="assets/img/ft-map-en-800.webp 800w, assets/img/ft-map-en-1600.webp 1600w, assets/img/ft-map-en-3200.webp 3200w, assets/img/ft-map-en.webp 4720w" sizes="(min-width:1260px) 1180px, 94vw" width="4720" height="2360" alt="The session map: a project with its sessions, sub-agents and background tasks." loading="lazy" decoding="async"></picture></figure></div>
 </section>
 </div>
 
@@ -187,5 +189,6 @@
   <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
 </footer>
 <script src="assets/ezer.js?v=2" defer></script>
+<script src="assets/demo-reply.js?v=1" defer></script>
 </body>
 </html>

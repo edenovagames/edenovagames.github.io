@@ -21,6 +21,7 @@ html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 24px);-webkit
 body{margin:0;background:var(--bg);color:var(--body);font-size:17px;line-height:1.75}
 :lang(ko){word-break:keep-all;overflow-wrap:break-word}
 img{max-width:100%;height:auto}
+picture{display:contents}
 a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:#b6ccff}
 :focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px;border-radius:4px}

@@ -96,6 +96,9 @@ SIZES = {"hero": "(min-width:1450px) 1360px, 94vw", "hl": "(min-width:530px) 430
          "ft": "(min-width:1260px) 1180px, 94vw", "orb": "(min-width:900px) 290px, 46vw",
          "narrow": "340px", "mid": "(min-width:760px) 680px, 94vw", "preset": "(min-width:760px) 420px, 94vw", "shot": "(min-width:1100px) 820px, 94vw"}
 
+# 움직이는 판의 폭(<이름>-anim-<언어>-<폭>.webp)
+ANIM_STEPS = {"hl-map": (480, 960), "ft-map": (800, 1600, 2360)}
+
 def srcset(name, A):
     """name: 언어까지 붙은 이름"""
     base = os.path.join(ROOT, "assets", "img", name)
@@ -133,6 +136,24 @@ def expand(body, lang, ui, depth_assets, chapters_html=""):
         extra = ' id="hero-shot" fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
         return f'<img src="{A}img/{name}-{lang}-1600.webp" srcset="{srcset(name + "-" + lang, A)}" sizes="{sizes(name)}" width="{w}" height="{h}" alt="{html.escape(alt, quote=True)}"{extra}>'
 
+    def anim(m):
+        # 움직이는 지도: 동작 줄이기를 켠 방문자에게는 <img> 의 정지 그림이 보인다.
+        name, alt = (p.strip() for p in m.group(1).split("|"))
+        moving = [(w, f"{name}-anim-{lang}-{w}.webp") for w in ANIM_STEPS[name]]
+        for _, f in moving:
+            if not os.path.exists(os.path.join(ROOT, "assets", "img", f)): raise SystemExit("움직이는 그림 없음: " + f)
+        items = ", ".join(f"{A}img/{f} {w}w" for w, f in moving)
+        still = pic(re.match(r"(.*)", f"{name}|{alt}"))
+        return f'<picture><source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="{items}" sizes="{sizes(name)}">{still}</picture>'
+
+    def demo(m):
+        # 홈의 만져 보는 데모(assets/demo-<이름>.js 가 채운다). 스크립트를 끈 방문자에게는 그림이 보인다.
+        name, pic_name, alt = (p.strip() for p in m.group(1).split("|"))
+        for ext in ("js", "css"):
+            if not os.path.exists(os.path.join(ROOT, "assets", f"demo-{name}.{ext}")): raise SystemExit(f"데모 파일 없음: demo-{name}.{ext}")
+        return (f'<div class="ezd" role="group" aria-label="{html.escape(alt, quote=True)}" data-img="{A}img/">'
+                f'<noscript>{pic(re.match(r"(.*)", f"{pic_name}|{alt}"))}</noscript></div>')
+
     def ball(m):
         name = f"orb-{m.group(1)}"
         still = f'<img src="{A}img/{name}-800.webp" srcset="{srcset(name, A)}" sizes="{SIZES["orb"]}" width="1539" height="1539" alt="{html.escape(m.group(2).strip(), quote=True)}" loading="lazy" decoding="async">'
@@ -148,6 +169,8 @@ def expand(body, lang, ui, depth_assets, chapters_html=""):
 
     body = re.sub(r"\{\{shot:(.*?)\}\}", shot, body, flags=re.S)
     body = re.sub(r"\{\{pic:(.*?)\}\}", pic, body, flags=re.S)
+    body = re.sub(r"\{\{anim:(.*?)\}\}", anim, body, flags=re.S)
+    body = re.sub(r"\{\{demo:(.*?)\}\}", demo, body, flags=re.S)
     body = re.sub(r"\{\{ball:(\w+)\|(.*?)\}\}", ball, body)
     body = re.sub(r"\{\{srcset:([\w-]+)\}\}", lambda m: srcset(f"{m.group(1)}-{lang}", A), body)
     body = re.sub(r"\{\{src:([\w-]+)\}\}", src, body)
@@ -188,7 +211,9 @@ def search_sections(body, chapter_title, page_url):
     return items
 
 # ───────────────────────── 공통 머리·바닥 ─────────────────────────
-def head(lang, ui, path, title, desc, og_image, extra_alt=True):
+PRETENDARD = "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+
+def head(lang, ui, path, title, desc, og_image, extra_alt=True, extra=""):
     A = "../" * depth(path) + "assets/"
     S = "../" * (depth(path) + 1)             # 스튜디오 루트
     en_path, ko_path = page_path_alt(path)
@@ -224,8 +249,8 @@ def head(lang, ui, path, title, desc, og_image, extra_alt=True):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   {'<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>' if lang == "ko" else ''}
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  {'<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">' if lang == "ko" else ''}
-  <link rel="stylesheet" href="{A}ezer.css?v=4">
+  {f'<link rel="stylesheet" href="{PRETENDARD}">' if lang == "ko" else ''}
+  <link rel="stylesheet" href="{A}ezer.css?v=5">{extra}
 </head>
 '''
 
@@ -414,11 +439,15 @@ def build_home(lang):
     body = re.sub(r"\{\{ch:([\w-]+)(#[\w-]+)?\}\}", lambda m: rel(path, page_path(lang, m.group(1), True)) + (m.group(2) or ""), body)
     body = expand(body, lang, ui, A)
     desc = meta["desc"]
-    out = head(lang, ui, path, ui["home_title"], desc, f"og-ezer-{lang}.png")
+    # 데모는 앱의 글꼴(Pretendard)을 쓴다. 영어 쪽에는 이 글꼴이 없으므로 여기서만 더한다.
+    extra = f'\n  <link rel="stylesheet" href="{A}demo-reply.css?v=1">'
+    if lang == "en":
+        extra = f'\n  <link rel="stylesheet" href="{PRETENDARD}">' + extra
+    out = head(lang, ui, path, ui["home_title"], desc, f"og-ezer-{lang}.png", extra=extra)
     out += site_header(lang, ui, path, "home")
     out += f'<main id="main">\n{body}\n</main>\n'
     out += site_footer(lang, ui, path)
-    out += f'<script src="{A}ezer.js?v=2" defer></script>\n</body>\n</html>\n'
+    out += f'<script src="{A}ezer.js?v=2" defer></script>\n<script src="{A}demo-reply.js?v=1" defer></script>\n</body>\n</html>\n'
     write(path, out)
 
 def clean():
