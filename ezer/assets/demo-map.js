@@ -1,7 +1,7 @@
 /* 홈의 세션 지도: 앱의 지도(MapLayout·MapPainter·MapCanvas, 기본 다크)를 캔버스에 다시 그린 것.
    배치·칸·선·의미 확대·접기·거르기는 앱의 계산을 그대로 옮겼다. 앱이 바뀌면 여기도 고친다.
-   .ezm 은 만져 보는 데모(장면을 스스로 보여 주다가 만지면 넘긴다), .ezm-card 는 하이라이트 칸의 움직이는 그림.
-   예시 데이터이며 통신 코드가 없다. */
+   .ezm 은 네 장면을 정해진 차례대로 되풀이하는 데모, .ezm-card 는 하이라이트 칸의 움직이는 그림이다.
+   둘 다 방문자의 입력을 받지 않는다(사건 처리기가 없고, 마우스와 터치는 페이지로 지나간다). 예시 데이터이며 통신 코드가 없다. */
 (function () {
   'use strict';
   var demo = document.querySelector('.ezm'), card = document.querySelector('.ezm-card');
@@ -65,27 +65,27 @@
     function s(k, title, state, o) { return node(k, 'session', title, state, o); }
     function a(k, title, state, o) { return node(k, 'agent', title, state, o); }
     function t(k, title, state, o) { return node(k, 'task', title, state, o); }
-    var ended = [1, 2, 3, 4, 5, 6].map(function (i) { return t('t1' + i, L('점검 ' + i + '회차', 'Check run ' + i), 'done', { start: 40 - i * 5, end: 38 - i * 5, cmd: 'dotnet build -c Release' }); });
+    var ended = [1, 2, 3, 4, 5, 6].map(function (i) { return t('t1' + i, L('빌드 확인 ' + i + '회차', 'Build check ' + i), 'done', { start: 40 - i * 5, end: 38 - i * 5, cmd: 'npm run build' }); });
     return [
-      node('ezer', 'project', 'ezer', 'idle', { cwd: 'C:\\dev\\ezer', kids: [
-        s('s1', L('지도 화면 만들기', 'Build the map view'), 'working', { model: O, start: 42, act: 'Edit · MapCanvas.cs', kids: [
-          a('a1', L('레이아웃 코드 찾기', 'Find the layout code'), 'done', { model: H, start: 39, end: 33, sum: L('배치·그리기 코드가 있는 파일 정리', 'List files with layout and drawing code') }),
-          a('a2', L('500개 노드 성능 재기', 'Measure 500-node performance'), 'working', { model: S, start: 11, act: 'Bash · dotnet build -c Release', kids: [
-            a('a3', L('그리기 비용 찾기', 'Find drawing costs'), 'tool', { model: H, start: 2, act: 'Grep · DrawingVisual' })] }),
-          t('t1', L('변경 감시 점검', 'Watch tests'), 'working', { start: 30, sum: L('파일이 바뀌면 점검 다시 돌리기', 'Rerun tests when files change') })].concat(ended) }),
-        s('s2', L('README 다듬기', 'Polish the README'), 'approval', { model: S, start: 18, act: 'Bash · git push origin main', sum: L('설치 안내를 짧게', 'Shorten the install guide') }),
-        s('s3', L('릴리스 노트 정리', 'Write release notes'), 'idle', { model: O, start: 95, end: 20, sum: L('1.0 변경 사항을 사용자 말로', '1.0 changes in plain words'), kids: [
-          a('a4', L('커밋 기록 모으기', 'Collect commit history'), 'done', { start: 90, end: 86 }), a('a5', L('문장 다듬기', 'Edit the wording'), 'done', { start: 60, end: 52 })] }),
-        s('s4', L('지도 화면: 다른 배치 시험', 'Map view: try another layout'), 'idle', { model: O, start: 25, end: 9, sum: L('가운데 맞춤 나무와 비교', 'Compare with a centered tree'), fork: 's1' })] }),
-      node('site', 'project', 'edenova-site', 'idle', { cwd: 'C:\\dev\\edenova-site', kids: [
-        s('s5', L('소개 페이지', 'About page'), 'input', { model: S, start: 14, sum: L('첫 문장을 어느 쪽으로 할까요?', 'Which opening line should I use?') }),
-        s('s6', L('이미지 최적화', 'Optimize images'), 'idle', { model: H, start: 64, end: 31, sum: L('히어로 이미지를 WebP로', 'Convert hero images to WebP'), kids: [
-          a('a6', L('링크 검사', 'Check links'), 'failed', { start: 40, end: 35, err: '404 · /assets/hero@2x.webp' }), t('t2', L('이미지 변환', 'Convert images'), 'done', { start: 50, end: 47, cmd: 'npx sharp-cli -i hero.png' })] })] }),
-      node('shop', 'project', 'shop-api', 'idle', { cwd: 'C:\\dev\\shop-api', kids: [
-        s('s7', L('웹훅 재시도', 'Webhook retries'), 'background', { model: S, start: 130, sum: L('실패한 웹훅을 지수 간격으로 다시 보내기', 'Retry failed webhooks with backoff'), kids: [
-          t('t3', L('통합 점검 감시', 'Integration tests (watch)'), 'working', { start: 26, end: 26, cmd: 'npm test -- --watch' }), t('t4', L('로컬 웹훅 서버', 'Local webhook server'), 'failed', { start: 40, end: 39, cmd: 'node scripts/webhook-server.js', exit: 1 })] }),
-        s('s8', L('주문 내역 옮기기', 'Migrate order history'), 'interrupted', { model: O, start: 210, end: 170, sum: L('사용자가 중간에 멈춤', 'Stopped by the user') }),
-        s('s9', L('다른 PC의 세션', 'Session on another PC'), 'disconnected', { start: 300, end: 0, sum: L('공유 데이터 폴더에서 읽음', 'Read from a shared data folder') })] })
+      node('web', 'project', 'web-app', 'idle', { cwd: 'C:\\dev\\web-app', kids: [
+        s('s1', L('로그인 기능 만들기', 'Add user login'), 'working', { model: O, start: 42, act: 'Edit · auth.ts', kids: [
+          a('a1', L('인증 코드 찾기', 'Find the auth code'), 'done', { model: H, start: 39, end: 33, sum: L('로그인·세션 관련 파일 정리', 'List files for login and sessions') }),
+          a('a2', L('로그인 테스트 작성', 'Write login tests'), 'working', { model: S, start: 11, act: 'Bash · npm test', kids: [
+            a('a3', L('실패 원인 찾기', 'Trace a failing test'), 'tool', { model: H, start: 2, act: 'Grep · signIn' })] }),
+          t('t1', L('테스트 감시', 'Watch tests'), 'working', { start: 30, sum: L('파일이 바뀌면 테스트 다시 돌리기', 'Rerun tests when files change') })].concat(ended) }),
+        s('s2', L('결제 금액 버그 수정', 'Fix the cart total bug'), 'approval', { model: S, start: 18, act: 'Bash · git push origin main', sum: L('할인 적용 시 합계 오류', 'Wrong total with discounts') }),
+        s('s3', L('API 호출 코드 리팩터링', 'Refactor API calls'), 'idle', { model: O, start: 95, end: 20, sum: L('중복 코드를 함수 하나로', 'Merge duplicated code'), kids: [
+          a('a4', L('중복 코드 찾기', 'Find duplicated code'), 'done', { start: 90, end: 86 }), a('a5', L('함수 나누기', 'Split long functions'), 'done', { start: 60, end: 52 })] }),
+        s('s4', L('소셜 로그인 시험', 'Try social sign-in'), 'idle', { model: O, start: 25, end: 9, sum: L('이메일 로그인과 비교', 'Compare with email login'), fork: 's1' })] }),
+      node('mobile', 'project', 'mobile-app', 'idle', { cwd: 'C:\\dev\\mobile-app', kids: [
+        s('s5', L('다크 모드 추가', 'Add dark mode'), 'input', { model: S, start: 14, sum: L('기기 설정을 그대로 따를까요?', 'Follow the system setting?') }),
+        s('s6', L('의존성 업데이트', 'Update packages'), 'idle', { model: H, start: 64, end: 31, sum: L('오래된 패키지 올리기', 'Upgrade outdated packages'), kids: [
+          a('a6', L('호환성 확인', 'Check compatibility'), 'failed', { start: 40, end: 35, err: 'ERESOLVE · peer react@18' }), t('t2', L('패키지 설치', 'Install packages'), 'done', { start: 50, end: 47, cmd: 'npm install' })] })] }),
+      node('api', 'project', 'api-server', 'idle', { cwd: 'C:\\dev\\api-server', kids: [
+        s('s7', L('API 응답 속도 개선', 'Speed up the API'), 'background', { model: S, start: 130, sum: L('느린 조회에 인덱스와 캐시 추가', 'Add indexes and caching'), kids: [
+          t('t3', L('통합 테스트 감시', 'Integration tests'), 'working', { start: 26, end: 26, cmd: 'npm test -- --watch' }), t('t4', L('로컬 서버', 'Local server'), 'failed', { start: 40, end: 39, cmd: 'node server.js', exit: 1 })] }),
+        s('s8', L('DB 마이그레이션', 'Run a DB migration'), 'interrupted', { model: O, start: 210, end: 170, sum: L('사용자가 중간에 멈춤', 'Stopped by the user') }),
+        s('s9', L('배포 설정 작성', 'Set up deployment'), 'disconnected', { start: 300, end: 0, sum: L('공유 데이터 폴더에서 읽음', 'Read from a shared data folder') })] })
     ];
   }
   function node(k, kind, title, state, o) { var n = { k: k, kind: kind, title: title, state: state, kids: [] }; for (var i in o) n[i] = o[i]; return n; }
@@ -262,7 +262,7 @@
     this.el = canvas; this.g = canvas.getContext('2d', { alpha: false });
     this.lay = new Layout(); this.rules = { filter: null, path: null, open: {}, matches: null, view: { w: 0, h: 0, pad: 48 } };
     this.graph = world(); this.w = this.h = 0; this.z = 1; this.px = this.py = 0;
-    this.sel = null; this.hover = null; this.now = 0; this.cam = null; this.goal = null; this.gone = []; this.lod = null; this.fitted = true; this.dirty = true;
+    this.now = 0; this.cam = null; this.gone = []; this.lod = null; this.fitted = true; this.dirty = true;
     this.changed = function () {}; this.moved = function () {};
     boards.push(this);
   }
@@ -292,7 +292,6 @@
     });
     if (move) Object.keys(was).forEach(function (k) { var o = was[k]; if (o.n.kind !== 'project') { o.sx += dx; o.sy += dy; o.dead = now; me.gone.push(o); } });
     this.moveAt = move && !reduce ? now : -1e9;
-    if (this.sel && !by[this.sel]) this.sel = null;
     this.step(); this.dirty = true; this.changed();
   };
   B.set = function (k, o) {
@@ -317,20 +316,13 @@
     var f = this.frame(r, most); this.look(f.z, f.x, f.y, move === false ? 0 : ms || 340);
   };
   B.look = function (z, x, y, ms) {
-    this.fitted = false; this.goal = null;
+    this.fitted = false;
     if (!ms || reduce) { this.cam = null; this.z = z; this.px = this.w / 2 - x * z; this.py = this.h / 2 - y * z; this.dirty = true; this.moved(); return; }
     var c = { z0: this.z, x0: (this.w / 2 - this.px) / this.z, y0: (this.h / 2 - this.py) / this.z, z1: z, x1: x, y1: y, at: this.now, ms: ms, f: ms > 400 ? glide : ease };
     // 배율이 바뀌면 화면의 한 점을 붙들고 다가간다(가운데만 옮기면 휘어 보인다).
     if (Math.abs(Math.log(c.z1 / c.z0)) > .06) { c.fx = (c.z1 * c.x1 - c.z0 * c.x0) / (c.z1 - c.z0); c.fy = (c.z1 * c.y1 - c.z0 * c.y0) / (c.z1 - c.z0); }
     this.cam = c;
   };
-  B.zoomAt = function (x, y, z, smooth) {
-    z = Math.max(MINZ, Math.min(MAXZ, z)); this.cam = null; this.fitted = false;
-    if (smooth === false || reduce) { this.px = x - (x - this.px) / this.z * z; this.py = y - (y - this.py) / this.z * z; this.z = z; this.goal = null; this.dirty = true; this.moved(); }
-    else this.goal = { x: x, y: y, z: z };
-  };
-  B.zoomBy = function (f) { this.zoomAt(this.w / 2, this.h / 2, (this.goal ? this.goal.z : this.z) * f); };
-  B.pan = function (dx, dy) { this.cam = this.goal = null; this.fitted = false; this.px += dx; this.py += dy; this.dirty = true; this.moved(); };
 
   B.step = function () {
     var k = ease((this.now - this.moveAt) / 260);
@@ -345,10 +337,6 @@
       if (c.fx != null) { x = c.fx + (c.x0 - c.fx) * c.z0 / z; y = c.fy + (c.y0 - c.fy) * c.z0 / z; } else { x = c.x0 + (c.x1 - c.x0) * k; y = c.y0 + (c.y1 - c.y0) * k; }
       if (t >= 1) { z = c.z1; x = c.x1; y = c.y1; this.cam = null; }
       this.z = z; this.px = this.w / 2 - x * z; this.py = this.h / 2 - y * z; live = true; this.moved();
-    } else if (this.goal) {
-      var g = this.goal, nz = g.z + (this.z - g.z) * Math.exp(-dt / 70), done = Math.abs(nz - g.z) < g.z * .002;
-      if (done) nz = g.z;
-      this.px = g.x - (g.x - this.px) / this.z * nz; this.py = g.y - (g.y - this.py) / this.z * nz; this.z = nz; if (done) this.goal = null; live = true; this.moved();
     }
     if (now - this.moveAt < 300) { this.step(); live = true; this.moved(); }
     var d = detail(this.z);
@@ -361,7 +349,7 @@
 
   // 그리기
   B.draw = function () {
-    var g = this.g, z = this.z, me = this, now = this.now, still = !this.cam && !this.goal, d = this.d, lay = this.lay;
+    var g = this.g, z = this.z, me = this, now = this.now, still = !this.cam, d = this.d, lay = this.lay;
     if (!this.w) return;
     var snap = still ? function (v) { return Math.round(v * d) / d; } : function (v) { return v; };
     var px = snap(this.px), py = snap(this.py);
@@ -383,25 +371,22 @@
       box(open ? C.frame : C.head, null, 0, x, y, w, h, fr);
       if (open) { g.beginPath(); g.roundRect(snap(x), snap(y), snap(x + w) - snap(x), snap(y + HEAD * z + lift) - snap(y), [fr, fr, 0, 0]); g.fillStyle = C.head; g.fill(); }
       box(null, C.field, 1, x, y, w, h, fr);
-      if (me.sel === r.k || me.hover === r.k) { g.beginPath(); g.roundRect(snap(x), snap(y), snap(x + w) - snap(x), HEAD * z + lift, open ? [fr, fr, 0, 0] : fr); g.fillStyle = me.sel === r.k ? fade(C.accent, .24) : 'rgba(243,243,243,.05)'; g.fill(); }
     });
     // 선
-    var path = {}, at = this.sel && lay.by[this.sel];
-    while (at) { path[at.k] = true; at = at.origin || at.parent; }
     var flow = [];
     g.lineCap = 'round'; g.lineJoin = 'round';
     lay.items.forEach(function (it) {
       var p = it.parent; if (!p || p.n.kind === 'project') return;
-      var a = me.alpha(it), dim = me.dimmed(it), lit = path[it.k] && path[p.k], on = lively(it), s = new Path2D();
+      var a = me.alpha(it), dim = me.dimmed(it), on = lively(it), s = new Path2D();
       elbow(s, px + (p.sx + p.w) * z, py + (p.sy + ATT) * z, px + it.sx * z, py + (it.sy + ATT) * z, z);
       g.globalAlpha = dim ? 1 : a; g.setLineDash([]);
-      g.strokeStyle = dim ? fade(C.field, .38) : lit ? C.accent : on ? fade(C.busy, reduce ? .6 : .38) : C.field; g.lineWidth = lit ? 2 : on && !dim ? 1.5 : 1.25;
+      g.strokeStyle = dim ? fade(C.field, .38) : on ? fade(C.busy, reduce ? .6 : .38) : C.field; g.lineWidth = on && !dim ? 1.5 : 1.25;
       g.stroke(s);
-      if (on && !dim && !lit && !reduce) flow.push([s, a]);
+      if (on && !dim && !reduce) flow.push([s, a]);
     });
     lay.forks.forEach(function (f) {
-      var o = f[0], t = f[1], x = px + (o.sx + 16) * z, y = py + (o.sy + drawn(o, z)) * z, ex = px + t.sx * z, ey = py + (t.sy + ATT) * z, dim = me.dimmed(o) || me.dimmed(t), lit = path[o.k] && path[t.k];
-      g.globalAlpha = 1; g.lineCap = 'butt'; g.strokeStyle = dim ? fade(C.mute, .38) : lit ? C.accent : lively(t) ? C.busy : C.mute; g.lineWidth = lit ? 1.75 : 1.25; g.setLineDash([3.75, 3.75]); g.beginPath();
+      var o = f[0], t = f[1], x = px + (o.sx + 16) * z, y = py + (o.sy + drawn(o, z)) * z, ex = px + t.sx * z, ey = py + (t.sy + ATT) * z, dim = me.dimmed(o) || me.dimmed(t);
+      g.globalAlpha = 1; g.lineCap = 'butt'; g.strokeStyle = dim ? fade(C.mute, .38) : lively(t) ? C.busy : C.mute; g.lineWidth = 1.25; g.setLineDash([3.75, 3.75]); g.beginPath();
       if (t.sy >= o.sy + drawn(o, z) && t.sx >= o.sx && t.sx - o.sx <= 96) { var r = Math.min(8 * z, ex - x); g.moveTo(x, y); g.lineTo(x, ey - r); g.arcTo(x, ey, x + r, ey, r); g.lineTo(ex, ey); }
       else { var fx = px + o.sx * z, fy = py + (o.sy + drawn(o, z) - 18) * z, ty = py + (t.sy + drawn(t, z) - 18) * z; g.moveTo(fx, fy); g.bezierCurveTo(fx - 18 * z, fy + 6 * z, ex - 18 * z, ty, ex - 5 * z, ty); }
       g.stroke();
@@ -411,8 +396,7 @@
     g.setLineDash([]); g.lineDashOffset = 0;
     // 칸
     this.gone.forEach(function (o) { me.node(o, px, py, 1 - (now - o.dead) / 220); });
-    lay.items.forEach(function (it) { if (it !== me.drag) me.node(it, px, py, me.alpha(it)); });
-    if (this.drag) this.node(this.drag, px, py, 1);
+    lay.items.forEach(function (it) { me.node(it, px, py, me.alpha(it)); });
     g.globalAlpha = 1;
   };
   function lively(it) { return busy(it.n) || it.below.active > 0; }
@@ -471,7 +455,7 @@
     function inside(d, alpha) { if (alpha > 0) { me.g.globalAlpha = a * alpha; if (project) me.header(it, x, y, z, d); else me.content(it, x, y, z, d, a * alpha); } }
     if (!project) this.cardBox(it, x, y, z, a);
     if (k < 1 && l.from !== l.to) { inside(l.from, 1 - k); inside(l.to, k); } else inside(l.to, 1);
-    if (it.shut || it.has && l.to >= 2 && (this.hover === it.k || this.sel === it.k)) this.drawKnob(it, x, y, z, a);
+    if (it.shut) this.drawKnob(it, x, y, z, a);
     if (it.flash) {
       var t = this.now - it.flashAt - 120;
       if (t > 1100) it.flash = null;
@@ -485,10 +469,8 @@
     if (d === 0) { back = soft(t === 'done' ? 'idle' : t); edge = t === 'idle' || t === 'done' ? C.edge : fore(t); }
     else if (needs(n)) { back = C.waitCard; edge = C.wait; lw = 1.5; }
     else if (t === 'bad') edge = C.badEdge;
-    if (this.hover === it.k && this.sel !== it.k && !needs(n)) edge = C.hover;
-    if (this.rules.matches && this.rules.matches[it.k] && this.sel !== it.k) { edge = C.accent; lw = 1.5; }
+    if (this.rules.matches && this.rules.matches[it.k]) { edge = C.accent; lw = 1.5; }
     this.box(back, edge, lw, x, y, w, h, r);
-    if (this.sel === it.k) this.box(fade(C.accent, .24), null, 0, x, y, w, h, r);
   };
   B.content = function (it, x, y, z, d, a) {
     var n = it.n, g = this.g, t = tone(n), f = fore(t), w = it.w * z, cy = y + ATT * z, cr = 16 * z, cx = x + 28 * z, ring = d >= 3 ? cr + 3.5 * z : cr + Math.max(1.5, 2.5 * z), left = d >= 3 ? 54 * z : Math.max(54 * z, 28 * z + ring + 6);
@@ -551,16 +533,6 @@
     if (d === 3) this.text(n.cwd, 12 * z, 400, C.sub, x + left, y + 44.5 * z, room);
     else if (d > 0) { var cs = Math.max(12 * z, 11), at = x + left + room - wide(n.cwd, cs, 400); if (at > tx + 24) this.text(n.cwd, cs, 400, C.sub, at, base); }
   };
-  B.hit = function (sx, sy) {
-    var x = (sx - this.px) / this.z, y = (sy - this.py) / this.z, list = this.lay.items, z = this.z, pad = 4 / z;
-    for (var i = list.length - 1; i >= 0; i--) {
-      var it = list[i], lx = x - it.sx, ly = y - it.sy;
-      if (it.has && (it.shut || detail(z) >= 2 && (this.hover === it.k || this.sel === it.k))) { var k = this.knob(it, z); if (lx > k[0] - pad && lx < k[0] + k[2] + pad && ly > k[1] - pad && ly < k[1] + k[3] + pad) return { it: it, knob: true }; }
-      if (lx >= 0 && ly >= 0 && lx <= it.w && ly <= drawn(it, z)) return { it: it };
-    }
-    return null;
-  };
-  B.toggle = function (it) { this.rules.open[it.k] = !!it.shut; this.refresh(true, it.k); };
   B.counts = function () {
     var c = {}, r = this.rules; for (var f in FILTER) c[f] = 0;
     each(this.graph.filter(function (p) { return !r.path || p.k === r.path; }), function (n) { if (n.kind !== 'project') for (var f in FILTER) if (FILTER[f](n)) c[f]++; });
@@ -569,25 +541,21 @@
 
   // ───────────── 시계와 살아 있는 예시 ─────────────
   var ACTS = {
-    s1: ['Edit · MapCanvas.cs', 'Read · MapLayout.cs', 'Bash · dotnet build', 'Edit · MapPainter.cs', 'Grep · DrawEdges'],
-    a2: ['Bash · dotnet build -c Release', 'Bash · dotnet run -- --bench', 'Read · bench.txt'],
-    a3: ['Grep · DrawingVisual', 'Read · MapPainter.cs', 'Grep · FormattedText'], a7: ['Read · MapMinimap.cs', 'Edit · MapMinimap.cs', 'Bash · dotnet test'], s2: ['Bash · git push origin main', 'Read · README.md']
+    s1: ['Edit · auth.ts', 'Read · session.ts', 'Bash · npm run build', 'Edit · LoginForm.tsx', 'Grep · signIn'],
+    a2: ['Bash · npm test', 'Bash · npm run build', 'Read · auth.test.ts'],
+    a3: ['Grep · signIn', 'Read · session.ts', 'Grep · token'], a7: ['Read · LoginForm.tsx', 'Edit · LoginForm.tsx', 'Bash · npm test'], s2: ['Bash · git push origin main', 'Read · cart.ts']
   };
   /** 보이는 동안에만 가는 시계 하나를 판과 장면이 함께 쓴다. */
   function Clock(board, box, begin) {
     var me = this, raf = 0, last = 0, waits = [], first = true;
-    this.seen = false; this.paused = false; this.now = 0;
-    this.wait = function (ms, tok) { return new Promise(function (go) { waits.push({ at: me.now + ms, go: go, tok: tok }); }); };
-    this.each = function () {};
+    this.seen = false; this.now = 0;
+    this.wait = function (ms) { return new Promise(function (go) { waits.push({ at: me.now + ms, go: go }); }); };
     function beat(t) {
       raf = 0; if (!me.seen || document.hidden) { last = 0; return; }
       var dt = last ? Math.min(64, t - last) : 0; last = t;
-      if (!me.paused) {
-        me.now += dt;
-        for (var i = 0; i < waits.length; i++) { var w = waits[i]; if (w.tok && w.tok.dead) waits.splice(i--, 1); else if (me.now >= w.at) { waits.splice(i--, 1); w.go(); } }
-        life(dt);
-      }
-      board.tick(me.paused && !board.cam && !board.goal ? 0 : dt); me.each();
+      me.now += dt;
+      for (var i = 0; i < waits.length; i++) if (me.now >= waits[i].at) waits.splice(i--, 1)[0].go();
+      life(dt); board.tick(dt);
       raf = requestAnimationFrame(beat);
     }
     var next = 1500, turn = 0;
@@ -602,12 +570,12 @@
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { look(e.isIntersecting && e.intersectionRatio > .2); }); if (me.saw) me.saw(me.seen); }, { threshold: [0, .21, .6] }).observe(box);
     else look(true);
     document.addEventListener('visibilitychange', me.wake);
-    if ('ResizeObserver' in window) new ResizeObserver(function () { if (board.size()) { board.draw(); me.each(); } }).observe(board.el);
+    if ('ResizeObserver' in window) new ResizeObserver(function () { if (board.size()) board.draw(); }).observe(board.el);
   }
   var words = '';
   each(world(), function (n) { words += n.title + (n.sum || '') + (n.act || '') + (n.model || '') + (n.cwd || '') + (n.cmd || ''); });
   loadFonts(words + Object.keys(STATE).map(function (k) { return STATE[k]; }).join('') + '0123456789시간분세션개실행중응답필요에이전트작업하위…·+()' + 'sessions running needs you h m agents tasks below');
-  var NEW = function () { return node('a7', 'agent', L('미니맵 그리기', 'Draw the minimap'), 'working', { model: 'Sonnet 5.6', start: 0, act: 'Read · MapMinimap.cs' }); };
+  var NEW = function () { return node('a7', 'agent', L('로그인 화면 만들기', 'Build the login form'), 'working', { model: 'Sonnet 5.6', start: 0, act: 'Read · LoginForm.tsx' }); };
 
   // ───────────── 하이라이트 칸: 조작 없이 움직이는 그림 ─────────────
   if (card) (function () {
@@ -615,7 +583,7 @@
     var cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); card.appendChild(cv);
     var b = new Board(cv);
     function to(k, dx, dy, ms) { var i = b.lay.by[k], z = Math.max(.6, Math.min(.86, b.w / 560)); if (i) b.look(z, i.ax + dx, i.ay + dy, ms); }
-    b.rules.path = 'ezer';
+    b.rules.path = 'web';
     var clock = new Clock(b, card, async function () {
       to('s1', 255, 90, 0);
       if (reduce) { b.tick(0); return; }
@@ -632,52 +600,47 @@
   })();
   if (!demo) return;
 
-  // ───────────── 만져 보는 데모 ─────────────
+  // ───────────── 큰 데모 ─────────────
   function make(html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; }
-  var SEG = [L('전체 보기', 'Overview'), L('가지', 'Branches'), L('응답 필요', 'Needs you'), L('경로별', 'By path')];
+  var SEG = [L('전체 보기', 'Overview'), L('가지', 'Branches'), L('응답 필요', 'Needs you'), L('경로별', 'By path')], LONG = [7600, 8800, 9200, 7400];   // LONG: 장면마다의 대략의 길이(진행 막대용)
   var CAP = [
     L('프로젝트마다 프레임 하나. 다가가면 모델, 시간, 지금 하는 일까지 보입니다.', 'One frame per project. Move closer to see the model, the time and what it is doing.'),
     L('서브에이전트와 백그라운드 작업이 세션에서 가지로 뻗고, 끝나면 정리됩니다.', 'Sub-agents and background tasks branch off their session, and clear away when done.'),
-    L('내 응답을 기다리는 세션은 보라색입니다. 미니맵을 누르면 바로 그 자리로 갑니다.', 'Sessions waiting for you are purple. Click the minimap to jump straight to them.'),
+    L('내 응답을 기다리는 세션은 보라색입니다. 앱에서 미니맵을 누르면 바로 그 자리로 갑니다.', 'Sessions waiting for you are purple. In the app, click the minimap to jump straight to them.'),
     L('경로별 보기에서는 프로젝트 하나만 크게 봅니다.', 'By path shows one project at a time, large.')];
   var CHIPS = [['sessions', 'session', L('세션', 'Sessions'), ''], ['running', 'working', L('실행 중', 'Running'), C.busy], ['agents', 'agent', L('에이전트', 'Agents'), ''], ['tasks', 'task', L('작업', 'Tasks'), ''],
     ['input', 'input', L('입력 대기', 'Input'), C.wait], ['approval', 'approval', L('승인 대기', 'Approval'), C.wait], ['done', 'done', L('완료', 'Done'), C.done], ['failed', 'failed', L('실패', 'Failed'), C.bad]];
   var CAPS = ['m9.6 1.6 4.8 4.8-1.7.6-2.5 2.5-.5 3.3-6.5-6.5 3.3-.5L9 3.300zM6 10l-4.500 4.500', 'm14.500 1.500-5 5m0-3.800v3.800h3.800M1.500 14.500l5-5m0 3.800V9.500H2.700', 'M1.500 8h13', 'M3.200 2h9.600a1.200 1.200 0 0 1 1.200 1.200v9.600a1.200 1.200 0 0 1-1.200 1.200H3.200A1.200 1.200 0 0 1 2 12.800V3.200A1.200 1.200 0 0 1 3.200 2z', 'm2 2 12 12M14 2 2 14'];
-  function tool(name, label, svg) { return '<button type="button" class="m-tool" data-do="' + name + '" aria-label="' + label + '" title="' + label + '">' + svg + '</button>'; }
-  var stage = make('<div class="ezd-live"><div class="ezd-win m-win">' +
-    '<div class="m-top"><span class="m-title">' + L('세션 지도', 'Session map') + '</span><span class="caps" aria-hidden="true">' + CAPS.map(function (p) { return '<i>' + icon(p, 14) + '</i>'; }).join('') + '</span></div>' +
-    '<div class="m-bar"><div class="m-chips" role="group" aria-label="' + L('누르면 이것만 걸러 봅니다', 'Click to show only these') + '">' + CHIPS.map(function (c, i) {
-      return (i === 4 ? '<i class="m-line"></i>' : '') + '<button type="button" class="m-chip" data-f="' + c[0] + '" aria-pressed="false"' + (c[3] ? ' style="--c:' + c[3] + '"' : '') + '>' + icon(c[1], 13, 1.15) + '<span>' + c[2] + '</span><b>0</b></button>'; }).join('') + '</div>' +
-      '<div class="m-find" hidden>' + icon('search', 13, 1.2) + '<input type="text" maxlength="60" spellcheck="false" autocomplete="off" aria-label="' + L('지도에서 찾기', 'Find on the map') + '" placeholder="' + L('이름·요약·모델로 찾기', 'Find by name, summary, model') + '"><small></small></div>' + tool('find', L('찾기', 'Find'), icon('search', 14)) + '</div>' +
-    '<div class="m-paths"><div class="m-seg" role="group" aria-label="' + L('지도 보기', 'Map view') + '"><button type="button" data-by="0" aria-pressed="true">' + L('모든 경로', 'All paths') + '</button><button type="button" data-by="1" aria-pressed="false">' + L('경로별', 'By path') + '</button></div><div class="m-list" role="group" aria-label="' + L('경로', 'Path') + '" hidden></div></div>' +
-    '<div class="m-board"><canvas tabindex="0" role="application" aria-label="' + demo.getAttribute('aria-label').replace(/"/g, '&quot;') + '"></canvas>' +
-      '<div class="m-corner"><div class="m-float m-mini"><canvas aria-hidden="true"></canvas><i class="m-tap"></i></div><div class="m-float m-zoom">' + tool('out', L('축소 (−)', 'Zoom out (−)'), icon('M3 8h10', 14, 1.2)) + '<button type="button" class="m-pct" data-do="one" title="100%"></button>' + tool('in', L('확대 (+)', 'Zoom in (+)'), icon('M3 8h10M8 3v10', 14, 1.2)) + '<i class="m-line"></i>' + tool('fit', L('전체 맞춤', 'Fit all'), icon('M4.700 2.500H3A1.500 1.500 0 0 0 1.500 4V5.500M11.300 2.500H13A1.500 1.500 0 0 1 14.500 4V5.500M4.700 13.500H3A1.500 1.500 0 0 1 1.500 12V10.500M11.300 13.500H13A1.500 1.500 0 0 0 14.500 12V10.500M4.700 5.700h6.600v4.600H4.700z', 15)) + '</div></div>' +
-      '<div class="m-none" hidden><b>' + L('조건에 맞는 것이 없습니다', 'Nothing matches the filter') + '</b></div></div>' +
-    '</div><div class="ezd-ctl"><div class="seg" role="group" aria-label="' + L('데모 장면', 'Demo scenes') + '">' + SEG.map(function (s, i) { return '<button type="button" data-scene="' + i + '" aria-pressed="false"><i></i><span>' + s + '</span></button>'; }).join('') + '</div><button type="button" class="play"></button></div>' +
-    '<p class="ezd-cap"></p><p class="ezd-fine">' + (matchMedia('(hover: none)').matches ? L('직접 만져 보세요. 두 손가락으로 확대하고, 칸을 누르거나 옆으로 끌어 보세요. 예시 데이터입니다.', 'Try it yourself: pinch to zoom, tap a card or drag sideways. Sample data.')
-      : L('직접 만져 보세요. 빈 곳이나 칸을 끌고, <kbd>Ctrl</kbd>+휠로 확대합니다(앱에서는 휠만). 예시 데이터입니다.', 'Try it yourself: drag the canvas or a card, and zoom with <kbd>Ctrl</kbd>+wheel (just the wheel in the app). Sample data.')) + '</p></div>');
+  function tool(svg) { return '<span class="m-tool">' + svg + '</span>'; }
+  var stage = make('<div class="ezd-live" aria-hidden="true"><div class="ezd-win m-win">' +
+    '<div class="m-top"><span class="m-title">' + L('세션 지도', 'Session map') + '</span><span class="caps">' + CAPS.map(function (p) { return '<i>' + icon(p, 14) + '</i>'; }).join('') + '</span></div>' +
+    '<div class="m-bar"><div class="m-chips">' + CHIPS.map(function (c, i) {
+      return (i === 4 ? '<i class="m-line"></i>' : '') + '<div class="m-chip" data-f="' + c[0] + '"' + (c[3] ? ' style="--c:' + c[3] + '"' : '') + '>' + icon(c[1], 13, 1.15) + '<span>' + c[2] + '</span><b>0</b></div>'; }).join('') + '</div>' + tool(icon('search', 14)) + '</div>' +
+    '<div class="m-paths"><div class="m-seg"><span class="on">' + L('모든 경로', 'All paths') + '</span><span>' + L('경로별', 'By path') + '</span></div><div class="m-list" hidden></div></div>' +
+    '<div class="m-board"><canvas></canvas>' +
+      '<div class="m-corner"><div class="m-float m-mini"><canvas></canvas><i class="m-tap"></i></div><div class="m-float m-zoom">' + tool(icon('M3 8h10', 14, 1.2)) + '<span class="m-pct"></span>' + tool(icon('M3 8h10M8 3v10', 14, 1.2)) + '<i class="m-line"></i>' + tool(icon('M4.700 2.500H3A1.500 1.500 0 0 0 1.500 4V5.500M11.300 2.500H13A1.500 1.500 0 0 1 14.500 4V5.500M4.700 13.500H3A1.500 1.500 0 0 1 1.500 12V10.500M11.300 13.500H13A1.500 1.500 0 0 0 14.500 12V10.500M4.700 5.700h6.600v4.600H4.700z', 15)) + '</div></div></div>' +
+    '</div>' + (reduce ? '' : '<div class="ezd-steps">' + SEG.map(function (s, i) { return '<span style="--len:' + LONG[i] + 'ms">' + s + '<i></i></span>'; }).join('') + '</div>') +
+    '<p class="ezd-cap"></p><p class="ezd-fine">' + L('예시 데이터를 재생하는 데모입니다.', 'A demo playing sample data.') + '</p></div>');
   demo.querySelectorAll('noscript').forEach(function (n) { n.remove(); });
   demo.appendChild(stage);
   var $ = function (q) { return stage.querySelector(q); }, $$ = function (q) { return Array.prototype.slice.call(stage.querySelectorAll(q)); };
-  var win = $('.m-win'), cv = $('.m-board>canvas'), mini = $('.m-mini canvas'), miniBox = $('.m-mini'), cap = $('.ezd-cap'), play = $('.play'), find = $('.m-find'), input = $('.m-find input'), listEl = $('.m-list'), tapEl = $('.m-tap');
-  var b = new Board(cv), byPath = false, lastPath = null;
+  var win = $('.m-win'), cv = $('.m-board>canvas'), mini = $('.m-mini canvas'), miniBox = $('.m-mini'), cap = $('.ezd-cap'), listEl = $('.m-list'), tapEl = $('.m-tap'), bySeg = $$('.m-seg span');
+  var b = new Board(cv), byPath = false;
 
   // 머리의 수·경로 단추·미니맵
   b.changed = function () {
     var c = b.counts();
-    $$('.m-chip').forEach(function (e) { var f = e.getAttribute('data-f'), n = c[f], on = b.rules.filter === f, t = e.querySelector('b'); if (t.textContent !== '' + n) t.textContent = n; e.classList.toggle('zero', !n); e.disabled = !n && !on; e.setAttribute('aria-pressed', on); });
-    $$('[data-by]').forEach(function (e) { e.setAttribute('aria-pressed', (e.getAttribute('data-by') === '1') === byPath); });
+    $$('.m-chip').forEach(function (e) { var n = c[e.getAttribute('data-f')], t = e.querySelector('b'); if (t.textContent !== '' + n) t.textContent = n; e.classList.toggle('zero', !n); });
+    bySeg.forEach(function (e, i) { e.classList.toggle('on', !!i === byPath); });
     listEl.hidden = !byPath;
     if (byPath) {
-      if (!listEl.childElementCount) b.graph.forEach(function (p) { var e = make('<button type="button" data-p="' + p.k + '"><span>' + p.title + '</span><b></b><em></em></button>'); listEl.appendChild(e); });
-      $$('[data-p]').forEach(function (e) { var k = e.getAttribute('data-p'), s = b.lay.below[k], p = b.find(k), m = s.input + s.approval ? 'input' : s.active ? 'working' : ''; e.setAttribute('aria-pressed', k === b.rules.path); e.querySelector('b').textContent = p.kids.length; if (e.mark !== m) { e.mark = m; e.querySelector('em').innerHTML = m ? icon(m, 11, 1.3) : ''; e.querySelector('em').style.color = m === 'input' ? C.wait : C.busy; } });
+      if (!listEl.childElementCount) b.graph.forEach(function (p) { var e = make('<div data-p="' + p.k + '"><span>' + p.title + '</span><b></b><em></em></div>'); listEl.appendChild(e); });
+      $$('[data-p]').forEach(function (e) { var k = e.getAttribute('data-p'), s = b.lay.below[k], p = b.find(k), m = s.input + s.approval ? 'input' : s.active ? 'working' : ''; e.classList.toggle('on', k === b.rules.path); e.querySelector('b').textContent = p.kids.length; if (e.mark !== m) { e.mark = m; e.querySelector('em').innerHTML = m ? icon(m, 11, 1.3) : ''; e.querySelector('em').style.color = m === 'input' ? C.wait : C.busy; } });
     }
-    $('.m-none').hidden = b.lay.items.length > 0; $('.m-corner').hidden = !b.lay.items.length;
-    if (b.rules.matches) $('.m-find small').textContent = Object.keys(b.rules.matches).length;
     drawMini();
   };
   var pct = $('.m-pct'), mg = mini.getContext('2d'), map = null;
-  b.moved = function () { var t = Math.round((b.goal ? b.goal.z : b.z) * 100) + '%'; if (pct.textContent !== t) pct.textContent = t; drawMini(); };
+  b.moved = function () { var t = Math.round(b.z * 100) + '%'; if (pct.textContent !== t) pct.textContent = t; drawMini(); };
   function drawMini() {
     var e = b.lay.extent; if (!e || !b.w) return;
     var v = [-b.px / b.z, -b.py / b.z, (b.w - b.px) / b.z, (b.h - b.py) / b.z], all = v[0] <= e[0] && v[1] <= e[1] && v[2] >= e[2] && v[3] >= e[3];
@@ -687,160 +650,53 @@
     map = { s: s, ox: ox, oy: oy };
     mg.setTransform(d, 0, 0, d, 0, 0); mg.clearRect(0, 0, w, h);
     function r(x, y, ww, hh, rad, f) { mg.beginPath(); mg.roundRect(x * s + ox, y * s + oy, Math.max(2, ww * s), Math.max(1.5, hh * s), rad); mg.fillStyle = f; mg.fill(); }
-    b.lay.roots.forEach(function (it) { r(it.sx, it.sy, it.sfw, it.sfh, 1.5, b.sel === it.k ? fade(C.accent, .3) : C.head); });
-    b.lay.items.forEach(function (it) { if (it.n.kind === 'project') return; var t = tone(it.n); r(it.sx, it.sy, it.w, it.h, 1, b.sel === it.k ? C.accent : t === 'busy' ? C.busy : t === 'wait' ? C.wait : t === 'bad' ? C.bad : C.field); });
+    b.lay.roots.forEach(function (it) { r(it.sx, it.sy, it.sfw, it.sfh, 1.5, C.head); });
+    b.lay.items.forEach(function (it) { if (it.n.kind === 'project') return; var t = tone(it.n); r(it.sx, it.sy, it.w, it.h, 1, t === 'busy' ? C.busy : t === 'wait' ? C.wait : t === 'bad' ? C.bad : C.field); });
     var a = [Math.max(1, v[0] * s + ox), Math.max(1, v[1] * s + oy), Math.min(w - 1, v[2] * s + ox), Math.min(h - 1, v[3] * s + oy)];
     if (a[2] > a[0] && a[3] > a[1]) { mg.beginPath(); mg.roundRect(Math.round(a[0]) + .75, Math.round(a[1]) + .75, Math.max(2, Math.round(a[2] - a[0]) - 1.5), Math.max(2, Math.round(a[3] - a[1]) - 1.5), 3); mg.fillStyle = fade(C.accent, .1); mg.fill(); mg.strokeStyle = C.accent; mg.lineWidth = 1.5; mg.stroke(); }
   }
-  function view(on, path, ms) {
-    byPath = on;
-    if (on) lastPath = path || lastPath || (b.sel && rootOf(b.sel)) || 'ezer';
-    b.rules.path = on ? lastPath : null; b.sel = null; b.refresh(false); b.fit(null, false);
-    if (!reduce) { cv.classList.remove('swap'); void cv.offsetWidth; cv.classList.add('swap'); }
+  /** 경로 하나만 크게 본다. */
+  function view(path) {
+    byPath = true; b.rules.path = path; b.refresh(false); b.fit(null, false);
+    cv.classList.remove('swap'); void cv.offsetWidth; cv.classList.add('swap');
   }
-  function rootOf(k) { var u = b.lay.up; while (u[k]) k = u[k]; return k; }
-  function filter(f) { b.rules.filter = b.rules.filter === f ? null : f; b.refresh(true); b.fit(null, true, 340); }
-  function search(q) {
-    var ws = q.toLowerCase().split(/\s+/).filter(Boolean), m = null;
-    if (ws.length) { m = {}; each(b.graph, function (n) { var t = [n.title, n.sum, n.act, n.model, n.cwd, n.cmd, STATE[n.state]].join(' ').toLowerCase(); if (ws.every(function (w) { return t.indexOf(w) >= 0; })) m[n.k] = true; }); }
-    b.rules.matches = m; b.refresh(true); if (!m) $('.m-find small').textContent = '';
-    var ks = m ? Object.keys(m).filter(function (k) { return b.lay.by[k]; }) : [];
-    if (ks.length) b.around(ks, true, 340); else if (!m) b.fit();
-  }
-  function openFind(on) { find.hidden = !on; win.classList.toggle('finding', on); if (on) input.focus({ preventScroll: true }); else if (input.value || b.rules.matches) { input.value = ''; search(''); } }
-
-  // ───────────── 손으로 만지기 ─────────────
-  var touch = {}, press = null;
-  function at(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * b.w / r.width, (e.clientY - r.top) * b.h / r.height]; }
-  function fingers() { return Object.keys(touch).map(function (k) { return touch[k]; }); }
-  function pinch() { var f = fingers(); return { d: Math.hypot(f[0][0] - f[1][0], f[0][1] - f[1][1]) || 1, x: (f[0][0] + f[1][0]) / 2, y: (f[0][1] + f[1][1]) / 2 }; }
-  cv.addEventListener('pointerdown', function (e) {
-    if (e.button) return;
-    var p = at(e), h = b.hit(p[0], p[1]);
-    touch[e.pointerId] = p; try { cv.setPointerCapture(e.pointerId); } catch (x) { /* 흉내 낸 누름 */ }
-    if (fingers().length === 2) { if (press && press.kind === 'drag') endDrag(); press = { kind: 'pinch', was: pinch() }; return; }
-    b.cam = b.goal = null;
-    press = { kind: h ? (h.knob ? 'knob' : 'node') : 'pan', it: h && h.it, x: p[0], y: p[1], lx: p[0], ly: p[1], mouse: e.pointerType === 'mouse' };
-  });
-  cv.addEventListener('pointermove', function (e) {
-    var p = at(e);
-    if (!touch[e.pointerId]) { if (e.pointerType === 'mouse') { var h = b.hit(p[0], p[1]); hover(h ? h.it.k : null); cv.style.cursor = h && h.knob ? 'pointer' : h ? 'default' : 'grab'; } return; }
-    touch[e.pointerId] = p;
-    if (!press) return;
-    if (press.kind === 'pinch') { if (fingers().length < 2) return; var n = pinch(), w = press.was; b.pan(n.x - w.x, n.y - w.y); b.zoomAt(n.x, n.y, b.z * n.d / w.d, false); press.was = n; return; }
-    if (!press.on && Math.hypot(p[0] - press.x, p[1] - press.y) > 4) {
-      press.on = true;
-      if (press.kind === 'node' && press.mouse) { press.kind = 'drag'; press.k = press.it.k; press.from = (b.lay.shifts[press.k] || [0, 0]).slice(); b.sel = press.k; b.moveAt = -1e9; b.step(); } else press.kind = 'pan';
-      cv.style.cursor = 'grabbing';
-    }
-    if (!press.on) return;
-    if (press.kind === 'drag') {
-      b.drag = b.lay.by[press.k]; b.lay.shifts[press.k] = [press.from[0] + (p[0] - press.x) / b.z, press.from[1] + (p[1] - press.y) / b.z];
-      b.lay.settleAll(); b.lay.items.forEach(function (it) { it.ox = it.ax; it.oy = it.ay; it.ofw = it.fw; it.ofh = it.fh; }); b.moveAt = -1e9; b.step(); b.dirty = true; b.fitted = false; b.moved();
-    } else b.pan(p[0] - press.lx, p[1] - press.ly);
-    press.lx = p[0]; press.ly = p[1];
-  });
-  function endDrag() { var it = b.lay.by[press.k]; b.drag = null; if (it) b.lay.shifts[press.k] = [it.ax - it.fx, it.ay - it.fy]; b.refresh(true, press.k); }
-  function up(e) {
-    if (!touch[e.pointerId]) return;
-    delete touch[e.pointerId];
-    var p = press; if (!p) return;
-    if (p.kind === 'pinch') { if (!fingers().length) press = null; return; }
-    if (p.kind === 'drag') endDrag();
-    else if (!p.on && e.type === 'pointerup') { if (p.kind === 'knob') b.toggle(p.it); else { b.sel = p.kind === 'node' ? p.it.k : null; b.dirty = true; b.changed(); } }
-    press = null; cv.style.cursor = '';
-  }
-  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-  cv.addEventListener('pointerleave', function () { hover(null); });
-  function hover(k) { if (b.hover !== k) { b.hover = k; b.dirty = true; } }
-  cv.addEventListener('dblclick', function (e) { var p = at(e), h = b.hit(p[0], p[1]); if (h && !h.knob) b.around([h.it.k], true, 420, 1.15); });
-  // 그냥 휠은 페이지를 넘긴다. 확대는 Ctrl(⌘)+휠과 터치패드 오므리기.
-  cv.addEventListener('wheel', function (e) {
-    if (!e.ctrlKey && !e.metaKey) return;
-    e.preventDefault(); if (!live) go(true);
-    var p = at(e), dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1); b.zoomAt(p[0], p[1], (b.goal ? b.goal.z : b.z) * Math.pow(Math.abs(dy) < 40 ? 1.01 : 1.0016, -dy));
-  }, { passive: false });
-  cv.addEventListener('keydown', function (e) {
-    var m = { ArrowLeft: [60, 0], ArrowRight: [-60, 0], ArrowUp: [0, 60], ArrowDown: [0, -60] }[e.key];
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (m) b.pan(m[0], m[1]); else if (e.key === '+' || e.key === '=') b.zoomBy(1.25); else if (e.key === '-') b.zoomBy(.8); else if (e.key === '!' || e.key === '0') b.fit(); else if (e.key === 'Escape' && b.sel) { b.sel = null; b.dirty = true; } else return;
-    e.preventDefault();
-  });
-  function jump(e, ms) { var r = mini.getBoundingClientRect(), x = (e.clientX - r.left) * 192 / r.width, y = (e.clientY - r.top) * 120 / r.height; if (map) b.look(b.z, (x - map.ox) / map.s, (y - map.oy) / map.s, ms); }
-  mini.addEventListener('pointerdown', function (e) { try { mini.setPointerCapture(e.pointerId); } catch (x) { /* 흉내 낸 누름 */ } mini.on = true; jump(e, 340); });
-  mini.addEventListener('pointermove', function (e) { if (mini.on && e.buttons) jump(e, 0); });
-  ['pointerup', 'pointercancel'].forEach(function (n) { mini.addEventListener(n, function () { mini.on = false; }); });
-  $$('.m-chip').forEach(function (e) { e.addEventListener('click', function () { filter(e.getAttribute('data-f')); }); });
-  $$('[data-by]').forEach(function (e) { e.addEventListener('click', function () { var on = e.getAttribute('data-by') === '1'; if (on !== byPath) view(on); }); });
-  listEl.addEventListener('click', function (e) { var p = e.target.closest('[data-p]'); if (p) view(true, p.getAttribute('data-p')); });
-  $$('[data-do]').forEach(function (e) {
-    e.addEventListener('click', function () { var d = e.getAttribute('data-do'); if (d === 'in') b.zoomBy(1.25); else if (d === 'out') b.zoomBy(.8); else if (d === 'fit') b.fit(); else if (d === 'one') b.zoomAt(b.w / 2, b.h / 2, 1); else openFind(find.hidden); });
-  });
-  input.addEventListener('input', function () { search(input.value); });
-  input.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !e.isComposing) { e.preventDefault(); openFind(false); cv.focus({ preventScroll: true }); } });
-
-  // ───────────── 스스로 보여 주기 ─────────────
-  var script = null, scene = -1, live = false, auto = !reduce, started = false, LONG = [7600, 8800, 9200, 7400], clock;
+  // ───────────── 정해진 차례대로 보여 주기 ─────────────
+  var clock, FAMILY = ['s1', 't1', 'a2', 'a3', 's4'], SOME = ['s1', 't1', 'a2'];
   function mark(i) {
-    scene = i;
-    $$('[data-scene]').forEach(function (e, n) { var l = e.querySelector('i'); e.setAttribute('aria-pressed', n === i); l.style.animation = 'none'; if (n === i && script && !reduce) { void l.offsetWidth; l.style.animation = 'ezd-run ' + LONG[i] + 'ms linear both'; } });
-    if (i >= 0) { cap.textContent = CAP[i]; cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in'); }
+    $$('.ezd-steps span').forEach(function (e, n) { e.classList.toggle('on', n === i); });
+    cap.textContent = CAP[i]; cap.classList.remove('in'); void cap.offsetWidth; cap.classList.add('in');
   }
-  function reset() {
-    b.graph = world(); b.rules.filter = b.rules.matches = null; b.rules.open = {}; b.lay.shifts = {}; b.sel = b.hover = null;
-    if (!find.hidden) { input.value = ''; find.hidden = true; win.classList.remove('finding'); }
-    byPath = false; b.rules.path = null;
-  }
-  var FAMILY = ['s1', 't1', 'a2', 'a3', 's4'];
   /** 좁은 화면에서는 가지 전체 대신 읽을 수 있는 만큼만 다가간다. */
-  function near(keys, small, ms) { b.around(b.w > 700 ? keys : small, ms > 0, ms); }
-  async function run(i, chained) {
-    if (script) script.dead = true;
-    var tok = script = { dead: false }; live = false; stage.classList.remove('live');
-    if (!chained) { reset(); b.refresh(false); b.fit(null, false); if (i === 1) near(FAMILY, ['s1'], 0); }
-    mark(i); buttons();
-    if (reduce) { still(i); return; }
-    if (i === 0) {
-      if (chained) { reset(); b.refresh(true); b.fit(null, true, 900); }
-      await clock.wait(chained ? 2600 : 1900, tok); near(FAMILY, ['s1'], 1900); await clock.wait(chained ? 5000 : 5700, tok);
-    } else if (i === 1) {
-      await clock.wait(700, tok); b.add('s1', NEW()); near(FAMILY.concat('a7'), ['a7'], 900);
-      await clock.wait(2900, tok); b.set('a3', { state: 'done' }); near(FAMILY.concat('a7'), ['a2', 'a7'], 900);
-      await clock.wait(2500, tok); b.set('a7', { state: 'done' }); near(FAMILY, ['a2'], 900);
-      await clock.wait(2700, tok);
-    } else if (i === 2) {
-      await clock.wait(chained ? 500 : 1500, tok);
-      if (chained) { near(['s1', 't1', 'a2'], ['s1'], 700); await clock.wait(900, tok); }
-      else { near(['s1', 't1', 'a2'], ['s1'], 1000); await clock.wait(1200, tok); }
-      tap('s2'); await clock.wait(260, tok); b.around(['s2'], true, 1500, 1.1); b.sel = null;
-      await clock.wait(3300, tok); b.set('s2', { state: 'working', act: 'Bash · git push origin main' });
-      await clock.wait(1700, tok); if (byPath) return; tap('s5'); await clock.wait(260, tok); b.around(['s5'], true, 1500, 1.1);
-      await clock.wait(2300, tok);
-    } else {
-      await clock.wait(300, tok); view(true, 'site'); await clock.wait(2300, tok); view(true, 'shop'); await clock.wait(2500, tok); view(true, 'ezer'); await clock.wait(2300, tok);
-    }
-    if (auto) return run((i + 1) % 4, true);
-    script = null; go(false);
-  }
+  function near(keys, small, ms) { b.around(b.w > 700 ? keys : small, true, ms); }
+  /** 미니맵에서 그 칸의 자리를 누른 표시. */
   function tap(k) { var i = b.lay.by[k]; if (!i || !map || miniBox.classList.contains('off')) return; var f = mini.clientWidth / 192; tapEl.style.left = 3 + ((i.ax + i.w / 2) * map.s + map.ox) * f + 'px'; tapEl.style.top = 3 + ((i.ay + i.h / 2) * map.s + map.oy) * f + 'px'; tapEl.classList.remove('on'); void tapEl.offsetWidth; tapEl.classList.add('on'); }
-  function still(i) { script = null; if (i === 1) { b.add('s1', NEW()); near(FAMILY.concat('a7'), ['s1'], 0); } else if (i === 2) b.around(['s2'], false, 0, 1.1); else if (i === 3) view(true, 'shop'); go(false); }
-  function go(byTouch) {
-    live = true; auto = false; if (script) script.dead = true; script = null; clock.paused = false; stage.classList.add('live');
-    if (byTouch) { b.cam = null; mark(-1); } else mark(scene);
-    buttons();
+  async function tell() {
+    var wait = clock.wait;
+    for (var again = false; ; again = true) {
+      // 전체 보기
+      mark(0);
+      if (again) { b.graph = world(); byPath = false; b.rules.path = null; b.refresh(true); b.fit(null, true, 900); }
+      await wait(again ? 2600 : 1900); near(FAMILY, ['s1'], 1900); await wait(5000);
+      // 가지
+      mark(1);
+      await wait(700); b.add('s1', NEW()); near(FAMILY.concat('a7'), ['a7'], 900);
+      await wait(2900); b.set('a3', { state: 'done' }); near(FAMILY.concat('a7'), ['a2', 'a7'], 900);
+      await wait(2500); b.set('a7', { state: 'done' }); near(FAMILY, ['a2'], 900);
+      await wait(2700);
+      // 응답 필요
+      mark(2);
+      await wait(500); near(SOME, ['s1'], 700);
+      await wait(900); tap('s2'); await wait(260); b.around(['s2'], true, 1500, 1.1);
+      await wait(3300); b.set('s2', { state: 'working', act: 'Bash · git push origin main' });
+      await wait(1700); tap('s5'); await wait(260); b.around(['s5'], true, 1500, 1.1);
+      await wait(2300);
+      // 경로별
+      mark(3);
+      await wait(300); view('mobile'); await wait(2300); view('api'); await wait(2500); view('web'); await wait(2300);
+    }
   }
-  function buttons() {
-    var on = script && !clock.paused;
-    play.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">' + (on ? '<path fill="currentColor" d="M4 3h2.600v10H4zM9.400 3H12v10H9.400z"/>' : '<path fill="currentColor" d="M4.500 2.700v10.600L13 8z"/>') + '</svg>';
-    play.setAttribute('aria-label', on ? L('자동 재생 멈춤', 'Pause') : L('데모 재생', 'Play the demo')); play.hidden = reduce; stage.classList.toggle('paused', clock.paused);
-  }
-  function show() { if (!clock.seen) win.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); }
-  play.addEventListener('click', function () { if (script) { clock.paused = !clock.paused; auto = true; buttons(); } else { auto = true; started = true; show(); run(Math.max(0, scene), false); } });
-  $$('[data-scene]').forEach(function (e) { e.addEventListener('click', function () { auto = false; clock.paused = false; started = true; show(); run(+e.getAttribute('data-scene'), false); }); });
-  win.addEventListener('pointerdown', function () { if (!live) go(true); }, true);
-  win.addEventListener('focusin', function () { if (!live) go(true); });
-  clock = new Clock(b, win, function () { if (started) return; started = true; if (reduce) { live = true; stage.classList.add('live'); mark(0); buttons(); } else run(0, false); });
+  // 동작 줄이기를 켠 방문자에게는 멈춘 전체 보기를 보인다.
+  clock = new Clock(b, win, function () { if (!reduce) tell(); });
   clock.saw = function (v) { stage.classList.toggle('away', !v); };
-  b.size(); b.draw(); mark(0); buttons();
-  demo.board = b;
+  b.size(); b.draw(); mark(0);
 })();

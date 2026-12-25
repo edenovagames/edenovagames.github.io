@@ -1,25 +1,24 @@
 /* 홈의 "여기서 바로 답하기" 데모(demo-reply.js). 색과 치수는 앱의 기본 다크 테마 값 그대로다. */
 .ezd{--w-bg:#121212;--card:#1d1d1d;--edge:#2e2e2e;--well:#151515;--field:#404040;--tx:#f3f3f3;--sub:#d3d3d3;--mute:#a1a1a1;--accent:#6c9cff;--good:#4fd3a0;--bad:#ff7b72;--warn:#f2b84b;--work:#ffb47a;
-  margin:0;position:relative;text-align:left;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;container-type:inline-size;min-height:806px}
+  margin:0;position:relative;text-align:left;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;container-type:inline-size;min-height:796px}
 .ezd img{max-width:none}
-.ezd button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;letter-spacing:inherit}
 .ezd svg{flex:none;display:block}
 .ezd [hidden]{display:none!important}
-.ezd-live{position:relative}
+/* 재생만 하는 데모다: 마우스와 터치는 페이지로 지나간다(글도 골라지지 않는다). */
+.ezd-live{position:relative;pointer-events:none;user-select:none;-webkit-user-select:none}
 /* 상태를 따라 바뀌는 뒤의 빛 */
-.ezd-live::before,.ezd-live::after{content:"";position:absolute;left:0;right:0;top:-60px;height:760px;pointer-events:none;transition:opacity 1.2s ease;background:radial-gradient(closest-side,rgba(95,141,255,.2),transparent)}
+.ezd-live::before,.ezd-live::after{content:"";position:absolute;left:0;right:0;top:-60px;height:760px;transition:opacity 1.2s ease;background:radial-gradient(closest-side,rgba(95,141,255,.2),transparent)}
 .ezd-live::after{background:radial-gradient(closest-side,rgba(255,120,31,.19),transparent);opacity:0}
 .ezd-live[data-state=working]::before{opacity:.15}.ezd-live[data-state=working]::after{opacity:1}
 
-.ezd-win{position:relative;z-index:1;scroll-margin:84px 0 24px;max-width:1080px;height:660px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;border-radius:14px;background:var(--w-bg);color:var(--tx);font-size:14px;line-height:1.4;letter-spacing:0;
+.ezd-win{position:relative;z-index:1;max-width:1080px;height:660px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;border-radius:14px;background:var(--w-bg);color:var(--tx);font-size:14px;line-height:1.4;letter-spacing:0;
   box-shadow:0 2px 6px rgba(0,0,0,.5),0 38px 80px rgba(0,0,0,.62)}
-.ezd-win::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);pointer-events:none;z-index:5}
+.ezd-win::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);z-index:5}
 .ezd-win.swap .mid,.ezd-win.swap .compose .field{animation:ezd-fade .5s ease both}
 @keyframes ezd-fade{from{opacity:0}}
-.ezd-win :focus-visible{outline:none}
 
 /* 머리 */
-.ezd .top{flex:none;height:120px;padding:8px 10px 0 14px;user-select:none}
+.ezd .top{flex:none;height:120px;padding:8px 10px 0 14px}
 .ezd .title-row{display:flex;align-items:center;height:32px}
 .ezd .ic{display:grid;place-items:center;flex:none;color:var(--tx)}
 .ezd .back{width:32px;margin-right:8px}
@@ -29,9 +28,8 @@
 .ezd .caps{display:flex;color:#e2e2e2}.ezd .caps i{width:36px;display:grid;place-items:center}.ezd .caps i:nth-child(2){margin:0 8px 0 4px}
 .ezd .tools{display:flex;align-items:center;justify-content:space-between;height:37px;margin-top:4px;gap:12px}
 .ezd .tabs{display:flex;gap:2px;padding:3px;height:36px;border-radius:11px;background:#141414;box-shadow:inset 0 1px 3px rgba(0,0,0,.75),inset 0 0 0 1px rgba(0,0,0,.25),0 1px 0 #1f1f1f}
-.ezd .tabs button{height:30px;padding:0 16px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--mute);white-space:nowrap;transition:color .15s}
-.ezd .tabs button:hover{color:var(--tx)}
-.ezd .tabs button[aria-pressed=true]{color:var(--tx);font-weight:600;background:linear-gradient(#464646,#393939);box-shadow:inset 0 1px 0 #616161,inset 1px 0 0 rgba(255,255,255,.05),inset 0 -1px 0 #2d2d2d,0 2px 3px rgba(0,0,0,.55)}
+.ezd .tabs span{height:30px;line-height:30px;padding:0 16px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--mute);white-space:nowrap}
+.ezd .tabs .on{color:var(--tx);font-weight:600;background:linear-gradient(#464646,#393939);box-shadow:inset 0 1px 0 #616161,inset 1px 0 0 rgba(255,255,255,.05),inset 0 -1px 0 #2d2d2d,0 2px 3px rgba(0,0,0,.55)}
 .ezd .acts{display:flex;gap:20px;font-size:13.5px;font-weight:500;padding-right:8px;white-space:nowrap}
 .ezd .acts span{display:flex;align-items:center;gap:7px;transition:opacity .3s}.ezd .acts em{font-style:normal;font-size:8px;margin-left:2px}
 [data-state=working] .acts .busy-off{opacity:.45}
@@ -45,9 +43,7 @@
 
 /* 대화 */
 .ezd .mid{flex:1;min-height:0;position:relative}
-.ezd .scroll{height:100%;overflow:hidden;padding:0 16px 10px;scrollbar-width:thin;scrollbar-color:#4b4b4b transparent;outline:none}
-.ezd .live .scroll,.ezd-live.live .scroll{overflow-y:auto;scrollbar-gutter:stable;padding-right:6px}
-.ezd-live:not(.live) .scroll{padding-right:16px}
+.ezd .scroll{height:100%;overflow:hidden;padding:0 16px 10px}
 .ezd .txt{font-size:14.5px;line-height:23px;overflow-wrap:break-word;min-width:0}
 .ezd .txt p{margin:0;padding:1.5px 0}
 .ezd .txt b{font-weight:600}
@@ -60,8 +56,7 @@
 .ezd .who{display:flex;align-items:center;gap:10px;height:15px;margin-bottom:3px;font-size:12.5px;color:var(--mute)}
 .ezd .who b{font-weight:600;color:var(--accent);transition:color .48s ease}
 .ezd .who span{font-size:12px;color:var(--sub)}
-.ezd .who button{margin-left:auto;margin-right:-8px;display:flex;align-items:center;gap:7px;padding:4px 9px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--sub);transition:background .15s,color .15s}
-.ezd .who button:hover{background:#292929;color:var(--tx)}.ezd .who button:disabled{opacity:.4;pointer-events:none}
+.ezd .who .x{margin-left:auto;margin-right:-8px;display:flex;align-items:center;gap:7px;padding:4px 9px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--sub)}
 .ezd .you .txt{white-space:pre-wrap}
 .ezd .you .state{display:grid;grid-template-rows:0fr;font-size:12.5px;font-style:italic;color:var(--mute);transition:grid-template-rows .48s ease}
 .ezd .you .state>div{overflow:hidden;min-height:0;line-height:20px}
@@ -75,7 +70,6 @@
 
 /* 도구 줄 */
 .ezd .line{display:flex;align-items:center;width:100%;height:24px;padding:0 9px;border-radius:8px;color:var(--mute)}
-.ezd .line:hover,.ezd .line[aria-expanded=true]{background:var(--well)}
 .ezd .line .g{width:20px;flex:none}.ezd .g.on{color:var(--accent)}.ezd .bad{color:var(--warn)!important}
 .ezd .line b{font-size:13.5px;font-weight:600;color:var(--tx);margin-right:10px;flex:none}
 .ezd .group>.line b{color:var(--sub)}
@@ -83,21 +77,11 @@
 .ezd .dir{color:var(--mute);margin-left:11px}
 .ezd .line .n{font-size:12.5px;font-weight:600;margin-left:10px;flex:none;font-variant-numeric:tabular-nums}
 .ezd .n .add{color:var(--good)}.ezd .n .rem{color:var(--bad)}.ezd .n .add+.rem{margin-left:7px}
-.ezd .chev{margin-left:8px;transition:transform .25s ease}.ezd [aria-expanded=true]>.chev{transform:rotate(180deg)}
+.ezd .chev{margin-left:8px}
 .ezd .g.on svg{animation:ezd-tick 1.6s ease-in-out infinite}
 @keyframes ezd-tick{50%{opacity:.5}}
 .ezd .file{padding-left:22px}
 .ezd .file .line{display:inline-flex;width:auto;color:var(--mute)}.ezd .file .line>span:first-of-type{font-size:13px;color:var(--sub);margin-left:7px}.ezd .file .n{margin-left:7px}
-.ezd .fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s cubic-bezier(.2,.75,.2,1),margin .28s;visibility:hidden}
-.ezd .fold>div{overflow:hidden;min-height:0;min-width:0}
-.ezd .fold.open{grid-template-rows:1fr;visibility:visible}
-.ezd .fold.box{margin-left:22px;border-radius:8px;background:var(--well)}.ezd .fold.box.open{margin-top:2px;margin-bottom:6px}.ezd .file .fold.box{margin-left:0}
-.ezd .fold.box>div{padding:0 12px}.ezd .fold.box>div::before,.ezd .fold.box>div::after{content:"";display:block;height:9px}
-.ezd .fold.rows{margin-left:17px}.ezd .fold.rows>div{border-left:1px solid #3b3b3b;padding-left:4px}
-.ezd .fold small{display:block;font-size:12px;font-weight:500;color:var(--mute);margin:0 0 5px}.ezd .fold pre+small{margin-top:10px}
-.ezd pre,.ezd .diff{margin:0;font-family:"Cascadia Mono",Consolas,ui-monospace,monospace;font-size:12.5px;line-height:17px;color:var(--sub);white-space:pre-wrap;overflow-wrap:anywhere}
-.ezd .diff>div{display:flex}.ezd .diff i{font-style:normal;width:28px;padding-right:8px;text-align:right;color:var(--mute);flex:none}.ezd .diff u{text-decoration:none;width:16px;color:var(--mute);flex:none}
-.ezd .diff .p{background:rgba(63,185,80,.2)}.ezd .diff .m{background:rgba(248,81,73,.2)}
 
 /* 작업 중 줄 */
 .ezd .working{display:flex;align-items:center;gap:10px;margin:10px 0 4px 8px;height:36px;white-space:nowrap}
@@ -105,31 +89,15 @@
 .ezd .w1{font-size:14px;line-height:19px;font-variant-numeric:tabular-nums}.ezd .w1 b{font-weight:600}.ezd .w1 .w-on{color:var(--work)}.ezd .w1 .w-r{color:var(--sub)}
 .ezd .w1 b+b::before,.ezd .w1 .w-r:not(:empty)::before{content:"·";margin:0 7px;font-weight:400}
 .ezd .w2{font-size:13px;line-height:17px;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
-.ezd .latest{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;height:33px;padding:0 14px;border-radius:9px;font-size:14px;font-weight:500}
-
-/* 전체 내용 · 요청만 모아보기 */
-.ezd .sect{border:1px solid var(--edge);border-radius:10px;background:var(--card);padding:9px 14px 11px;margin-bottom:8px}
-.ezd .all .sect{margin:0}.ezd .sect .h{font-size:13px;font-weight:600;color:var(--sub);margin-bottom:5px}.ezd .sect time{font-weight:400;font-size:12.5px;color:var(--mute);margin-left:10px}
-.ezd .link{display:grid;grid-template-columns:60px 1fr;grid-template-rows:21px 48px 21px;align-items:center}
-.ezd .link>div{grid-area:2/2}.ezd .link>i:last-child{grid-row:3}
-.ezd .link>i{grid-column:1;justify-self:center;width:2px;height:18px;border-radius:2px;background:#c1c1c1;opacity:.9}
-.ezd .link img{grid-area:2/1;justify-self:center;border-radius:50%}.ezd .link b{display:block;font-size:17px;font-weight:600;line-height:22px;color:var(--sub)}.ezd .link .sub{font-weight:400;margin:0;font-size:13px;color:var(--mute);line-height:16px;font-variant-numeric:tabular-nums}
-[data-state=working] .link b{color:var(--work)}[data-state=working] .link>i{background:linear-gradient(var(--work) 40%,transparent 40%) 0 0/2px 9px;animation:ezd-flow .7s linear infinite}
-@keyframes ezd-flow{to{background-position:0 9px}}
-.ezd .now{border-radius:10px;background:var(--well);padding:7px 12px 8px;margin:4px 0 9px}.ezd .now b{display:block;font-size:13px;color:var(--work);line-height:18px}.ezd .now span{font-size:15px;font-weight:500}
-.ezd .txt .dim{color:var(--mute);font-size:13px}
 
 /* 입력 칸 */
 .ezd .compose{flex:none;border-top:1px solid var(--edge);background:var(--card);padding:6px 12px 8px 14px}
 .ezd .note{font-size:12.5px;line-height:17px;color:var(--mute);margin:0 0 5px 2px;animation:ezd-fade .25s ease both}
 .ezd .row{display:flex;align-items:flex-end}
-.ezd .field{flex:1;min-width:0;position:relative;border:1.500px solid var(--field);border-radius:8px;background:var(--well);min-height:36px;transition:border-color .2s}
-.ezd .field:hover{border-color:#4d4d4d}
-.ezd textarea{display:block;width:100%;height:33px;border:0;outline:0;resize:none;background:none;color:var(--tx);caret-color:var(--tx);font:inherit;font-size:14px;line-height:19px;padding:7px 14px 7px 11px;margin:0;letter-spacing:0;scrollbar-width:thin}
-.ezd .ghost{position:absolute;inset:0;display:flex;align-items:center;padding:0 10px 0 11.500px;font-size:13px;color:var(--mute);pointer-events:none;white-space:nowrap;overflow:hidden}
+.ezd .field{flex:1;min-width:0;position:relative;border:1.500px solid var(--field);border-radius:8px;background:var(--well);height:36px}
+.ezd .ghost{position:absolute;inset:0;display:flex;align-items:center;padding:0 10px 0 11.500px;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden}
 .ezd .ghost .t{font-size:14px;color:var(--tx);white-space:pre;flex:none}
 .ezd .ghost .h{overflow:hidden;text-overflow:ellipsis}
-.ezd .ghost button{pointer-events:auto;overflow:hidden;text-overflow:ellipsis}.ezd .ghost button:hover{color:var(--sub)}
 .ezd .ghost .k{margin-left:15px}
 .ezd .caret{width:1.200px;height:17px;background:var(--tx);margin-left:1px;flex:none;animation:ezd-caret 1.060s steps(1) infinite}
 @keyframes ezd-caret{50%{opacity:0}}
@@ -138,27 +106,21 @@
 .ezd .mini{width:34px;height:36px;margin-left:2px}.ezd .field+.mini{margin-left:6px}
 .ezd .model{display:flex;align-items:center;height:36px;padding:0 8px;margin-left:4px;font-size:14px;white-space:nowrap;transition:opacity .3s}.ezd .model .logo{margin-right:6px}.ezd .model>svg:last-child{margin:2px 0 0 7px;color:var(--sub)}
 [data-state=working] .model{opacity:.5}
-.ezd .act,.ezd .latest{background:linear-gradient(#343434,#292929);box-shadow:inset 0 1px 0 #505050,inset 1px 0 0 rgba(255,255,255,.05),inset 0 -1px 0 #2e2e2e,0 1px 0 #121315,0 2px 4px rgba(0,0,0,.45)}
+.ezd .act{background:linear-gradient(#343434,#292929);box-shadow:inset 0 1px 0 #505050,inset 1px 0 0 rgba(255,255,255,.05),inset 0 -1px 0 #2e2e2e,0 1px 0 #121315,0 2px 4px rgba(0,0,0,.45)}
 .ezd .act{position:relative;flex:none;width:42px;height:36px;margin-left:6px;border-radius:9px;display:grid;place-items:center;transition:background .2s,box-shadow .2s,opacity .2s,transform .08s}
-.ezd .act:hover,.ezd .latest:hover{background:linear-gradient(#3b3b3b,#303030)}
 .ezd .act g{transform-origin:8px 8px;transition:opacity .2s,transform .28s cubic-bezier(.3,1.300,.5,1)}
 .ezd .act:not([data-act=stop]) g[data-i=stop]{opacity:0;transform:scale(.3)}.ezd .act[data-act=stop] g[data-i=send]{opacity:0;transform:translateY(-7px)}
 .ezd .act.held{opacity:.55}
-.ezd .act.rest{background:none;box-shadow:none;color:var(--mute);opacity:.75;cursor:default}
-.ezd .act.down,.ezd .act:active:not(.rest){transform:translateY(1px);background:#242424;box-shadow:inset 0 2px 4px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.05)}
-.ezd .act:focus-visible,.ezd .tabs button:focus-visible,.ezd .line:focus-visible,.ezd .who button:focus-visible,.ezd .latest:focus-visible{outline:2px solid var(--gold-soft);outline-offset:1px}
-.ezd .field:focus-within{border-color:#5a5a5a}
+.ezd .act.rest{background:none;box-shadow:none;color:var(--mute);opacity:.75}
+.ezd .act.down{transform:translateY(1px);background:#242424;box-shadow:inset 0 2px 4px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.05)}
 
-/* 창 아래: 장면 고르기와 한 줄 설명 */
-.ezd-ctl{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:10px;margin:26px 0 0}
-.ezd .seg{display:flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.07)}
-.ezd .seg button{position:relative;overflow:hidden;min-height:38px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:600;color:#b4b9c3;transition:color .2s,background .2s;white-space:nowrap}
-.ezd .seg button:hover{color:var(--text)}.ezd .seg button[aria-pressed=true]{background:rgba(255,255,255,.13);color:#fff}
-.ezd .seg i{position:absolute;inset:0;background:rgba(255,255,255,.13);transform:scaleX(0);transform-origin:0 50%}.ezd .seg span{position:relative}
+/* 창 아래: 지금 보여 주는 장면의 이름과 진행, 한 줄 설명. 누르는 것이 아니다. */
+.ezd-steps{position:relative;z-index:1;display:flex;justify-content:center;gap:30px;margin:28px 0 0}
+.ezd-steps span{position:relative;min-width:64px;padding:0 2px 11px;text-align:center;font-size:15px;line-height:20px;font-weight:600;color:var(--faint);white-space:nowrap;transition:color .3s}.ezd-steps .on{color:#fff}
+.ezd-steps i{position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;overflow:hidden;background:rgba(255,255,255,.14)}
+.ezd-steps i::after{content:"";display:block;height:100%;background:#d7dae0;transform:scaleX(0);transform-origin:0 50%}.ezd-steps .on i::after{animation:ezd-run var(--len) linear both}
 @keyframes ezd-run{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.paused .seg i,.away .seg i,.away .g.on svg,.away .caret{animation-play-state:paused!important}
-.ezd .play{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);color:#d6d8dd;transition:background .2s}.ezd .play:hover{background:rgba(255,255,255,.14)}
-.ezd .seg button:focus-visible,.ezd .play:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+.away .ezd-steps i::after,.away .g.on svg,.away .caret{animation-play-state:paused!important}
 .ezd-cap{position:relative;z-index:1;text-align:center;font-size:17px;line-height:1.6;color:#d7dae0;margin:18px auto 0;max-width:46em;min-height:1.6em;text-wrap:balance}
 .ezd-cap.in{animation:ezd-fade .5s ease both}
 .ezd-cap kbd{display:inline-block;min-width:1.9em;text-align:center;margin:0 .2em 0 0;padding:.08em .5em;border-radius:6px;font-family:inherit;font-size:.86em;font-weight:600;color:#eceae4;background:#22262e;border:1px solid rgba(255,255,255,.18);border-bottom-width:2px;transition:background .15s,transform .08s,border-color .15s}
@@ -172,17 +134,16 @@
   .ezd-win{height:600px;border-radius:12px}
   .ezd .acts,.ezd .caps,.ezd .mini,.ezd .eff,.ezd .dir{display:none}
   .ezd .field+.mini+.mini+.model{margin-left:2px}
-  .ezd .tabs{flex:1}.ezd .tabs button{flex:auto;padding:0 6px;text-align:center}
+  .ezd .tabs{flex:1}.ezd .tabs span{flex:auto;padding:0 6px;text-align:center}
   .ezd .stats,:lang(en) .ezd .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-left:-6px}.ezd .stats>div{padding-left:9px}
-  .ezd .scroll,.ezd-live:not(.live) .scroll{padding-left:12px;padding-right:12px}.ezd-live.live .scroll{padding-right:4px}
+  .ezd .scroll{padding-left:12px;padding-right:12px}
   .ezd .you{padding-left:17px}
-  .ezd textarea,.ezd .ghost .t{font-size:16px}
-  .ezd .ghost{font-size:13px}
-  .ezd .seg button{padding:0 12px;font-size:14px}.ezd .play{width:40px;height:40px}.ezd-ctl{gap:6px}
+  .ezd-steps{gap:18px}.ezd-steps span{font-size:14px}
   .ezd-cap{font-size:16px;min-height:3.2em}
 }
 @container (max-width:420px){
   .ezd .model span{display:none}.ezd .model>svg:last-child{display:none}.ezd .model .logo{margin:0}
-  .ezd .seg button{padding:0 9px;font-size:13px}.ezd .tabs button{font-size:12.5px}
+  .ezd-steps{gap:12px}.ezd-steps span{min-width:0;font-size:13px}.ezd .tabs span{font-size:12.5px}
 }
 @media(prefers-reduced-motion:reduce){.ezd *,.ezd *::before,.ezd *::after{animation:none!important;transition:none!important}}
+@media(max-width:640px){.ezd{min-height:760px}}
