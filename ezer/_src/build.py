@@ -158,7 +158,10 @@ def expand(body, lang, ui, depth_assets, chapters_html=""):
         for w in ORB_STEPS:
             if not os.path.exists(os.path.join(ROOT, "assets", "img", f"{name}-anim-{w}.gif")): raise SystemExit(f"움직이는 그림 없음: {name}-anim-{w}.gif")
         items = ", ".join(f"{A}img/{name}-anim-{w}.gif {w}w" for w in ORB_STEPS)
-        return f'<picture><source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="{items}" sizes="{SIZES["orb"]}">{still}</picture>'
+        # 저장·복사·길게 누르기는 GIF 가 아니라 PNG(<이름>.png, 배경 투명)를 받게 투명한 PNG 를 위에 겹친다(ezer.css 의 .orb-save).
+        if not os.path.exists(os.path.join(ROOT, "assets", "img", f"{name}.png")): raise SystemExit(f"저장용 그림 없음: {name}.png")
+        save = f'<img class="orb-save" draggable="false" src="{A}img/{name}.png" width="1200" height="1200" alt="" aria-hidden="true" loading="lazy" decoding="async">'
+        return f'<span class="orb-shot"><picture><source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="{items}" sizes="{SIZES["orb"]}">{still}</picture>{save}</span>'
 
     def src(m):
         return f"{A}img/{m.group(1)}-{lang}.webp"
@@ -246,7 +249,7 @@ def head(lang, ui, path, title, desc, og_image, extra_alt=True, extra=""):
   {'<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>' if lang == "ko" else ''}
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   {f'<link rel="stylesheet" href="{PRETENDARD}">' if lang == "ko" else ''}
-  <link rel="stylesheet" href="{A}ezer.css?v=8">{extra}
+  <link rel="stylesheet" href="{A}ezer.css?v=9">{extra}
 </head>
 '''
 
