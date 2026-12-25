@@ -96,9 +96,6 @@ SIZES = {"hero": "(min-width:1450px) 1360px, 94vw", "hl": "(min-width:530px) 430
          "ft": "(min-width:1260px) 1180px, 94vw", "orb": "(min-width:900px) 290px, 46vw",
          "narrow": "340px", "mid": "(min-width:760px) 680px, 94vw", "preset": "(min-width:760px) 420px, 94vw", "shot": "(min-width:1100px) 820px, 94vw"}
 
-# 움직이는 판의 폭(<이름>-anim-<언어>-<폭>.webp)
-ANIM_STEPS = {"hl-map": (480, 960), "ft-map": (800, 1600, 2360)}
-
 def srcset(name, A):
     """name: 언어까지 붙은 이름"""
     base = os.path.join(ROOT, "assets", "img", name)
@@ -136,22 +133,14 @@ def expand(body, lang, ui, depth_assets, chapters_html=""):
         extra = ' id="hero-shot" fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
         return f'<img src="{A}img/{name}-{lang}-1600.webp" srcset="{srcset(name + "-" + lang, A)}" sizes="{sizes(name)}" width="{w}" height="{h}" alt="{html.escape(alt, quote=True)}"{extra}>'
 
-    def anim(m):
-        # 움직이는 지도: 동작 줄이기를 켠 방문자에게는 <img> 의 정지 그림이 보인다.
-        name, alt = (p.strip() for p in m.group(1).split("|"))
-        moving = [(w, f"{name}-anim-{lang}-{w}.webp") for w in ANIM_STEPS[name]]
-        for _, f in moving:
-            if not os.path.exists(os.path.join(ROOT, "assets", "img", f)): raise SystemExit("움직이는 그림 없음: " + f)
-        items = ", ".join(f"{A}img/{f} {w}w" for w, f in moving)
-        still = pic(re.match(r"(.*)", f"{name}|{alt}"))
-        return f'<picture><source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="{items}" sizes="{sizes(name)}">{still}</picture>'
-
     def demo(m):
         # 홈의 만져 보는 데모(assets/demo-<이름>.js 가 채운다). 스크립트를 끈 방문자에게는 그림이 보인다.
+        # map-card 는 같은 스크립트가 조작 없이 움직이는 그림으로 채운다.
         name, pic_name, alt = (p.strip() for p in m.group(1).split("|"))
         for ext in ("js", "css"):
-            if not os.path.exists(os.path.join(ROOT, "assets", f"demo-{name}.{ext}")): raise SystemExit(f"데모 파일 없음: demo-{name}.{ext}")
-        return (f'<div class="ezd" role="group" aria-label="{html.escape(alt, quote=True)}" data-img="{A}img/">'
+            if not os.path.exists(os.path.join(ROOT, "assets", f"demo-{name.split('-')[0]}.{ext}")): raise SystemExit(f"데모 파일 없음: demo-{name}.{ext}")
+        cls, role = {"reply": ("ezd", "group"), "map": ("ezd ezm", "group"), "map-card": ("ezm-card", "img")}[name]
+        return (f'<div class="{cls}" role="{role}" aria-label="{html.escape(alt, quote=True)}" data-img="{A}img/">'
                 f'<noscript>{pic(re.match(r"(.*)", f"{pic_name}|{alt}"))}</noscript></div>')
 
     def ball(m):
@@ -169,7 +158,6 @@ def expand(body, lang, ui, depth_assets, chapters_html=""):
 
     body = re.sub(r"\{\{shot:(.*?)\}\}", shot, body, flags=re.S)
     body = re.sub(r"\{\{pic:(.*?)\}\}", pic, body, flags=re.S)
-    body = re.sub(r"\{\{anim:(.*?)\}\}", anim, body, flags=re.S)
     body = re.sub(r"\{\{demo:(.*?)\}\}", demo, body, flags=re.S)
     body = re.sub(r"\{\{ball:(\w+)\|(.*?)\}\}", ball, body)
     body = re.sub(r"\{\{srcset:([\w-]+)\}\}", lambda m: srcset(f"{m.group(1)}-{lang}", A), body)
@@ -440,14 +428,14 @@ def build_home(lang):
     body = expand(body, lang, ui, A)
     desc = meta["desc"]
     # 데모는 앱의 글꼴(Pretendard)을 쓴다. 영어 쪽에는 이 글꼴이 없으므로 여기서만 더한다.
-    extra = f'\n  <link rel="stylesheet" href="{A}demo-reply.css?v=1">'
+    extra = f'\n  <link rel="stylesheet" href="{A}demo-reply.css?v=2">\n  <link rel="stylesheet" href="{A}demo-map.css?v=1">'
     if lang == "en":
         extra = f'\n  <link rel="stylesheet" href="{PRETENDARD}">' + extra
     out = head(lang, ui, path, ui["home_title"], desc, f"og-ezer-{lang}.png", extra=extra)
     out += site_header(lang, ui, path, "home")
     out += f'<main id="main">\n{body}\n</main>\n'
     out += site_footer(lang, ui, path)
-    out += f'<script src="{A}ezer.js?v=2" defer></script>\n<script src="{A}demo-reply.js?v=1" defer></script>\n</body>\n</html>\n'
+    out += f'<script src="{A}ezer.js?v=2" defer></script>\n<script src="{A}demo-reply.js?v=2" defer></script>\n<script src="{A}demo-map.js?v=1" defer></script>\n</body>\n</html>\n'
     write(path, out)
 
 def clean():

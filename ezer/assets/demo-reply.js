@@ -4,7 +4,7 @@
    색·치수·문구는 앱 소스(Theme.cs, DetailView, ChatPanel, DetailSend)의 값이다. 앱이 바뀌면 여기도 고친다. */
 (function () {
   'use strict';
-  var root = document.querySelector('.ezd');
+  var root = document.querySelector('.ezd:not(.ezm)');
   if (!root) return;
   var ko = document.documentElement.lang === 'ko';
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
