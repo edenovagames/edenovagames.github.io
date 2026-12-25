@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../../assets/ezer.css?v=6">
+  <link rel="stylesheet" href="../../assets/ezer.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -58,11 +58,11 @@
     <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html">Ezer</a> / <a href="index.html">가이드</a> / 장 5</nav>
     <h1>새 세션, 지도, 히스토리</h1>
     <p class="intro">Ezer에서 세션을 시작하고, 이전 세션을 이어 가고, 세션과 작업의 관계를 확인합니다.</p>
-    <details class="inline-toc"><summary>이 페이지에서</summary><ul><li class="l2"><a href="#new">새 세션 시작</a></li><li class="l3"><a href="#where">열리는 곳</a></li><li class="l2"><a href="#continue">새 세션에서 이어가기</a></li><li class="l3"><a href="#resume-fork">이어서 열기와 갈라서 열기</a></li><li class="l2"><a href="#keep">앱을 끝낼 때</a></li><li class="l2"><a href="#palette">명령 팔레트</a></li><li class="l2"><a href="#map">세션 지도</a></li><li class="l3"><a href="#broadcast">여러 세션에 같은 요청 보내기</a></li><li class="l2"><a href="#tasks">작업</a></li><li class="l2"><a href="#history">세션 히스토리</a></li></ul></details>
+    <details class="inline-toc"><summary>이 페이지에서</summary><ul><li class="l2"><a href="#new">새 세션 시작</a></li><li class="l3"><a href="#where">열리는 곳</a></li><li class="l2"><a href="#continue">새 세션에서 이어가기</a></li><li class="l3"><a href="#resume-fork">이어서 열기와 갈라서 열기</a></li><li class="l2"><a href="#keep">앱을 끝낼 때</a></li><li class="l2"><a href="#palette">명령 목록</a></li><li class="l2"><a href="#map">세션 지도</a></li><li class="l3"><a href="#broadcast">여러 세션에 같은 요청 보내기</a></li><li class="l2"><a href="#tasks">작업</a></li><li class="l2"><a href="#history">세션 히스토리</a></li></ul></details>
     <div class="article-body">
 <h2 id="new">새 세션 시작<a class="anchor" href="#new" aria-label="이 절로 연결되는 링크">#</a></h2>
 
-<p><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>을 누르거나 <strong>세션</strong> 옆의 <strong>+</strong>를 누릅니다. <strong>새 세션</strong> 창에서 다음을 합니다.</p>
+<p><kbd>Ctrl</kbd> + <kbd>N</kbd>을 누르거나 <strong>세션</strong> 옆의 <strong>+ 새 세션</strong>을 누릅니다. <strong>새 세션</strong> 창에서 다음을 합니다.</p>
 
 <ol class="steps">
   <li><strong>작업 폴더</strong>를 고릅니다. 경로를 입력하거나, 폴더를 칸에 끌어다 놓거나, <strong>선택…</strong>을 누릅니다.</li>
@@ -76,7 +76,7 @@
 
 <h3 id="where">열리는 곳<a class="anchor" href="#where" aria-label="이 절로 연결되는 링크">#</a></h3>
 
-<p>새 세션, 이어 열기, 갈라 열기는 항상 Ezer 안의 <strong>대화</strong> 탭으로 열립니다. 폴더 신뢰 확인, 로그인, 권한 질문, 선택 메뉴, 비정상 종료처럼 직접 선택해야 할 때만 터미널 화면이 나타나고, 선택을 마치면 사라집니다. 전체 화면은 <strong>터미널</strong> 탭에서 볼 수 있습니다.</p>
+<p>새 세션, 이어 열기, 갈라 열기는 항상 Ezer 안의 <strong>대화</strong> 탭으로 열립니다. 폴더 신뢰 확인과 권한 질문은 <a href="session.html#answer">Ezer 화면에서 답합니다</a>. 로그인, <code>/model</code> 같은 선택 메뉴, 오류로 끝난 경우에만 CLI 화면이 대화 아래에 나타나고, 끝나면 사라집니다. 전체 화면은 <strong>터미널</strong> 탭에서 볼 수 있습니다.</p>
 
 <p><strong>백그라운드로 시작</strong>은 <code>claude --bg</code>를 실행합니다. 세션은 터미널 없이 일하고 <em>백그라운드</em>로 표시됩니다. Ezer는 백그라운드 세션을 멈추거나 끝내지 않습니다.</p>
 
@@ -86,7 +86,7 @@
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="표(좁은 화면에서는 옆으로 밀어 봅니다)"><table class="cmp"><thead><tr><th>방법</th><th>동작</th></tr></thead>
 <tbody>
-<tr><td><strong>요약 넘기기</strong>(권장)</td><td>이전 세션에 인수인계 글을 쓰게 한 뒤, 그 글로 새 세션을 시작합니다. 이전 세션에 요청이 한 번 갑니다.</td></tr>
+<tr><td><strong>기억시키고 넘어가기</strong>(추천)</td><td>이전 세션에 인수인계 글을 쓰게 한 뒤, 그 글로 새 세션을 시작합니다. 이전 세션에 요청이 한 번 갑니다.</td></tr>
 <tr><td><strong>전부 이어받기</strong></td><td>전체 대화를 기억하는 복사본을 엽니다. 첫 메시지가 이전 컨텍스트 전체를 다시 읽습니다.</td></tr>
 <tr><td><strong>기록 경로만 알려 주기</strong></td><td>빈 세션을 열고 이전 기록의 경로만 보냅니다. 대개 비용이 가장 적습니다.</td></tr>
 </tbody></table></div>
@@ -100,24 +100,28 @@
 <p>IDE나 바깥 터미널의 세션은 Ezer를 끝내도 계속 실행됩니다. Ezer 안의 세션은 <strong>설정 → 요청 보내기</strong>의 두 설정을 따릅니다.</p>
 
 <ul>
-  <li id="keeper"><strong>앱을 끝내도 세션 계속 돌리기</strong>(기본값은 켜짐). 트레이에서 종료해도 진행 중인 작업이 이어지고, Ezer를 다시 켜면 세션이 돌아옵니다.</li>
+  <li id="keeper"><strong>앱이 꺼져도 세션 계속 돌리기</strong>(기본값은 켜짐). 트레이에서 종료하거나 Ezer가 갑자기 꺼져도 진행 중인 작업이 이어지고, Ezer를 다시 켜면 세션이 그대로 돌아옵니다.</li>
   <li id="reopen"><strong>앱 안 세션 다시 열기</strong>(기본값은 켜짐). 세션이 끝난 경우 다음 실행에서 대화를 다시 엽니다. 진행 중이던 작업은 이어지지 않습니다.</li>
 </ul>
 
+<p>세션까지 모두 끝내려면 트레이 메뉴의 <strong>모든 세션 끝내고 종료</strong>를 누릅니다. 이렇게 끝낸 세션은 다음 실행에서 저절로 열리지 않습니다.</p>
+
 <div class="callout limit"><span class="c-label">한계</span>Windows를 종료하거나 다시 시작하면 세션이 끝나며, 다음 실행에서 다시 열립니다.</div>
 
-<h2 id="palette">명령 팔레트<a class="anchor" href="#palette" aria-label="이 절로 연결되는 링크">#</a></h2>
+<h2 id="palette">명령 목록<a class="anchor" href="#palette" aria-label="이 절로 연결되는 링크">#</a></h2>
 
-<p>Ezer 안의 세션에서 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>를 누르면 Claude Code의 명령과 내 명령, 스킬을 검색하는 목록이 열립니다. <kbd>Enter</kbd>는 실행하고, <kbd>Tab</kbd>은 인자를 덧붙일 수 있게 명령을 입력줄에 넣습니다.</p>
+<p>Ezer 안의 세션에서 <strong>명령</strong> 단추나 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>를 누르면 Claude Code의 명령과 내 명령, 스킬을 검색하는 목록이 열립니다. <kbd>Enter</kbd>는 실행하고, <kbd>Tab</kbd>은 인자를 덧붙일 수 있게 명령을 입력줄에 넣습니다. 입력줄에 <code>/</code>를 쳐도 같은 목록이 뜹니다.</p>
 
 <h2 id="map">세션 지도<a class="anchor" href="#map" aria-label="이 절로 연결되는 링크">#</a></h2>
 
-<p><strong>세션 지도</strong>를 열거나 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>을 누릅니다. 프로젝트, 세션, 서브에이전트, 백그라운드 작업을 트리로 보여 주며 색은 다른 화면과 같습니다. 내 응답이 필요한 상자는 보라색 테두리로 강조됩니다.</p>
+<p><strong>세션 지도</strong>를 열거나 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>을 누릅니다. 경로(작업 폴더)마다 프레임이 하나씩 있고, 그 안에 세션과 서브에이전트, 백그라운드 작업이 이어집니다. 색은 다른 화면과 같습니다. 내 응답이 필요한 상자는 보라색 테두리로 강조됩니다.</p>
 
-<figure class="shot "><a href="../../assets/img/g-map-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-map-ko.webp" srcset="../../assets/img/g-map-ko-800.webp 800w, ../../assets/img/g-map-ko-1600.webp 1600w, ../../assets/img/g-map-ko-3200.webp 3200w, ../../assets/img/g-map-ko.webp 3760w" sizes="(min-width:1100px) 820px, 94vw" width="3760" height="3200" alt="프로젝트 상자 셋과 각 세션, 서브에이전트, 작업, 맨 위 개수 막대가 보이는 세션 지도." loading="lazy" decoding="async"></a><figcaption>예시 데이터로 그린 세션 지도.</figcaption></figure>
+<figure class="shot "><a href="../../assets/img/g-map-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-map-ko.webp" srcset="../../assets/img/g-map-ko-800.webp 800w, ../../assets/img/g-map-ko-1600.webp 1600w, ../../assets/img/g-map-ko-3200.webp 3200w, ../../assets/img/g-map-ko.webp 3760w" sizes="(min-width:1100px) 820px, 94vw" width="3760" height="3200" alt="경로 프레임 셋과 각 세션, 서브에이전트, 작업, 맨 위 개수 막대가 보이는 세션 지도." loading="lazy" decoding="async"></a><figcaption>예시 데이터로 그린 세션 지도.</figcaption></figure>
 
 <ul>
-  <li>맨 위 막대는 지도에 있는 것의 개수를 세고, 필터로도 쓰입니다.</li>
+  <li><strong>모든 경로 | 경로별</strong>로 전체를 보거나 한 경로만 봅니다. <kbd>V</kbd>로 바꾸고, 경로별 보기에서는 <kbd>[</kbd> <kbd>]</kbd>로 경로를 옮깁니다.</li>
+  <li>맨 위 막대는 세션, 실행 중, 응답 필요 같은 개수를 세고, 필터로도 쓰입니다. 끝난 작업은 숨겨져 있으며 <strong>완료</strong>를 누르면 보입니다.</li>
+  <li>유휴 세션은 <strong>유휴 보기</strong>를 켜야 나타납니다.</li>
   <li>상자를 두 번 누르거나 <kbd>Enter</kbd>를 누르면 세션이 열립니다. 오른쪽 클릭하면 그 상자에 맞는 동작이 나옵니다.</li>
   <li>휠은 확대·축소, 끌기는 이동, <kbd>Shift</kbd> + <kbd>1</kbd>은 전체 맞춤, <kbd>Ctrl</kbd> + <kbd>F</kbd>는 찾기입니다. 지도에서 <kbd>?</kbd>를 누르면 모든 단축키가 나옵니다.</li>
 </ul>
@@ -128,17 +132,18 @@
 
 <h2 id="tasks">작업<a class="anchor" href="#tasks" aria-label="이 절로 연결되는 링크">#</a></h2>
 
-<p><strong>작업</strong>은 서브에이전트, 백그라운드 명령, 백그라운드 세션을 상태와 실행 시간과 함께 나열합니다. <strong>전체</strong>, <strong>실행 중</strong>, <strong>작업 완료</strong>, <strong>실패</strong>로 거르고, 하나를 골라 자세한 내용과 출력을 따라 봅니다. 진행률은 표시되지 않습니다.</p>
+<p><strong>작업</strong>은 서브에이전트, 백그라운드 명령, 백그라운드 세션을 상태와 실행 시간과 함께 나열합니다. <strong>전체</strong>, <strong>실행 중</strong>, <strong>끝남</strong>, <strong>실패</strong>로 거르고, 하나를 골라 자세한 내용과 출력을 따라 봅니다. 진행률은 표시되지 않습니다.</p>
 
 <figure class="shot mid"><a href="../../assets/img/g-tasks-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-tasks-ko.webp" srcset="../../assets/img/g-tasks-ko-800.webp 800w, ../../assets/img/g-tasks-ko-1600.webp 1600w, ../../assets/img/g-tasks-ko-3200.webp 3200w, ../../assets/img/g-tasks-ko.webp 3760w" sizes="(min-width:760px) 680px, 94vw" width="3760" height="2480" alt="서브에이전트와 백그라운드 명령의 목록과 오른쪽 상세 패널이 있는 작업 화면." loading="lazy" decoding="async"></a><figcaption>작업 화면.</figcaption></figure>
 
 <h2 id="history">세션 히스토리<a class="anchor" href="#history" aria-label="이 절로 연결되는 링크">#</a></h2>
 
-<p>PC를 다시 시작하면 터미널 탭은 사라지지만 세션은 남아 있습니다. <strong>세션 히스토리</strong>는 쓴 세션을 <strong>날짜별</strong> 또는 <strong>폴더 경로별</strong>로 나열합니다. 다시 열 세션을 체크하고 아래의 열기 단추를 누르면, Ezer가 각각을 Ezer 안에서 <code>claude --resume</code>으로 엽니다. 하나는 대화로 열리고, 여럿은 세션 목록으로 갑니다.</p>
+<p>PC를 다시 시작하면 터미널 탭은 사라지지만 세션은 남아 있습니다. <strong>세션 히스토리</strong>는 쓴 세션을 <strong>날짜별</strong> 또는 <strong>폴더 경로별</strong>로 나열합니다. 다시 열 세션을 체크하고 아래의 열기 단추를 누르면, 각 세션이 Ezer 안에서 <code>claude --resume</code>으로 열립니다. 하나는 대화로 열리고, 여럿은 세션 목록으로 갑니다.</p>
 
 <figure class="shot "><a href="../../assets/img/g-history-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-history-ko.webp" srcset="../../assets/img/g-history-ko-800.webp 800w, ../../assets/img/g-history-ko-1600.webp 1600w, ../../assets/img/g-history-ko-3200.webp 3200w, ../../assets/img/g-history-ko.webp 3760w" sizes="(min-width:1100px) 820px, 94vw" width="3760" height="3600" alt="체크박스, 검색창, 모두 펼치기·모두 접기, 아래쪽 열기 단추가 있는 날짜별 세션 히스토리." loading="lazy" decoding="async"></a><figcaption>날짜별로 정렬한 세션 히스토리.</figcaption></figure>
 
 <ul>
+  <li>IDE를 닫을 때 터미널에 열려 있던 세션이 있으면 <strong>마지막에 열려 있던 N개 선택</strong>으로 한 번에 고릅니다.</li>
   <li><kbd>Ctrl</kbd> + <kbd>F</kbd>로 검색합니다. 입력한 낱말이 모두 제목, 폴더, 첫 요청에 있어야 목록에 남습니다.</li>
   <li>지금 실행 중인 세션은 고를 수 없습니다. 다시 이어 열면 대화가 갈라지기 때문입니다.</li>
   <li>9개 이상을 한꺼번에 열려면 한 번 더 눌러야 합니다.</li>
@@ -149,7 +154,7 @@
     <nav class="pager" aria-label="사용 가이드"><a class="prev" href="time.html" rel="prev"><small>이전</small>← 사용량, 컨텍스트, 캐시</a><a class="next" href="settings.html" rel="next"><small>다음</small>설정, IDE, 테마 →</a></nav>
     <p class="updated">화면의 내용은 예시 데이터입니다.</p>
   </main>
-  <aside class="toc" aria-label="이 페이지에서"><h2>이 페이지에서</h2><ul><li class="l2"><a href="#new">새 세션 시작</a></li><li class="l3"><a href="#where">열리는 곳</a></li><li class="l2"><a href="#continue">새 세션에서 이어가기</a></li><li class="l3"><a href="#resume-fork">이어서 열기와 갈라서 열기</a></li><li class="l2"><a href="#keep">앱을 끝낼 때</a></li><li class="l2"><a href="#palette">명령 팔레트</a></li><li class="l2"><a href="#map">세션 지도</a></li><li class="l3"><a href="#broadcast">여러 세션에 같은 요청 보내기</a></li><li class="l2"><a href="#tasks">작업</a></li><li class="l2"><a href="#history">세션 히스토리</a></li></ul></aside>
+  <aside class="toc" aria-label="이 페이지에서"><h2>이 페이지에서</h2><ul><li class="l2"><a href="#new">새 세션 시작</a></li><li class="l3"><a href="#where">열리는 곳</a></li><li class="l2"><a href="#continue">새 세션에서 이어가기</a></li><li class="l3"><a href="#resume-fork">이어서 열기와 갈라서 열기</a></li><li class="l2"><a href="#keep">앱을 끝낼 때</a></li><li class="l2"><a href="#palette">명령 목록</a></li><li class="l2"><a href="#map">세션 지도</a></li><li class="l3"><a href="#broadcast">여러 세션에 같은 요청 보내기</a></li><li class="l2"><a href="#tasks">작업</a></li><li class="l2"><a href="#history">세션 히스토리</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="footer-grid">
@@ -174,7 +179,7 @@
   </div>
   <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">맨 위로 ↑</a></div>
 </footer>
-<script src="../../assets/search-ko.js?v=3"></script>
+<script src="../../assets/search-ko.js?v=4"></script>
 <script src="../../assets/ezer.js?v=2" defer></script>
 </body>
 </html>

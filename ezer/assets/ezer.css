@@ -111,11 +111,18 @@ kbd{display:inline-block;min-width:1.7em;text-align:center;padding:.1em .5em .14
 .hl-ctl button:hover{background:rgba(255,255,255,.12)}
 .hl-ctl button:disabled{opacity:.35;cursor:default}
 .hl-scroller{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px clamp(18px,5vw,64px) 24px;scroll-padding:0 clamp(18px,5vw,64px);scrollbar-width:thin;scrollbar-color:#3a4356 transparent;list-style:none;margin:0}
-.hl-card{flex:0 0 min(82vw,430px);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.hl-card{flex:0 0 min(82vw,430px);scroll-snap-align:start;display:flex;flex-direction:column;background:#101216;border:1px solid var(--line);border-radius:26px;overflow:hidden}
 .hl-card h3{font-size:clamp(22px,2.4vw,27px);letter-spacing:-.03em;line-height:1.2;padding:30px 28px 22px;margin:0;text-wrap:balance}
 :lang(ko) .hl-card h3{letter-spacing:-.045em;line-height:1.3}
 .hl-card .pic{margin-top:auto;aspect-ratio:5/4;overflow:hidden;background:#101216}
 .hl-card .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+/* 구슬의 빛이 제목 칸 경계에서 잘리지 않게, 그림 맨 윗줄의 색을 제목 칸으로 이어 위로 갈수록 옅게 한다 */
+.hl-card h3{position:relative;z-index:1}
+.hl-card:is(.g-turn,.g-reply,.g-usage) .pic{position:relative;overflow:visible}
+.hl-card:is(.g-turn,.g-reply,.g-usage) .pic::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:25%;pointer-events:none;-webkit-mask-image:linear-gradient(0deg,#000,rgba(0,0,0,.74) 14%,rgba(0,0,0,.48) 30%,rgba(0,0,0,.25) 48%,rgba(0,0,0,.1) 66%,rgba(0,0,0,.03) 83%,transparent);mask-image:linear-gradient(0deg,#000,rgba(0,0,0,.74) 14%,rgba(0,0,0,.48) 30%,rgba(0,0,0,.25) 48%,rgba(0,0,0,.1) 66%,rgba(0,0,0,.03) 83%,transparent)}
+.hl-card.g-turn .pic::before{height:20%;background:url(img/hl-turn-glow.webp) center bottom/100% 100%;-webkit-mask-image:none;mask-image:none}
+.hl-card.g-reply .pic::before{height:20%;background:url(img/hl-reply-glow.webp) center bottom/100% 100%;-webkit-mask-image:none;mask-image:none}
+.hl-card.g-usage .pic::before{background-image:linear-gradient(90deg,#101216 0%,#101216 19.2%,#131823 38.9%,#141925 48.9%,#131823 61%,#101216 80.8%,#101216 100%)}
 .chap{padding:clamp(72px,10vw,130px) clamp(18px,5vw,64px);text-align:center;background:var(--bg)}
 .chap.dark{background:#08090b}
 .chap .head{max-width:820px;margin:0 auto 40px}
@@ -140,6 +147,8 @@ kbd{display:inline-block;min-width:1.7em;text-align:center;padding:.1em .5em .14
 /* 편집한 제품 컷: 그림자와 빛이 그림 안에 있으므로 테두리를 두르지 않는다 */
 .cut{margin:0}
 .cut img{display:block;width:100%;height:auto}
+/* 구슬의 빛이 잘리지 않게 왼쪽으로 360px 넓힌 그림(4720 → 5080). 넓힌 만큼 밖으로 빼서 배치는 그대로 둔다 */
+.cut.bleed img{width:107.627%;max-width:none;margin-left:-7.627%}
 .orb-row{list-style:none;margin:0 auto;padding:0;max-width:1180px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .orb-row li{text-align:center}
 .orb-row img{display:block;width:100%;height:auto}

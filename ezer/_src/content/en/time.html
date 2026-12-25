@@ -1,29 +1,30 @@
 <!--title: Usage, context and cache-->
-<!--summary: Read the weekly limit, the context bar and the prompt cache.-->
+<!--summary: Read each agent's limits, the context bar and the prompt cache.-->
 <!--intro: How to read the numbers on a card, and how to avoid reading the same context again.-->
 
 <h2 id="usage">Weekly usage</h2>
 
-<p>Open <strong>Usage</strong> in the sidebar. At the top, each agent (Claude, Codex, Antigravity) has a card that shows how much of this week's limit is used and whether you are on pace to stay under it. The line on a bar marks how much of the time has passed. The status bar at the bottom of the window also shows weekly usage for each agent.</p>
+<p>Open <strong>Usage</strong> in the sidebar. At the top, each agent (Claude, Codex, Antigravity) has a card that shows how much of its weekly, 5-hour and per-model limits is used, and whether you will reach one at this pace. The line on a bar marks how much of the time has passed. The <a href="screens.html#status-bar">status bar</a> also shows weekly usage for each agent.</p>
 
 {{shot:g-usage|The Usage screen: weekly usage cards for Claude at 48, Codex at 58 and Antigravity at 12 percent, this week's forecast, a chart of the last 30 days and a breakdown by session.|The Usage screen with sample numbers.}}
 
 <ul>
   <li>The Claude percentage is the number Claude Code keeps for your account. Ezer reads it and does not calculate it.</li>
-  <li>Below it are the last 30 days, one bar per day, and a breakdown by <strong>Sessions</strong>, <strong>Projects</strong>, <strong>Models</strong> or <strong>Token kind</strong>, for this week or the last 30 days.</li>
+  <li>Codex values come from its records on this PC and your installed Codex, and Antigravity values from your installed <code>agy</code>. Agents that are not installed are not shown.</li>
+  <li>Below, made from your Claude records, are this week's forecast, the last 30 days, one bar per day, and a breakdown by <strong>Sessions</strong>, <strong>Projects</strong>, <strong>Models</strong> or <strong>Token kind</strong>, for this week or the last 30 days.</li>
   <li>Dollar amounts are costs converted at API prices. They let you compare items and are not a bill.</li>
-  <li>Ezer notifies you at 80% and 90%.</li>
+  <li>Ezer notifies you when Claude's weekly usage passes 80% and 90%.</li>
 </ul>
 
-<p>To keep the number current, Ezer runs your installed Claude Code's <code>/usage</code> command every 5 minutes while the window is visible, and when you press refresh. This makes no model call. You can switch it off in <strong>Settings → Usage &amp; cache</strong>.</p>
+<p>To keep the numbers current, Ezer asks each installed agent for its limits while the window is visible: Claude Code (<code>/usage</code>) and Codex every 5 minutes, Antigravity (<code>agy usage</code>) every 10 minutes, and also when you press refresh or open the limits panel. This makes no model call and uses no tokens. In <strong>Settings → Usage &amp; cache</strong> you can change the interval for Claude or turn agents off.</p>
 
-{{limit}}Ezer sees only this PC. Usage on another computer or on claude.ai counts toward the weekly limit but is not in the breakdown.{{/limit}}
+{{limit}}The breakdown is made only from Claude Code's records on this PC. Usage on another computer or on claude.ai counts toward the weekly limit but is not in the breakdown.{{/limit}}
 
 <h2 id="context">Context bar</h2>
 
 <p>Each card shows how full the model's context window is, for example <em>~42% · 84k / 200k</em>. From 85% it says <em>May auto-compact soon</em>, because Claude Code then summarizes the conversation to make room. The window size is estimated from the model name, so read the bar as approximate.</p>
 
-<p>The two token counts on a card add up new input, cache writes, cache reads and output, for the last request and for the whole session. <em>week ~0.31%</em> below each is its estimated share of the weekly limit.</p>
+<p><strong>Request tokens</strong> and <strong>Session tokens</strong> on a card add up new input, cache writes, cache reads and output. The <em>↓ tokens</em> you see in an open, working session count output only, as Claude Code's own screen does, so that number is smaller. <em>week ~0.31%</em> below each card number is its estimated share of the weekly limit.</p>
 
 <h2 id="cache">Prompt cache</h2>
 
@@ -37,8 +38,8 @@
 
 {{warn}}This feature uses tokens. It is off by default, and Ezer asks for your consent before you turn it on.{{/warn}}
 
-<p>Turn it on in <strong>Settings → Usage &amp; cache → Keep the prompt cache warm</strong> and choose <strong>Recommended sessions only</strong>. Ezer then picks the sessions where renewing is estimated to save more than it costs, and shortly before the cache would cool it runs your installed Claude Code once in the background to renew it. The renewal is not saved, and the original conversation is unchanged. The only per-session setting is <strong>Leave this session out</strong>.</p>
+<p>Turn it on in <strong>Settings → Usage &amp; cache → Keep the prompt cache warm</strong>, read the notice and press <strong>I understand, turn on</strong>. Ezer then picks by itself the sessions where renewing is estimated to save more than it costs, and shortly before the cache would cool it runs your installed Claude Code once in the background to renew it. The renewal is not saved, and the original conversation is unchanged. The only per-session setting is <strong>Leave this session out</strong>.</p>
 
-<p>It stops by itself at limits you can change in Settings: 3 hours after you last used the session, 6 refreshes per rest, $0.5 per rest and 90% of the weekly limit. It also stops when a refresh does not read the earlier context.</p>
+<p>It stops by itself at limits you can change in Settings: 3 hours after you last used the session, 6 refreshes per rest, $0.5 per rest and 90% of the weekly limit. The first refresh is a test of whether the cache can be read, so it does not start if its worst-case cost is over $2. It also stops when a refresh does not read the earlier context.</p>
 
 {{limit}}Whether automated use of a subscription fits Anthropic's terms is for you to check. Savings shown in Ezer are estimates.{{/limit}}

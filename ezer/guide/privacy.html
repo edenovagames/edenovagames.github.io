@@ -7,12 +7,12 @@
   <script>document.documentElement.className+=' js'</script>
   <meta name="theme-color" content="#0e1013">
   <title>Privacy and tokens — Ezer user guide</title>
-  <meta name="description" content="Ezer reads files that Claude Code already saved on your PC. It does not call a model by itself.">
+  <meta name="description" content="Ezer mainly reads files that Claude Code already saved on your PC. It does not call a model by itself.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Ezer">
   <meta property="og:title" content="Privacy and tokens — Ezer user guide">
-  <meta property="og:description" content="Ezer reads files that Claude Code already saved on your PC. It does not call a model by itself.">
+  <meta property="og:description" content="Ezer mainly reads files that Claude Code already saved on your PC. It does not call a model by itself.">
   <meta property="og:image" content="https://edenovagames.github.io/ezer/assets/og-ezer-en.png">
   <meta property="og:url" content="https://edenovagames.github.io/ezer/guide/privacy.html">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
   
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="../assets/ezer.css?v=6">
+  <link rel="stylesheet" href="../assets/ezer.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -57,14 +57,16 @@
   <main class="article" id="main">
     <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html">Ezer</a> / <a href="index.html">Guide</a> / Chapter 7</nav>
     <h1>Privacy and tokens</h1>
-    <p class="intro">Ezer reads files that Claude Code already saved on your PC. It does not call a model by itself.</p>
+    <p class="intro">Ezer mainly reads files that Claude Code already saved on your PC. It does not call a model by itself.</p>
     <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#reads">What Ezer reads</a></li><li class="l2"><a href="#tokens">Where tokens can be used</a></li><li class="l2"><a href="#internet">Where the internet is used</a></li><li class="l2"><a href="#stores">What Ezer stores</a></li><li class="l2"><a href="#does">What Ezer does on your PC</a></li><li class="l2"><a href="#website">This website</a></li></ul></details>
     <div class="article-body">
 <h2 id="reads">What Ezer reads<a class="anchor" href="#reads" aria-label="Link to this section">#</a></h2>
 
 <ul>
-  <li><strong>Claude Code's data folder</strong> (usually <code>.claude</code>): session files, background task files and conversation records. Everything on screen comes from these. Ezer only reads this folder.</li>
-  <li><strong><code>.claude.json</code></strong>: read only for the weekly usage percentage. Ezer takes that one entry and does not show, save or send the rest.</li>
+  <li><strong>Claude Code's data folder</strong> (usually <code>.claude</code>): session files, background task files, conversation records, settings, and your lists of commands and skills. Most of what you see on screen comes from these. Ezer only reads this folder.</li>
+  <li><strong><code>.claude.json</code></strong>: read for the usage limits and the list of model names. Ezer takes only those entries and does not show, save or send the rest.</li>
+  <li><strong>Codex records</strong> (<code>.codex\sessions</code>): only the limit numbers in recent records. Ezer does not read them if you turn Codex off in Settings.</li>
+  <li><strong>The screen of terminals that run Claude Code</strong>: read to show the reply, question, input line and suggestion of the session you have open, and checked before a request is typed in.</li>
   <li>The sign-in token file (<code>.credentials.json</code>) and any <code>*.key</code> file are never opened.</li>
   <li>The install folders of IDEs (to read a version) and the process list (to find where a session runs).</li>
 </ul>
@@ -74,7 +76,7 @@
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table class="cmp"><thead><tr><th>What</th><th>Uses tokens?</th></tr></thead>
 <tbody>
 <tr><td>Watching and showing sessions, usage screens</td><td><strong>No.</strong> Files are only read.</td></tr>
-<tr><td>Refreshing the weekly number</td><td><strong>No model call.</strong> It runs Claude Code's <code>/usage</code>. Ezer checks every time, and switches the refresh off if any token or cost ever shows up.</td></tr>
+<tr><td>Refreshing the limits</td><td><strong>No model call.</strong> Ezer runs Claude Code's <code>/usage</code> and <code>agy usage</code>, and asks your installed Codex for its limits. If <code>/usage</code> or <code>agy usage</code> ever reports token use, Ezer turns that refresh off.</td></tr>
 <tr><td>Requests you send from Ezer, a handoff summary, a request to many sessions</td><td><strong>Yes.</strong> Claude Code handles them as if you had typed them. They run only when you press the button.</td></tr>
 <tr><td>Cache keep-alive</td><td><strong>Yes.</strong> Off by default, and it asks for your consent first.</td></tr>
 </tbody></table></div>
@@ -85,7 +87,8 @@
 
 <ul>
   <li><strong>Claude Code</strong>, which contacts Anthropic whenever it runs, including the usage refresh and the cache keep-alive.</li>
-  <li><strong>Windows Package Manager (winget)</strong>, only when you look up, install or update an IDE.</li>
+  <li><strong>Codex and Antigravity</strong>, if installed, which contact OpenAI and Google when Ezer asks for their limits. You can turn each one off in Settings.</li>
+  <li><strong>Windows Package Manager (winget)</strong>, only when you open the IDE tab in Settings, which checks the latest versions, or install or update an IDE.</li>
   <li><strong>An update check</strong>, at most once a day, which sends nothing that identifies you or your PC. It installs only when you press the button, after checking the signature and hash. You can switch it off in <strong>Settings → About</strong>.</li>
 </ul>
 
@@ -93,11 +96,11 @@
 
 <h2 id="stores">What Ezer stores<a class="anchor" href="#stores" aria-label="Link to this section">#</a></h2>
 
-<p>Everything stays on your PC, in <code>%APPDATA%\Ezer</code>: settings, your reply confirmations, the last computed usage, recent folders, the map layout, request styles, picture attachments (deleted after 3 days), handoff notes (30 days) and the list of in-app sessions to reopen. The first request of a new session and the text of terminal screens are not stored. Deleting the folder resets Ezer and does not touch Claude Code.</p>
+<p>Everything stays on your PC, in <code>%APPDATA%\Ezer</code>: settings, your reply confirmations, computed usage, recent folders, the map layout, request styles, the session history list (title, first request, folder and dates), the lists of sessions to reopen and of sessions in IDE terminals, cache keep-alive records, an error log, picture attachments (deleted after 3 days) and handoff notes (30 days). The text of terminal screens is not stored. Deleting the folder resets Ezer and does not touch Claude Code.</p>
 
 <h2 id="does">What Ezer does on your PC<a class="anchor" href="#does" aria-label="Link to this section">#</a></h2>
 
-<p>You send requests and open files and addresses yourself. Notifications, usage refreshes, reopening in-app sessions and the cache keep-alive (if you turn it on) run automatically according to your settings.</p>
+<p>You send requests and open files and addresses yourself. Notifications, usage refreshes, reopening in-app sessions and the cache keep-alive (if you turn it on) run automatically according to your settings. If <strong>Keep sessions running when the app is gone</strong> is on, an Ezer process without a window looks after the in-app sessions after you quit, for as long as any remain.</p>
 
 <p>Ezer does not approve permissions for you, does not answer a question without you pressing a button, and does not stop or kill your terminals.</p>
 
@@ -136,7 +139,7 @@
   </div>
   <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
 </footer>
-<script src="../assets/search-en.js?v=3"></script>
+<script src="../assets/search-en.js?v=4"></script>
 <script src="../assets/ezer.js?v=2" defer></script>
 </body>
 </html>

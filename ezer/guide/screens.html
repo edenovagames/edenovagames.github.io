@@ -28,7 +28,7 @@
   
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="../assets/ezer.css?v=6">
+  <link rel="stylesheet" href="../assets/ezer.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
     <nav class="crumbs" aria-label="breadcrumb"><a href="../index.html">Ezer</a> / <a href="index.html">Guide</a> / Chapter 2</nav>
     <h1>Reading the screens</h1>
     <p class="intro">What a card shows, what each state means, and how Ezer tells you that a session needs you.</p>
-    <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#cards">Session cards</a></li><li class="l2"><a href="#states">The four states</a></li><li class="l2"><a href="#my-turn">Sessions that need you come first</a></li><li class="l2"><a href="#confirm">Done, and confirming it</a></li><li class="l2"><a href="#notifications">Notifications</a></li><li class="l2"><a href="#sidebar">Sidebar</a></li><li class="l2"><a href="#dormant">Dormant sessions</a></li><li class="l2"><a href="#mini">Mini window</a></li></ul></details>
+    <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#cards">Session cards</a></li><li class="l2"><a href="#states">The four states</a></li><li class="l3"><a href="#running">Checking and running in background</a></li><li class="l2"><a href="#my-turn">Sessions that need you come first</a></li><li class="l2"><a href="#confirm">Done, and confirming it</a></li><li class="l2"><a href="#notifications">Notifications</a></li><li class="l2"><a href="#sidebar">Sidebar</a></li><li class="l2"><a href="#find">Go to</a></li><li class="l2"><a href="#status-bar">Status bar</a></li><li class="l2"><a href="#dormant">Dormant sessions</a></li><li class="l2"><a href="#mini">Mini window</a></li></ul></details>
     <div class="article-body">
 <h2 id="cards">Session cards<a class="anchor" href="#cards" aria-label="Link to this section">#</a></h2>
 
@@ -68,10 +68,10 @@
   <li>The state mark, state word, title, model and thinking level, folder, and where the session runs.</li>
   <li>Your last request, and below it what the session is doing now or its last reply.</li>
   <li>Three times: <strong>This request</strong> (work time on your last request), <strong>Session open</strong> (how long the session has existed) and <strong>Worked</strong> (how much of that it spent working).</li>
-  <li><strong>Context</strong> and two token counts, for this request and for the whole session.</li>
+  <li><strong>Context</strong> and two token counts, <strong>Request tokens</strong> and <strong>Session tokens</strong>. A line about the cache or auto-compact appears below them when there is something to say.</li>
 </ol>
 
-<p>Click a card to open the session. The <strong>⋯</strong> button opens the session menu (see <a href="session.html#menu">Session menu</a>).</p>
+<p>Click a card to open the session. The <strong>⋯</strong> button opens the session menu (see <a href="session.html#menu">Session menu</a>). If the cards feel busy, turn on <strong>Settings → Display → Simple session view</strong>: only the title, what the session is doing, its state and times remain.</p>
 
 <h2 id="states">The four states<a class="anchor" href="#states" aria-label="Link to this section">#</a></h2>
 
@@ -85,51 +85,74 @@
 <tr><td><span class="orb idle s-sm" aria-hidden="true"></span><br><strong>Idle</strong></td><td>Nothing is running. The session waits for your next request. Dark, calm water.</td></tr>
 </tbody></table></div>
 
-<div class="callout note"><span class="c-label">Note</span>These are the colors of the default theme. Theme presets recolor the states, so read the word. All motion stops when the window is hidden or minimized, and when Windows animation effects are off.</div>
+<h3 id="running">Checking and running in background<a class="anchor" href="#running" aria-label="Link to this section">#</a></h3>
+
+<p>When a reply has finished but a test or build check started by the session is still running, the session shows <strong>Checking</strong>. For other commands, such as a development server, it shows <strong>Running</strong>. Both are sky blue, unlike Working, and say what is running and for how long. If you have not read the reply yet, <em>Done</em> is added. You can still send requests, and the sidebar counts keep the session under Idle or Done.</p>
+
+<div class="callout note"><span class="c-label">Note</span>These are the colors of the default theme. Theme presets can recolor the states, so read the word. If red and green are hard to tell apart, turn on <strong>Settings → Display → Color-blind friendly colors</strong>. All motion stops when the window is hidden or minimized, and when Windows animation effects are off.</div>
 
 <figure class="shot narrow"><a href="../assets/img/g-orb-list-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-orb-list-en.webp" srcset="../assets/img/g-orb-list-en.webp 928w" sizes="340px" width="928" height="1520" alt="The sidebar session list grouped by project, with five state marks: Needs you, Done, two Working and Idle." loading="lazy" decoding="async"></a><figcaption>The sidebar list.</figcaption></figure>
 
 <h2 id="my-turn">Sessions that need you come first<a class="anchor" href="#my-turn" aria-label="Link to this section">#</a></h2>
 
-<p>When a session needs you, a banner appears at the top of the main window with the session title, the waiting time and an <strong>Open</strong> button. The banner, the count next to <strong>Needs you</strong> in the sidebar and the pop-up all point to the same session.</p>
+<p>When a session needs you, a banner appears at the top of the main window with a line for each waiting session: its title, the waiting time, the reason and an <strong>Open</strong> button. The banner, the count next to <strong>Needs you</strong> in the sidebar and the pop-up all point to the same session. <kbd>Ctrl</kbd> + <kbd>J</kbd> jumps to the next session that needs you.</p>
 
 <figure class="shot "><a href="../assets/img/g-alert-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-alert-en.webp" srcset="../assets/img/g-alert-en-800.webp 800w, ../assets/img/g-alert-en-1600.webp 1600w, ../assets/img/g-alert-en-3200.webp 3200w, ../assets/img/g-alert-en.webp 3584w" sizes="(min-width:1100px) 820px, 94vw" width="3584" height="348" alt="The banner &quot;1 session is waiting for you&quot; with the title, the waiting time and an Open button." loading="lazy" decoding="async"></a><figcaption>The banner for a session that needs you.</figcaption></figure>
 
 <h2 id="confirm">Done, and confirming it<a class="anchor" href="#confirm" aria-label="Link to this section">#</a></h2>
 
-<p>When Claude Code finishes a reply, Ezer keeps the session as <strong>Done</strong> until you have seen it. A reply counts as seen when you open the session, press <strong>Got it</strong> (or <strong>Mark all read</strong>), send the next request, or when the reply finishes while you are using the Ezer window.</p>
+<p>When Claude Code finishes a reply, Ezer keeps the session as <strong>Done</strong> until you have seen it. A reply counts as seen when you open the session, press <strong>Got it</strong> (or <strong>Mark all read</strong>), send the next request, or when the reply finishes while you have that session open and are watching it. <strong>Mark all read</strong> runs at once, and you can undo it for a short while in the status bar.</p>
 
 <div class="callout limit"><span class="c-label">Limits</span>Ezer cannot tell whether you read a reply in a terminal. Confirm it in Ezer or send the next request.</div>
 
 <h2 id="notifications">Notifications<a class="anchor" href="#notifications" aria-label="Link to this section">#</a></h2>
 
-<p>Ezer shows its own small pop-up in the lower-right corner of your main monitor, with a title and one line. It does not take keyboard focus, disappears after about 6 seconds, and opens Ezer when clicked. It is not a Windows notification.</p>
+<p>Ezer shows its own small pop-up in the lower-right corner of your main monitor, with a title and one line. It does not take keyboard focus and disappears after about 6 seconds. Click it to open the session it is about. Pop-ups that arrive while you are away stay until you return. It is not a Windows notification.</p>
 
 <p>Pop-ups appear when:</p>
 <ul>
   <li>a session finishes work,</li>
   <li>a session needs your answer,</li>
-  <li>a working session seems stuck (no new activity for over 10 minutes),</li>
+  <li>a working session seems stuck (nothing new for over 10 minutes; off by default),</li>
   <li>weekly usage passes 80% and 90%,</li>
   <li>an idle session's prompt cache is about to expire (off by default).</li>
 </ul>
 
-<p>A soft water-drop sound plays with each pop-up; turn it off, or preview it, in <strong>Settings → Alerts</strong>. During full-screen apps, presentations and the lock screen, pop-ups are held and shown later. Ezer cannot see Windows' Do not disturb setting. Mute one session with <strong>Session → Mute this session</strong>.</p>
+<p>A short sound plays with each pop-up. Choose one of ten sounds, or turn it off, in <strong>Settings → Alerts</strong>. During full-screen apps, presentations and the lock screen, pop-ups are held and shown later. Ezer cannot see Windows' Do not disturb setting. Mute one session with <strong>Session → Mute this session</strong>.</p>
 
 <h2 id="sidebar">Sidebar<a class="anchor" href="#sidebar" aria-label="Link to this section">#</a></h2>
 
 <ul>
-  <li><strong>New session</strong>: the <strong>+</strong> next to <strong>Sessions</strong>, or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>.</li>
+  <li><strong>New session</strong>: <strong>+ New</strong> next to <strong>Sessions</strong>, or <kbd>Ctrl</kbd> + <kbd>N</kbd>.</li>
   <li>Categories with counts: <strong>All sessions</strong>, <strong>Working</strong>, <strong>Needs you</strong>, <strong>Done</strong>, <strong>Idle</strong>, and <strong>Dormant</strong> when there are any.</li>
-  <li>The session list. Click to open a session; right-click for the session menu.</li>
-  <li>Pages: <strong>Session map</strong>, <strong>Tasks</strong>, <strong>Usage</strong>, <strong>Session history</strong> and <strong>Settings</strong>.</li>
+  <li>The session list, grouped by project (you can turn this off in <strong>Settings → Display</strong>). Click to open a session; right-click for the session menu. Hold <kbd>Ctrl</kbd> to see numbers, and press <kbd>Ctrl</kbd> + <kbd>1</kbd>–<kbd>9</kbd> to open one.</li>
+  <li>Pages: <strong>Session map</strong>, <strong>Tasks</strong>, <strong>Usage</strong>, <strong>Session history</strong> and <strong>Settings</strong>. Drag them to change their order.</li>
 </ul>
 
-<p>To fold the sidebar to icons, press <kbd>Ctrl</kbd> + <kbd>B</kbd> or click the small handle on the line between the sidebar and the content. Ezer remembers your choice. The folded sidebar has no state words, so a small badge sits at the corner of each state mark: an exclamation mark for Needs you, a check for Done and two bars for Idle. Working has no badge.</p>
+<p>To fold the sidebar to icons, press <kbd>Ctrl</kbd> + <kbd>B</kbd> or click the small handle on the line between the sidebar and the content. Ezer remembers your choice. A narrow window folds it by itself. The folded sidebar has no state words, so a small badge sits at the corner of each state mark: an exclamation mark for Needs you, a check for Done, two bars for Idle and three dots for Checking or Running. Working has no badge.</p>
 
 <figure class="shot mid"><a href="../assets/img/g-folded-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-folded-en.webp" srcset="../assets/img/g-folded-en-800.webp 800w, ../assets/img/g-folded-en-1600.webp 1600w, ../assets/img/g-folded-en-3200.webp 3200w, ../assets/img/g-folded-en.webp 4720w" sizes="(min-width:760px) 680px, 94vw" width="4720" height="3680" alt="The main window with the sidebar folded to icons." loading="lazy" decoding="async"></a><figcaption>The folded sidebar.</figcaption></figure>
 
-<p>Working sessions come first, the most recently asked on top. The other sessions follow by the time they last worked.</p>
+<p>Working sessions come first, the most recently asked on top. The other sessions follow by the time they last worked. Project groups follow the order of their first session.</p>
+
+<h2 id="find">Go to<a class="anchor" href="#find" aria-label="Link to this section">#</a></h2>
+
+<p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to find a session, page, setting or action from one box. It searches titles, folders and the text of your requests. Before you type, the sessions waiting for you come first.</p>
+
+<figure class="shot mid"><a href="../assets/img/g-find-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-find-en.webp" srcset="../assets/img/g-find-en-800.webp 800w, ../assets/img/g-find-en-1600.webp 1600w, ../assets/img/g-find-en.webp 3540w" sizes="(min-width:760px) 680px, 94vw" width="3540" height="2760" alt="The Go to window: a search box, two sessions under Your turn, three more sessions and a list of pages." loading="lazy" decoding="async"></a><figcaption>Go to.</figcaption></figure>
+
+<h2 id="status-bar">Status bar<a class="anchor" href="#status-bar" aria-label="Link to this section">#</a></h2>
+
+<p>The bottom of every screen shows the weekly usage of each agent (Claude, Codex, Antigravity). On the right are the counts of sessions that need you and replies to read, <strong>Go to</strong> and the shortcut list. Click the usage numbers to open one panel that says when each limit resets and whether you will reach it at this pace.</p>
+
+<figure class="shot mid"><a href="../assets/img/g-limits-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-limits-en.webp" srcset="../assets/img/g-limits-en-800.webp 800w, ../assets/img/g-limits-en-1600.webp 1600w, ../assets/img/g-limits-en.webp 3540w" sizes="(min-width:760px) 680px, 94vw" width="3540" height="2760" alt="The Agent limits panel opened at the lower left of the main window: 5-hour and weekly limits of Claude, Codex and Antigravity with their reset times, a Used or Left switch, and the See details and Refresh buttons." loading="lazy" decoding="async"></a><figcaption>The Agent limits panel, opened from the status bar.</figcaption></figure>
+
+<ul>
+  <li><strong>Used | Left</strong> at the top of the panel chooses whether you see the used or the remaining share. The numbers in the status bar follow.</li>
+  <li>The refresh icon reads new values for every agent.</li>
+  <li>Numbers turn amber from 80% and red from 90%. When a 5-hour or per-model limit passes 80%, it is added to the bar.</li>
+  <li>Choose the agents in <strong>Settings → Usage &amp; cache → Limits by agent</strong>, or turn the bar off in <strong>Settings → Display</strong>.</li>
+</ul>
 
 <h2 id="dormant">Dormant sessions<a class="anchor" href="#dormant" aria-label="Link to this section">#</a></h2>
 
@@ -147,7 +170,7 @@
     <nav class="pager" aria-label="User guide"><a class="prev" href="start.html" rel="prev"><small>Previous</small>← Getting started</a><a class="next" href="session.html" rel="next"><small>Next</small>Working in a session →</a></nav>
     <p class="updated">Screens show sample data.</p>
   </main>
-  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#cards">Session cards</a></li><li class="l2"><a href="#states">The four states</a></li><li class="l2"><a href="#my-turn">Sessions that need you come first</a></li><li class="l2"><a href="#confirm">Done, and confirming it</a></li><li class="l2"><a href="#notifications">Notifications</a></li><li class="l2"><a href="#sidebar">Sidebar</a></li><li class="l2"><a href="#dormant">Dormant sessions</a></li><li class="l2"><a href="#mini">Mini window</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#cards">Session cards</a></li><li class="l2"><a href="#states">The four states</a></li><li class="l3"><a href="#running">Checking and running in background</a></li><li class="l2"><a href="#my-turn">Sessions that need you come first</a></li><li class="l2"><a href="#confirm">Done, and confirming it</a></li><li class="l2"><a href="#notifications">Notifications</a></li><li class="l2"><a href="#sidebar">Sidebar</a></li><li class="l2"><a href="#find">Go to</a></li><li class="l2"><a href="#status-bar">Status bar</a></li><li class="l2"><a href="#dormant">Dormant sessions</a></li><li class="l2"><a href="#mini">Mini window</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="footer-grid">
@@ -172,7 +195,7 @@
   </div>
   <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
 </footer>
-<script src="../assets/search-en.js?v=3"></script>
+<script src="../assets/search-en.js?v=4"></script>
 <script src="../assets/ezer.js?v=2" defer></script>
 </body>
 </html>

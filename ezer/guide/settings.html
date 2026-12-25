@@ -28,7 +28,7 @@
   
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="../assets/ezer.css?v=6">
+  <link rel="stylesheet" href="../assets/ezer.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -64,30 +64,44 @@
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table class="cmp"><thead><tr><th>Tab</th><th>What it holds</th></tr></thead>
 <tbody>
-<tr><td><strong>Display</strong></td><td>Language, theme (<em>Match Windows</em>, <em>Light</em>, <em>Dark</em>), theme preset, text size, and when a session counts as dormant.</td></tr>
+<tr><td><strong>Display</strong></td><td>Language, theme (<em>Match Windows</em>, <em>Light</em>, <em>Dark</em>), theme preset, text size, scroll sensitivity, color-blind friendly colors, status bar, simple session view, session list grouping, attached images, and when a session becomes dormant.</td></tr>
 <tr><td><strong>Alerts</strong></td><td>Which notifications you get, the notification sound and quiet hours.</td></tr>
-<tr><td><strong>Usage &amp; cache</strong></td><td>Automatic refresh of the weekly number and the <a href="time.html#keepalive">cache keep-alive</a>.</td></tr>
-<tr><td><strong>Requests</strong></td><td>Sending requests from the app, <a href="create.html#keep">reopening and keeping in-app sessions</a>, default model and effort, how several requests are merged, and the handoff text.</td></tr>
-<tr><td><strong>IDE</strong></td><td>Choosing, installing and updating an IDE.</td></tr>
+<tr><td><strong>Usage &amp; cache</strong></td><td>Which agents and limits to show, automatic refresh, and the <a href="time.html#keepalive">cache keep-alive</a>.</td></tr>
+<tr><td><strong>Requests</strong></td><td>Sending requests from the app, <a href="create.html#keep">reopening and keeping in-app sessions</a>, default model and effort for new sessions, using only the latest model versions, how several requests are merged, and the handoff text.</td></tr>
+<tr><td><strong>IDE</strong></td><td>Choosing, installing and updating an IDE, and what opens each kind of file.</td></tr>
 <tr><td><strong>Data folder</strong></td><td>Where Ezer reads Claude Code's files. See <a href="start.html#data-folder">Data folder</a>.</td></tr>
 <tr><td><strong>About</strong></td><td>Version, contact, privacy policy, terms and open-source licenses.</td></tr>
 </tbody></table></div>
+
+<p><kbd>Ctrl</kbd> + <kbd>,</kbd> also opens Settings. Press <kbd>Esc</kbd> to return to the screen you came from.</p>
 
 <figure class="shot mid"><a href="../assets/img/g-settings-general-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-settings-general-en.webp" srcset="../assets/img/g-settings-general-en-800.webp 800w, ../assets/img/g-settings-general-en-1600.webp 1600w, ../assets/img/g-settings-general-en-3200.webp 3200w, ../assets/img/g-settings-general-en.webp 3760w" sizes="(min-width:760px) 680px, 94vw" width="3760" height="5640" alt="The Display page of Settings with language, text size, theme, theme preset, color-blind friendly colors, the status bar and the dormant setting." loading="lazy" decoding="async"></a><figcaption>Settings → Display.</figcaption></figure>
 
 <h3 id="alerts">Alerts<a class="anchor" href="#alerts" aria-label="Link to this section">#</a></h3>
 
-<p>Each alert is <em>On</em> or <em>Off</em>: a session needs your answer, a session seems stuck, weekly usage passes 80% and 90%, and an idle session's cache is about to expire (off by default). <strong>Notification sound</strong> plays a soft water-drop sound with each pop-up, and <strong>Preview</strong> lets you hear it. <strong>Quiet hours</strong> skip notifications between two times, even across midnight. Switch every pop-up off with <strong>Show notifications</strong> in the tray menu.</p>
+<p>Each alert has a switch. These are the defaults:</p>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table class="cmp"><thead><tr><th>Alert</th><th>Default</th></tr></thead>
+<tbody>
+<tr><td><strong>A session needs my answer</strong></td><td>On</td></tr>
+<tr><td><strong>Weekly usage runs high</strong> (80% and 90%)</td><td>On</td></tr>
+<tr><td><strong>A session seems stuck</strong> (nothing new for over 10 minutes)</td><td>Off</td></tr>
+<tr><td><strong>A prompt cache is about to expire</strong> (idle sessions with a large context only)</td><td>Off</td></tr>
+</tbody></table></div>
+
+<p><strong>Notification sound</strong> offers ten sounds: Water drop, Brook, Jelly, Marimba, Music box, Robot, 8-bit, Neon, Terminal and Tap. Choosing one plays it. With every sound, finished work rises and a session that needs you calls twice. <strong>Quiet hours</strong> skip notifications between two times, even across midnight. Switch every pop-up off with <strong>Show notifications</strong> in the tray menu.</p>
 
 <h2 id="ide">IDE<a class="anchor" href="#ide" aria-label="Link to this section">#</a></h2>
 
-<p>Choose the IDE you use in <strong>Settings → IDE</strong>. Ezer then opens files in it when you <kbd>Ctrl</kbd> + click a file name in a conversation, and can close its terminal tab when a session ends. If you never chose one, Ezer uses the one that is running.</p>
+<p>Choose the IDE you use in <strong>Settings → IDE</strong>. Ezer then opens code and text files in it when you <kbd>Ctrl</kbd> + click a file name in a conversation. If you never chose one, Ezer uses the one that is running, or else one that is installed.</p>
 
 <figure class="shot mid"><a href="../assets/img/g-settings-ide-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-settings-ide-en.webp" srcset="../assets/img/g-settings-ide-en-800.webp 800w, ../assets/img/g-settings-ide-en-1600.webp 1600w, ../assets/img/g-settings-ide-en-3200.webp 3200w, ../assets/img/g-settings-ide-en.webp 3760w" sizes="(min-width:760px) 680px, 94vw" width="3760" height="6740" alt="The IDE page of Settings with a list of what opens each kind of file and cards for Rider, Visual Studio and VS Code, each showing its installed version and buttons to use, install or update it." loading="lazy" decoding="async"></a><figcaption>Settings → IDE.</figcaption></figure>
 
 <ul>
   <li><strong>Use this IDE</strong> selects it. The card shows the installed and the latest version.</li>
   <li><strong>Install</strong> and <strong>Update</strong> hand the job to Windows Package Manager (winget), which downloads the publisher's installer and checks its hash. Press twice to start.</li>
+  <li><strong>What opens each kind of file</strong> sets where web pages, documents, pictures, audio and video, 3D files and others open. The defaults are in <a href="session.html#open-files">Open files and addresses</a>.</li>
+  <li><strong>Close the IDE terminal when a session ends</strong> also closes that terminal tab after you end a session (off by default).</li>
 </ul>
 
 <div class="callout limit"><span class="c-label">Limits</span>Visual Studio does not jump to a line number when it opens a file.</div>
@@ -96,9 +110,19 @@
 
 <p>Choose <strong>Match Windows</strong>, <strong>Light</strong> or <strong>Dark</strong>, and set the text size to 100%, 115% or 130%. <kbd>Ctrl</kbd> + <kbd>+</kbd>, <kbd>Ctrl</kbd> + <kbd>−</kbd>, <kbd>Ctrl</kbd> + <kbd>0</kbd> and <kbd>Ctrl</kbd> + wheel change it quickly.</p>
 
-<p>A <strong>theme preset</strong> changes colors, font, shapes and background art together, and adds a small mascot to the top of the main window. State colors follow the preset, so always read the state word. Hangar, Cyber and Hacker are dark; while one is active, the Light and Dark choice is locked and your own choice is remembered.</p>
+<p>A <strong>theme preset</strong> changes colors, fonts and shapes together. There are ten, including Default, of two kinds:</p>
+
+<ul>
+  <li><strong>Flat, Mono and Ripple</strong> drop the decoration for easier reading. Flat and Ripple follow your Light or Dark choice. Mono is always dark and uses color only where it means something, such as a state.</li>
+  <li><strong>Jelly, Acorn, Hangar, Quest, Cyber and Hacker</strong> have background art and a small mascot at the top of the main window, and recolor the states to match. Always read the state word.</li>
+</ul>
+
+<p>Every preset except Flat and Ripple sets light or dark itself. While one is on, the Light and Dark choice is locked and your own choice is remembered.</p>
 
 <div class="preset-grid">
+<figure class="shot preset"><a href="../assets/img/preset-flat-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/preset-flat-en.webp" srcset="../assets/img/preset-flat-en-800.webp 800w, ../assets/img/preset-flat-en-1600.webp 1600w, ../assets/img/preset-flat-en.webp 3540w" sizes="(min-width:760px) 420px, 94vw" width="3540" height="2760" alt="The Flat preset: plain cards and buttons without shadows or gloss, in the light theme." loading="lazy" decoding="async"></a><figcaption>Flat</figcaption></figure>
+<figure class="shot preset"><a href="../assets/img/preset-mono-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/preset-mono-en.webp" srcset="../assets/img/preset-mono-en-800.webp 800w, ../assets/img/preset-mono-en-1600.webp 1600w, ../assets/img/preset-mono-en.webp 3540w" sizes="(min-width:760px) 420px, 94vw" width="3540" height="2760" alt="The Mono preset: black and gray, with color only for states." loading="lazy" decoding="async"></a><figcaption>Mono</figcaption></figure>
+<figure class="shot preset"><a href="../assets/img/preset-ripple-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/preset-ripple-en.webp" srcset="../assets/img/preset-ripple-en-800.webp 800w, ../assets/img/preset-ripple-en-1600.webp 1600w, ../assets/img/preset-ripple-en.webp 3540w" sizes="(min-width:760px) 420px, 94vw" width="3540" height="2760" alt="The Ripple preset: rounded tiles filled with water show the state, in the light theme." loading="lazy" decoding="async"></a><figcaption>Ripple</figcaption></figure>
 <figure class="shot preset"><a href="../assets/img/preset-malang-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/preset-malang-en.webp" srcset="../assets/img/preset-malang-en-800.webp 800w, ../assets/img/preset-malang-en-1600.webp 1600w, ../assets/img/preset-malang-en.webp 3540w" sizes="(min-width:760px) 420px, 94vw" width="3540" height="2760" alt="The Jelly preset: soft pink cards and a jelly mascot." loading="lazy" decoding="async"></a><figcaption>Jelly</figcaption></figure>
 <figure class="shot preset"><a href="../assets/img/preset-acorn-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/preset-acorn-en.webp" srcset="../assets/img/preset-acorn-en-800.webp 800w, ../assets/img/preset-acorn-en-1600.webp 1600w, ../assets/img/preset-acorn-en.webp 3540w" sizes="(min-width:760px) 420px, 94vw" width="3540" height="2760" alt="The Acorn preset: a hand-drawn picture-book look with an acorn mascot." loading="lazy" decoding="async"></a><figcaption>Acorn</figcaption></figure>
 <figure class="shot preset"><a href="../assets/img/preset-hangar-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/preset-hangar-en.webp" srcset="../assets/img/preset-hangar-en-800.webp 800w, ../assets/img/preset-hangar-en-1600.webp 1600w, ../assets/img/preset-hangar-en.webp 3540w" sizes="(min-width:760px) 420px, 94vw" width="3540" height="2760" alt="The Hangar preset: a dark maintenance-bay look with a robot mascot." loading="lazy" decoding="async"></a><figcaption>Hangar</figcaption></figure>
@@ -111,24 +135,37 @@
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table class="cmp"><thead><tr><th>Keys</th><th>Action</th></tr></thead>
 <tbody>
+<tr><td><kbd>F1</kbd></td><td>Shortcut list</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td><a href="screens.html#find">Go to</a></td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>J</kbd></td><td>Next session that needs you</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>1</kbd>–<kbd>9</kbd></td><td>Sessions 1 to 9 in the list</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Tab</kbd> / <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>Next / previous session</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>Fold or unfold the sidebar</td></tr>
-<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd></td><td>New session</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>N</kbd></td><td>New session</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd></td><td>Session map</td></tr>
-<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd></td><td>Command palette (sessions inside Ezer)</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>,</kbd></td><td>Settings</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd></td><td>Command list (sessions inside Ezer)</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>−</kbd> / <kbd>0</kbd></td><td>Text size</td></tr>
 <tr><td><kbd>Enter</kbd> / <kbd>Shift</kbd> + <kbd>Enter</kbd></td><td>Send / new line</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td><td>Send (queued while a session works)</td></tr>
-<tr><td><kbd>Shift</kbd> + <kbd>Esc</kbd></td><td>Stop the work</td></tr>
-<tr><td><kbd>→</kbd></td><td>Fill in the suggested next request</td></tr>
-<tr><td><kbd>Ctrl</kbd> + click</td><td>Open a file in your IDE or an address in your browser</td></tr>
+<tr><td><kbd>Shift</kbd> + <kbd>Esc</kbd></td><td>Stop the work, or cancel a question</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>E</kbd></td><td>Make the input line taller, or restore it</td></tr>
+<tr><td><kbd>↑</kbd></td><td>Bring back an earlier request (empty input line)</td></tr>
+<tr><td><kbd>→</kbd></td><td>Fill in the suggested next request (empty input line)</td></tr>
+<tr><td><kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td><td>Previous / next request</td></tr>
+<tr><td><kbd>End</kbd></td><td>Latest line of the conversation</td></tr>
+<tr><td><kbd>Ctrl</kbd> + click</td><td>Open a file in the place that suits it, or an address in your browser</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + click</td><td>Choose the program that opens a file</td></tr>
 <tr><td><kbd>Ctrl</kbd> + right-click</td><td><a href="session.html#open-files">Open the parent folder</a> of a file or folder path</td></tr>
 <tr><td><kbd>Esc</kbd></td><td>Close a panel or go back</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>Search in Session history and on the map</td></tr>
 </tbody></table></div>
 
+<p>While you type in the <strong>Terminal</strong> tab, keys go to Claude Code. <kbd>Ctrl</kbd> + <kbd>Shift</kbd> with <kbd>K</kbd> (Go to), <kbd>N</kbd> (new session), <kbd>P</kbd> (command list) or <kbd>M</kbd> (session map), and <kbd>Ctrl</kbd> + <kbd>Tab</kbd>, still work there.</p>
+
 <h2 id="tray-menu">Tray menu<a class="anchor" href="#tray-menu" aria-label="Link to this section">#</a></h2>
 
-<p>The tray icon's menu has <strong>Open</strong>, <strong>Open in mini mode</strong>, <strong>Show notifications</strong>, <strong>Test notification</strong> and <strong>Exit</strong>.</p>
+<p>The tray icon's menu has <strong>Open</strong>, <strong>Open in mini mode</strong>, <strong>Show notifications</strong>, <strong>Test notification</strong>, <strong>End all sessions and exit</strong> and <strong>Exit</strong>. <a href="create.html#keep">When you quit Ezer</a> explains the difference between the two exits.</p>
 
     </div>
     <nav class="pager" aria-label="User guide"><a class="prev" href="create.html" rel="prev"><small>Previous</small>← New sessions, map and history</a><a class="next" href="privacy.html" rel="next"><small>Next</small>Privacy and tokens →</a></nav>
@@ -159,7 +196,7 @@
   </div>
   <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
 </footer>
-<script src="../assets/search-en.js?v=3"></script>
+<script src="../assets/search-en.js?v=4"></script>
 <script src="../assets/ezer.js?v=2" defer></script>
 </body>
 </html>

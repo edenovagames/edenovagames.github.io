@@ -1,4 +1,4 @@
-<!--desc: Ezer is a Windows app that shows your Claude Code sessions in one place: what is working, what needs you and your weekly usage.-->
+<!--desc: Ezer is a Windows app that shows your Claude Code sessions in one place: what is working, what needs you and each agent's weekly usage.-->
 <section class="hero" id="overview">
   <p class="soon rise">Windows · Coming soon</p>
   <h1 class="rise d1">Every session, at a glance.</h1>
@@ -25,9 +25,9 @@
     </div>
   </div>
   <ul class="hl-scroller" tabindex="0" aria-label="Highlights">
-    <li class="hl-card"><h3>Sessions that need you, first.</h3><div class="pic">{{pic:hl-turn|A purple orb for a session that needs you, with the banner and pop-up in front.}}</div></li>
-    <li class="hl-card"><h3>Reply without switching windows.</h3><div class="pic">{{pic:hl-reply|A finished reply, with the next request typed in the box beside the Send button.}}</div></li>
-    <li class="hl-card"><h3>Usage and cache, side by side.</h3><div class="pic">{{pic:hl-usage|Claude's weekly usage at 48 percent and a warm cache with 12 minutes left.}}</div></li>
+    <li class="hl-card g-turn"><h3>Sessions that need you, first.</h3><div class="pic">{{pic:hl-turn|A purple orb for a session that needs you, with the banner and pop-up in front.}}</div></li>
+    <li class="hl-card g-reply"><h3>Reply without switching windows.</h3><div class="pic">{{pic:hl-reply|A finished reply, with the next request typed in the box beside the Send button.}}</div></li>
+    <li class="hl-card g-usage"><h3>Usage and cache, side by side.</h3><div class="pic">{{pic:hl-usage|Claude's weekly usage at 48 percent and a warm cache with 12 minutes left.}}</div></li>
     <li class="hl-card"><h3>Your projects, mapped.</h3><div class="pic">{{demo:map-card|hl-map|A session map with sessions branching inside a project frame.}}</div></li>
   </ul>
 </section>
@@ -52,17 +52,17 @@
   <div class="head reveal">
     <h2>Sessions that need you, first.</h2>
     <p class="sub">Never miss a question.</p>
-    <p class="text">When a session needs an answer, a banner and a pop-up point to it, and you can reply with a number or Enter. A finished reply stays marked until you have seen it.</p>
+    <p class="text">When a session needs an answer, a banner and a pop-up point to it. Answer permission requests and questions in Ezer, without going to the terminal. A finished reply stays marked until you have seen it.</p>
     <a class="more" href="{{ch:screens#my-turn}}">How alerts work</a>
   </div>
-  <div class="stage reveal"><figure class="cut">{{pic:ft-answer|A purple orb beside the banner for a session that needs you, a permission question with its options, and the pop-up.}}</figure></div>
+  <div class="stage reveal"><figure class="cut bleed">{{pic:ft-answer|A purple orb beside the banner for a session that needs you, a permission question with its options, and the pop-up.}}</figure></div>
 </section>
 
 <section class="chap">
   <div class="head reveal">
     <h2>Reply from here.</h2>
     <p class="sub">Send, queue or stop.</p>
-    <p class="text">Write the next request in Ezer and it goes to that session's Claude Code. Requests sent while it works are queued, and you can stop the current work. You can also fill in Claude Code's suggestion for the next request.</p>
+    <p class="text">Write the next request in Ezer and it goes to that session's Claude Code. Requests sent while it works are queued, and you can cancel any one of them or stop the current work. You can also fill in Claude Code's suggestion for the next request.</p>
     <a class="more" href="{{ch:session}}">Working in a session</a>
   </div>
   <div class="stage reveal">{{demo:reply|ft-reply|An Ezer session showing requests being sent, queued and stopped}}</div>
@@ -72,7 +72,7 @@
   <div class="head reveal">
     <h2>Usage and cache, in view.</h2>
     <p class="sub">See how much of your weekly limit you have used.</p>
-    <p class="text">Check the weekly limit, the last 30 days and what used your allowance. Session cards show the cache state, so you can follow up before it goes cold and avoid reading the whole context again.</p>
+    <p class="text">See the limits of Claude, Codex and Antigravity from any screen, the last 30 days and what used your allowance. Session cards show the cache state, so you can follow up before it goes cold and avoid reading the whole context again.</p>
     <a class="more" href="{{ch:time#usage}}">Usage and cache</a>
   </div>
   <div class="stage reveal"><figure class="cut">{{pic:ft-usage|Weekly usage cards for Claude, Codex and Antigravity and the last 30 days, with the prompt cache panel in front.}}</figure></div>
@@ -82,7 +82,7 @@
   <div class="head reveal">
     <h2>One session to many.</h2>
     <p class="sub">Map, tasks and history.</p>
-    <p class="text">The session map shows how projects, sessions, sub-agents and background tasks relate. In Session history, pick past sessions and reopen them inside Ezer.</p>
+    <p class="text">The session map shows which sessions, sub-agents and background tasks run in each project. In Session history, pick past sessions and reopen them inside Ezer.</p>
     <a class="more" href="{{ch:create}}">New sessions, map and history</a>
   </div>
   <div class="stage reveal">{{demo:map|ft-map|A session map: sessions, sub-agents and background tasks linked inside project frames.}}</div>

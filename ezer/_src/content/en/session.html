@@ -1,5 +1,5 @@
 <!--title: Working in a session-->
-<!--summary: Read the conversation, send requests, stop work, clear or end a session, change the model.-->
+<!--summary: Read the conversation, follow sub-agents, send requests, stop work, clear or end a session, change the model.-->
 <!--intro: Open a session to read its conversation and send requests from Ezer.-->
 
 <h2 id="open">Open a session</h2>
@@ -7,10 +7,12 @@
 <p>Click a card or a name in the sidebar. The header shows the state and title. The model and thinking level are to the left of the send button in the input line. Below the header are three tabs and the action buttons:</p>
 
 <ul>
-  <li><strong>Conversation</strong>: your requests, the replies and the work in between. New lines appear as the session works.</li>
+  <li><strong>Conversation</strong>: your requests, the replies and the work in between. They appear at almost the same moment as in Claude Code's own terminal screen.</li>
   <li><strong>Everything</strong>: your last request and the whole reply.</li>
   <li><strong>Requests only</strong>: every request in this session, newest first.</li>
 </ul>
+
+<p>Sessions opened inside Ezer also have a <strong>Terminal</strong> tab, which shows Claude Code's own screen, and a <a href="create.html#palette">Commands</a> button.</p>
 
 {{shot:g-chat|A session open on the Conversation tab: requests, replies, a grouped line of four tool calls, a file change and the input line at the bottom.|A working session: action buttons at the top, the conversation in the middle and the input line below.}}
 
@@ -20,15 +22,36 @@
 
 <ul>
   <li>Three or more tool calls in a row fold into one line, such as <em>4 tool calls · Grep · Read · Edit · Bash</em>. Click it to expand.</li>
-  <li>Scroll up and earlier turns load by themselves. Ezer follows new lines only while you are at the bottom.</li>
+  <li>While the session works, the last row of the conversation shows the work time, the tokens and what it is doing now.</li>
+  <li>Scroll up and earlier turns load by themselves. Ezer follows new lines only while you are at the bottom. If a reply arrives while you read further up, a <strong>See the new reply</strong> button appears. <kbd>End</kbd> also takes you to the latest line.</li>
+  <li><kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd> moves from request to request.</li>
+  <li>Drag to select text and copy it with <kbd>Ctrl</kbd> + <kbd>C</kbd>.</li>
   <li>When Claude Code edits a file, the line shows the change, for example <em>validate.ts +2 −1</em>. Click it to see the diff.</li>
 </ul>
 
-{{limit}}A diff appears only when Claude Code recorded one. Changes made by terminal commands or sub-agents have none.{{/limit}}
+{{limit}}A diff appears only when Claude Code recorded one. Changes made by terminal commands have none. For changes made by a sub-agent, open its record as described below.{{/limit}}
+
+<h3 id="subagents">Sub-agents</h3>
+
+<p>When a session starts sub-agents, each gets a row at the end of the conversation with its state, its task, what it is doing now and how long it has taken. Click a row to read that agent's instructions, work and final report in place of the conversation; <kbd>Esc</kbd> takes you back to where you were. <strong>Session ▾</strong> lists every agent from the last 3 hours.</p>
 
 <h3 id="open-files">Open files and addresses</h3>
 
-<p>Hold <kbd>Ctrl</kbd> and click a highlighted file name or path to open it in your IDE (<a href="settings.html#ide">Settings → IDE</a>). A web address opens in your browser. Ezer opens only <code>http</code> and <code>https</code> addresses and files that exist on your PC. A program (<code>.exe</code>, <code>.msi</code> and similar) is never opened directly: a small menu shows its full path and offers <strong>Run</strong> or <strong>Open parent folder</strong>.</p>
+<p>Hold <kbd>Ctrl</kbd> and click a highlighted file name or path to open it in the place that suits its type. A web address opens in your browser. Ezer opens only <code>http</code> and <code>https</code> addresses and files that exist on your PC.</p>
+
+{{table:cmp}}
+<thead><tr><th>File</th><th>Opens in</th></tr></thead>
+<tbody>
+<tr><td>Code, text, scripts</td><td>Your IDE, at the line number if one is given</td></tr>
+<tr><td>HTML, SVG</td><td>Your default browser</td></tr>
+<tr><td>Documents (PDF, Word, Excel and similar)</td><td>Your default app if it is a document program; otherwise Ezer asks. It asks every time for documents with macros.</td></tr>
+<tr><td>Pictures, 3D and design files</td><td>The program you pick the first time</td></tr>
+<tr><td>Audio, video, archives, fonts</td><td>The Windows default app</td></tr>
+<tr><td>Programs (<code>.exe</code>, <code>.msi</code> and similar)</td><td>Never opened directly. A menu shows the full path and offers <strong>Run</strong> or <strong>Open containing folder</strong>.</td></tr>
+</tbody>
+{{/table}}
+
+<p>To pick another program, use <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + click. Change the place for each type in <a href="settings.html#ide">Settings → IDE</a>. Hover over the name of a picture file to preview it.</p>
 
 <p>To see only where a file is, hold <kbd>Ctrl</kbd> and <strong>right-click</strong> it. Nothing is opened or run and no menu appears: File Explorer shows the parent folder with the file selected. For a folder path, <kbd>Ctrl</kbd> + click opens that folder, and <kbd>Ctrl</kbd> + right-click opens the folder that contains it. Web addresses have no parent folder, so this does not apply to them.</p>
 
@@ -39,6 +62,12 @@
 {{warn}}Requests use tokens. Claude Code handles them exactly as if you had typed them, so they count against your plan. If a session has been idle long enough for its prompt cache to expire, a note above the input line says that the next request re-reads the whole context and uses more.{{/warn}}
 
 <p>After sending, Ezer watches the conversation. It shows <em>Delivered</em> when the request arrives, or asks you to check the terminal if it could not confirm delivery within 15 seconds. Unsent text is kept per session, so it is still there when you come back.</p>
+
+<ul>
+  <li>Press <kbd>↑</kbd> in the empty input line to bring back an earlier request.</li>
+  <li>For long text, press <kbd>Ctrl</kbd> + <kbd>E</kbd> or the button at the top right of the input line to make it taller.</li>
+  <li>In a session inside Ezer, type <code>/</code> to open the command list above the input line. Choose with <kbd>↑</kbd> <kbd>↓</kbd>, run with <kbd>Enter</kbd>, or insert with <kbd>Tab</kbd>.</li>
+</ul>
 
 <h3 id="answer">Answer a question</h3>
 
@@ -69,6 +98,7 @@
 <ul>
   <li><strong>The text starts with <code>/</code> or <code>!</code></strong> in a session that runs in an outside terminal. Type it in that terminal. Sessions inside Ezer accept both.</li>
   <li><strong>The session does not run in a terminal on this PC</strong>, such as a background task.</li>
+  <li><strong>A command screen such as <code>/usage</code> is open in an outside terminal.</strong> Close it first.</li>
   <li><strong>The session is still starting.</strong></li>
   <li><strong>The text is longer than 20,000 characters.</strong></li>
 </ul>
@@ -77,7 +107,9 @@
 
 <h3 id="queue-stop">Queue or stop</h3>
 
-<p>While a session works, you can still write the next request and press <kbd>Enter</kbd> or <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to send it. Claude Code queues it and handles it after the next step or when the work is done.</p>
+<p>While a session works, you can still write the next request and press <kbd>Enter</kbd> or <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to send it. Claude Code queues it and handles it after the next step or when the work is done. Queued requests appear faintly at the end of the conversation.</p>
+
+<p>To take one back, press <strong>Cancel</strong> beside it. The work goes on and only that request is removed. Requests that start with <code>/</code> or <code>!</code>, and queues with pasted pictures, cannot be cancelled.</p>
 
 {{shot:g-queue|The input line of a working session with the hint to press Ctrl+Enter to send the next request, the add request and attach buttons, the model name and the stop button.|Send the next request or stop the work while a session is busy.}}
 
@@ -87,7 +119,7 @@
 
 <p>The <strong>Add a request</strong> button (the list icon beside the input line) adds more request fields, up to 8. With two or more, Ezer merges them into one message in the style you choose (<strong>Connected sentence</strong>, <strong>Numbered list</strong>, or a bullet, square or dash list) and shows <em>This is what will be sent</em> first. What you asked stays the same; only the joining words and punctuation are adjusted. You can edit those words in <strong>Settings → Requests</strong>.</p>
 
-<p>To attach pictures, press the paperclip, drag them in or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd>: PNG, JPG, GIF or WebP, up to 5 pictures of 20 MB each, sent along as file paths. Video is not attached. Attached pictures show as small previews: click one to see it larger, or press the <strong>×</strong> in its corner to remove it.</p>
+<p>To attach pictures, press the paperclip, drop them anywhere on the session screen or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd>: PNG, JPG, GIF or WebP, up to 5 pictures of 20 MB each, sent along as file paths. Video is not attached. Attached pictures show as small previews: hover over one to see it larger, or press the <strong>×</strong> in its corner to remove it. After sending, they stay as thumbnails above that request. Choose how they appear in <strong>Settings → Display → Attached images in conversations</strong>.</p>
 
 {{shot:g-draft|Three request fields, previews of two attached pictures (a payment screen and an error screen), the style buttons Connected sentence, Numbered list, Bullet list, Square list and Dash list, and a This is what will be sent box with the merged text and picture paths.|Three requests and two pictures merged into one message. The small images left of the style buttons are the attached pictures.}}
 
@@ -103,17 +135,23 @@
 
 <ul>
   <li><strong>Clear</strong> runs <code>/clear</code> and follows the session into its new, empty conversation. You can reopen the old one from <a href="create.html#history">Session history</a>.</li>
-  <li><strong>End</strong> runs <code>/exit</code>. Press it twice (<em>Click again to end</em>). Ezer never kills the process.</li>
+  <li><strong>End</strong> runs <code>/exit</code> in a terminal session. Press it twice (<em>Click again to end</em>). Ezer never kills the process. Sessions inside Ezer have <strong>End session</strong> instead, which asks you to confirm.</li>
   <li>The <strong>model name</strong>, to the left of the send button, sets the model (<code>/model</code>) and the thinking level (<code>/effort</code>), from the next request on.</li>
 </ul>
 
-{{warn}}A new model starts a new prompt cache, so the next request reads the whole context again and uses more tokens. Ezer says so before you choose. The choice is also saved as Claude Code's default for new sessions, except effort <em>max</em>, which applies to this session only.{{/warn}}
+<p>The model panel has the model, its version and the effort, from Low to Max. Click outside it, or the model name again, to apply everything at once; press <kbd>Esc</kbd> to close it without changes. If you always want the newest version, turn on <strong>Settings → Requests → Use only the latest model versions</strong> to hide the version list.</p>
+
+{{warn}}A new model starts a new prompt cache, so the next request reads the whole context again and uses more tokens. Ezer says so before you choose. The choice is also saved as Claude Code's default for new sessions, except effort <em>Max</em>, which applies to this session only.{{/warn}}
 
 <p>To close the IDE's terminal tab when a session ends, turn on <strong>Settings → IDE → Close the IDE terminal when a session ends</strong> (off by default).</p>
 
+<h3 id="end-several">End several sessions</h3>
+
+<p>Press <strong>End several sessions</strong> above the cards to pick sessions and end them together. <strong>Select idle and dormant</strong> picks only resting sessions, and <kbd>Shift</kbd> + click picks a range. Ezer asks once before it ends them, and shows the reason for any that cannot be ended now. The conversations are kept, and you can reopen them from <a href="create.html#history">Session history</a>.</p>
+
 <h2 id="menu">Session menu</h2>
 
-<p>The <strong>⋯</strong> button on a card, and a right-click on a session in the sidebar, open one menu: new session in this folder, fork into a new session, clear, model and effort, end, and open the folder. It follows the same rules as the buttons above. An item that is not possible right now is greyed out, with the reason beneath it.</p>
+<p>The <strong>⋯</strong> button on a card, and a right-click on a session in the sidebar, open one menu: new session in this folder, fork into a new session, clear, model and effort, end, end several sessions, and open the folder. It follows the same rules as the buttons above. An item that is not possible right now is greyed out, with the reason beneath it.</p>
 
 <h2 id="terminal">Go to terminal</h2>
 

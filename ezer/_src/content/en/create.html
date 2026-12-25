@@ -4,7 +4,7 @@
 
 <h2 id="new">Start a new session</h2>
 
-<p>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>, or the <strong>+</strong> next to <strong>Sessions</strong>. In the <strong>New session</strong> window:</p>
+<p>Press <kbd>Ctrl</kbd> + <kbd>N</kbd>, or <strong>+ New</strong> next to <strong>Sessions</strong>. In the <strong>New session</strong> window:</p>
 
 <ol class="steps">
   <li>Choose the <strong>Working folder</strong>: type a path, drop a folder on the field, or press <strong>Browse…</strong>.</li>
@@ -18,7 +18,7 @@
 
 <h3 id="where">Where it runs</h3>
 
-<p>New, resumed and forked sessions always open inside Ezer, on a <strong>Conversation</strong> tab. The terminal screen appears only when you must choose something there, such as a folder trust question, a sign-in, a permission question, a menu or a crash, and disappears once you have chosen. A <strong>Terminal</strong> tab shows the full screen.</p>
+<p>New, resumed and forked sessions always open inside Ezer, on a <strong>Conversation</strong> tab. You <a href="session.html#answer">answer folder trust and permission questions in Ezer</a>. The CLI screen appears below the conversation only for a sign-in, a selection menu such as <code>/model</code>, or an error exit, and goes away afterwards. The <strong>Terminal</strong> tab shows the full screen.</p>
 
 <p><strong>Start in background</strong> runs <code>claude --bg</code>: the session works without a terminal and appears as <em>Background</em>. Ezer does not stop or end background sessions.</p>
 
@@ -44,24 +44,28 @@
 <p>Sessions in an IDE or outside terminal keep running after you quit Ezer. Sessions inside Ezer follow two settings in <strong>Settings → Requests</strong>:</p>
 
 <ul>
-  <li id="keeper"><strong>Keep sessions running after quitting</strong> (on by default). Work in progress continues after you exit from the tray, and the sessions come back when you start Ezer again.</li>
+  <li id="keeper"><strong>Keep sessions running when the app is gone</strong> (on by default). Work in progress continues after you exit from the tray, or if Ezer stops unexpectedly, and the sessions come back as they were when you start Ezer again.</li>
   <li id="reopen"><strong>Reopen in-app sessions</strong> (on by default). If a session has ended, Ezer reopens its conversation the next time. Work that was in progress does not continue.</li>
 </ul>
 
+<p>To end the sessions too, choose <strong>End all sessions and exit</strong> in the tray menu. Sessions ended this way do not reopen by themselves.</p>
+
 {{limit}}When Windows shuts down or restarts, sessions end and are reopened the next time you start Ezer.{{/limit}}
 
-<h2 id="palette">Command palette</h2>
+<h2 id="palette">Command list</h2>
 
-<p>In a session inside Ezer, <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> opens a searchable list of Claude Code's commands plus your own commands and skills. <kbd>Enter</kbd> runs one; <kbd>Tab</kbd> inserts it so you can add arguments.</p>
+<p>In a session inside Ezer, the <strong>Commands</strong> button or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> opens a searchable list of Claude Code's commands plus your own commands and skills. <kbd>Enter</kbd> runs one; <kbd>Tab</kbd> inserts it so you can add arguments. Typing <code>/</code> in the input line opens the same list.</p>
 
 <h2 id="map">Session map</h2>
 
-<p>Open <strong>Session map</strong> or press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>. It shows projects, sessions, sub-agents and background tasks as a tree, with the same colors as everywhere else. A box that needs you is outlined in purple.</p>
+<p>Open <strong>Session map</strong> or press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>. Each path (working folder) has its own frame, with its sessions, sub-agents and background tasks linked inside. Colors match the other screens. A box that needs you is outlined in purple.</p>
 
-{{shot:g-map|The session map with three project boxes, their sessions, sub-agents and tasks, and a toolbar of counts.|The session map with sample data.}}
+{{shot:g-map|The session map with three path frames, their sessions, sub-agents and tasks, and a toolbar of counts.|The session map with sample data.}}
 
 <ul>
-  <li>The bar at the top counts what is on the map and works as a filter.</li>
+  <li><strong>All paths | By path</strong> shows everything or one path at a time. <kbd>V</kbd> switches between them, and <kbd>[</kbd> <kbd>]</kbd> moves between paths.</li>
+  <li>The bar at the top counts sessions, running items, items waiting for you and more, and works as a filter. Finished items are hidden until you press <strong>Done</strong>.</li>
+  <li>Dormant sessions appear when you turn on <strong>Show dormant</strong>.</li>
   <li>Double-click a box, or press <kbd>Enter</kbd>, to open the session. Right-click for the actions that fit that box.</li>
   <li>Wheel to zoom, drag to pan, <kbd>Shift</kbd> + <kbd>1</kbd> to fit everything, <kbd>Ctrl</kbd> + <kbd>F</kbd> to find. Press <kbd>?</kbd> on the map for all shortcuts.</li>
 </ul>
@@ -78,11 +82,12 @@
 
 <h2 id="history">Session history</h2>
 
-<p>After a restart your terminal tabs are gone, but the sessions are not. <strong>Session history</strong> lists the sessions you used, <strong>by date</strong> or <strong>by folder path</strong>. Tick the ones you want and press the open button at the bottom: Ezer resumes each with <code>claude --resume</code> inside Ezer. One session opens as a conversation; several open in the session list.</p>
+<p>After a restart your terminal tabs are gone, but the sessions are not. <strong>Session history</strong> lists the sessions you used, <strong>by date</strong> or <strong>by folder path</strong>. Tick the ones you want and press the open button at the bottom: each one resumes inside Ezer with <code>claude --resume</code>. One session opens as a conversation; several open in the session list.</p>
 
 {{shot:g-history|The Session history screen sorted by date, with checkboxes, a search box, Expand all and Collapse all, and the open button at the bottom.|Session history, sorted by date.}}
 
 <ul>
+  <li>If sessions were open in your IDE's terminal when it closed, <strong>Select the N left open</strong> picks them all.</li>
   <li>Search with <kbd>Ctrl</kbd> + <kbd>F</kbd>. A session stays in the list only if every word you typed appears in its title, folder or first request.</li>
   <li>A session that is running now cannot be selected, since resuming it again would split the conversation.</li>
   <li>Opening 9 or more sessions at once needs a second click.</li>

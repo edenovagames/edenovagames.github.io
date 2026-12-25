@@ -7,31 +7,47 @@
 {{table:cmp}}
 <thead><tr><th>Tab</th><th>What it holds</th></tr></thead>
 <tbody>
-<tr><td><strong>Display</strong></td><td>Language, theme (<em>Match Windows</em>, <em>Light</em>, <em>Dark</em>), theme preset, text size, and when a session counts as dormant.</td></tr>
+<tr><td><strong>Display</strong></td><td>Language, theme (<em>Match Windows</em>, <em>Light</em>, <em>Dark</em>), theme preset, text size, scroll sensitivity, color-blind friendly colors, status bar, simple session view, session list grouping, attached images, and when a session becomes dormant.</td></tr>
 <tr><td><strong>Alerts</strong></td><td>Which notifications you get, the notification sound and quiet hours.</td></tr>
-<tr><td><strong>Usage &amp; cache</strong></td><td>Automatic refresh of the weekly number and the <a href="time.html#keepalive">cache keep-alive</a>.</td></tr>
-<tr><td><strong>Requests</strong></td><td>Sending requests from the app, <a href="create.html#keep">reopening and keeping in-app sessions</a>, default model and effort, how several requests are merged, and the handoff text.</td></tr>
-<tr><td><strong>IDE</strong></td><td>Choosing, installing and updating an IDE.</td></tr>
+<tr><td><strong>Usage &amp; cache</strong></td><td>Which agents and limits to show, automatic refresh, and the <a href="time.html#keepalive">cache keep-alive</a>.</td></tr>
+<tr><td><strong>Requests</strong></td><td>Sending requests from the app, <a href="create.html#keep">reopening and keeping in-app sessions</a>, default model and effort for new sessions, using only the latest model versions, how several requests are merged, and the handoff text.</td></tr>
+<tr><td><strong>IDE</strong></td><td>Choosing, installing and updating an IDE, and what opens each kind of file.</td></tr>
 <tr><td><strong>Data folder</strong></td><td>Where Ezer reads Claude Code's files. See <a href="start.html#data-folder">Data folder</a>.</td></tr>
 <tr><td><strong>About</strong></td><td>Version, contact, privacy policy, terms and open-source licenses.</td></tr>
 </tbody>
 {{/table}}
 
+<p><kbd>Ctrl</kbd> + <kbd>,</kbd> also opens Settings. Press <kbd>Esc</kbd> to return to the screen you came from.</p>
+
 {{shot:g-settings-general|The Display page of Settings with language, text size, theme, theme preset, color-blind friendly colors, the status bar and the dormant setting.|Settings → Display.|mid}}
 
 <h3 id="alerts">Alerts</h3>
 
-<p>Each alert is <em>On</em> or <em>Off</em>: a session needs your answer, a session seems stuck, weekly usage passes 80% and 90%, and an idle session's cache is about to expire (off by default). <strong>Notification sound</strong> plays a soft water-drop sound with each pop-up, and <strong>Preview</strong> lets you hear it. <strong>Quiet hours</strong> skip notifications between two times, even across midnight. Switch every pop-up off with <strong>Show notifications</strong> in the tray menu.</p>
+<p>Each alert has a switch. These are the defaults:</p>
+
+{{table:cmp}}
+<thead><tr><th>Alert</th><th>Default</th></tr></thead>
+<tbody>
+<tr><td><strong>A session needs my answer</strong></td><td>On</td></tr>
+<tr><td><strong>Weekly usage runs high</strong> (80% and 90%)</td><td>On</td></tr>
+<tr><td><strong>A session seems stuck</strong> (nothing new for over 10 minutes)</td><td>Off</td></tr>
+<tr><td><strong>A prompt cache is about to expire</strong> (idle sessions with a large context only)</td><td>Off</td></tr>
+</tbody>
+{{/table}}
+
+<p><strong>Notification sound</strong> offers ten sounds: Water drop, Brook, Jelly, Marimba, Music box, Robot, 8-bit, Neon, Terminal and Tap. Choosing one plays it. With every sound, finished work rises and a session that needs you calls twice. <strong>Quiet hours</strong> skip notifications between two times, even across midnight. Switch every pop-up off with <strong>Show notifications</strong> in the tray menu.</p>
 
 <h2 id="ide">IDE</h2>
 
-<p>Choose the IDE you use in <strong>Settings → IDE</strong>. Ezer then opens files in it when you <kbd>Ctrl</kbd> + click a file name in a conversation, and can close its terminal tab when a session ends. If you never chose one, Ezer uses the one that is running.</p>
+<p>Choose the IDE you use in <strong>Settings → IDE</strong>. Ezer then opens code and text files in it when you <kbd>Ctrl</kbd> + click a file name in a conversation. If you never chose one, Ezer uses the one that is running, or else one that is installed.</p>
 
 {{shot:g-settings-ide|The IDE page of Settings with a list of what opens each kind of file and cards for Rider, Visual Studio and VS Code, each showing its installed version and buttons to use, install or update it.|Settings → IDE.|mid}}
 
 <ul>
   <li><strong>Use this IDE</strong> selects it. The card shows the installed and the latest version.</li>
   <li><strong>Install</strong> and <strong>Update</strong> hand the job to Windows Package Manager (winget), which downloads the publisher's installer and checks its hash. Press twice to start.</li>
+  <li><strong>What opens each kind of file</strong> sets where web pages, documents, pictures, audio and video, 3D files and others open. The defaults are in <a href="session.html#open-files">Open files and addresses</a>.</li>
+  <li><strong>Close the IDE terminal when a session ends</strong> also closes that terminal tab after you end a session (off by default).</li>
 </ul>
 
 {{limit}}Visual Studio does not jump to a line number when it opens a file.{{/limit}}
@@ -40,9 +56,19 @@
 
 <p>Choose <strong>Match Windows</strong>, <strong>Light</strong> or <strong>Dark</strong>, and set the text size to 100%, 115% or 130%. <kbd>Ctrl</kbd> + <kbd>+</kbd>, <kbd>Ctrl</kbd> + <kbd>−</kbd>, <kbd>Ctrl</kbd> + <kbd>0</kbd> and <kbd>Ctrl</kbd> + wheel change it quickly.</p>
 
-<p>A <strong>theme preset</strong> changes colors, font, shapes and background art together, and adds a small mascot to the top of the main window. State colors follow the preset, so always read the state word. Hangar, Cyber and Hacker are dark; while one is active, the Light and Dark choice is locked and your own choice is remembered.</p>
+<p>A <strong>theme preset</strong> changes colors, fonts and shapes together. There are ten, including Default, of two kinds:</p>
+
+<ul>
+  <li><strong>Flat, Mono and Ripple</strong> drop the decoration for easier reading. Flat and Ripple follow your Light or Dark choice. Mono is always dark and uses color only where it means something, such as a state.</li>
+  <li><strong>Jelly, Acorn, Hangar, Quest, Cyber and Hacker</strong> have background art and a small mascot at the top of the main window, and recolor the states to match. Always read the state word.</li>
+</ul>
+
+<p>Every preset except Flat and Ripple sets light or dark itself. While one is on, the Light and Dark choice is locked and your own choice is remembered.</p>
 
 <div class="preset-grid">
+{{shot:preset-flat|The Flat preset: plain cards and buttons without shadows or gloss, in the light theme.|Flat|preset}}
+{{shot:preset-mono|The Mono preset: black and gray, with color only for states.|Mono|preset}}
+{{shot:preset-ripple|The Ripple preset: rounded tiles filled with water show the state, in the light theme.|Ripple|preset}}
 {{shot:preset-malang|The Jelly preset: soft pink cards and a jelly mascot.|Jelly|preset}}
 {{shot:preset-acorn|The Acorn preset: a hand-drawn picture-book look with an acorn mascot.|Acorn|preset}}
 {{shot:preset-hangar|The Hangar preset: a dark maintenance-bay look with a robot mascot.|Hangar|preset}}
@@ -56,22 +82,35 @@
 {{table:cmp}}
 <thead><tr><th>Keys</th><th>Action</th></tr></thead>
 <tbody>
+<tr><td><kbd>F1</kbd></td><td>Shortcut list</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td><a href="screens.html#find">Go to</a></td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>J</kbd></td><td>Next session that needs you</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>1</kbd>–<kbd>9</kbd></td><td>Sessions 1 to 9 in the list</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Tab</kbd> / <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>Next / previous session</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>Fold or unfold the sidebar</td></tr>
-<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd></td><td>New session</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>N</kbd></td><td>New session</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd></td><td>Session map</td></tr>
-<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd></td><td>Command palette (sessions inside Ezer)</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>,</kbd></td><td>Settings</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd></td><td>Command list (sessions inside Ezer)</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>−</kbd> / <kbd>0</kbd></td><td>Text size</td></tr>
 <tr><td><kbd>Enter</kbd> / <kbd>Shift</kbd> + <kbd>Enter</kbd></td><td>Send / new line</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td><td>Send (queued while a session works)</td></tr>
-<tr><td><kbd>Shift</kbd> + <kbd>Esc</kbd></td><td>Stop the work</td></tr>
-<tr><td><kbd>→</kbd></td><td>Fill in the suggested next request</td></tr>
-<tr><td><kbd>Ctrl</kbd> + click</td><td>Open a file in your IDE or an address in your browser</td></tr>
+<tr><td><kbd>Shift</kbd> + <kbd>Esc</kbd></td><td>Stop the work, or cancel a question</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>E</kbd></td><td>Make the input line taller, or restore it</td></tr>
+<tr><td><kbd>↑</kbd></td><td>Bring back an earlier request (empty input line)</td></tr>
+<tr><td><kbd>→</kbd></td><td>Fill in the suggested next request (empty input line)</td></tr>
+<tr><td><kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td><td>Previous / next request</td></tr>
+<tr><td><kbd>End</kbd></td><td>Latest line of the conversation</td></tr>
+<tr><td><kbd>Ctrl</kbd> + click</td><td>Open a file in the place that suits it, or an address in your browser</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + click</td><td>Choose the program that opens a file</td></tr>
 <tr><td><kbd>Ctrl</kbd> + right-click</td><td><a href="session.html#open-files">Open the parent folder</a> of a file or folder path</td></tr>
 <tr><td><kbd>Esc</kbd></td><td>Close a panel or go back</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>Search in Session history and on the map</td></tr>
 </tbody>
 {{/table}}
 
+<p>While you type in the <strong>Terminal</strong> tab, keys go to Claude Code. <kbd>Ctrl</kbd> + <kbd>Shift</kbd> with <kbd>K</kbd> (Go to), <kbd>N</kbd> (new session), <kbd>P</kbd> (command list) or <kbd>M</kbd> (session map), and <kbd>Ctrl</kbd> + <kbd>Tab</kbd>, still work there.</p>
+
 <h2 id="tray-menu">Tray menu</h2>
 
-<p>The tray icon's menu has <strong>Open</strong>, <strong>Open in mini mode</strong>, <strong>Show notifications</strong>, <strong>Test notification</strong> and <strong>Exit</strong>.</p>
+<p>The tray icon's menu has <strong>Open</strong>, <strong>Open in mini mode</strong>, <strong>Show notifications</strong>, <strong>Test notification</strong>, <strong>End all sessions and exit</strong> and <strong>Exit</strong>. <a href="create.html#keep">When you quit Ezer</a> explains the difference between the two exits.</p>

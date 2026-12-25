@@ -7,31 +7,47 @@
 {{table:cmp}}
 <thead><tr><th>탭</th><th>내용</th></tr></thead>
 <tbody>
-<tr><td><strong>화면</strong></td><td>언어, 화면 테마(<em>Windows 설정 따르기</em>, <em>라이트</em>, <em>다크</em>), 테마 프리셋, 글자 크기, 유휴로 넘어가는 기준.</td></tr>
+<tr><td><strong>화면</strong></td><td>언어, 화면 테마(<em>Windows 설정 따르기</em>, <em>라이트</em>, <em>다크</em>), 테마 프리셋, 글자 크기, 스크롤 감도, 색맹용 색, 하단 상태 줄, 세션 화면 간단히 보기, 세션 목록 묶기, 대화의 첨부 이미지, 유휴로 넘어가는 기준.</td></tr>
 <tr><td><strong>알림</strong></td><td>받을 알림, 알림 효과음, 방해 금지 시간.</td></tr>
-<tr><td><strong>사용량·캐시</strong></td><td>주간 숫자 자동 갱신과 <a href="time.html#keepalive">캐시 자동 유지</a>.</td></tr>
-<tr><td><strong>요청 보내기</strong></td><td>앱에서 요청 보내기, <a href="create.html#keep">앱 안 세션 다시 열기와 계속 돌리기</a>, 기본 모델·생각 정도, 여러 요청을 합치는 방식, 인수인계 글.</td></tr>
-<tr><td><strong>IDE</strong></td><td>IDE 고르기, 설치, 업데이트.</td></tr>
+<tr><td><strong>사용량·캐시</strong></td><td>보일 에이전트와 한도, 자동 갱신, <a href="time.html#keepalive">캐시 자동 유지</a>.</td></tr>
+<tr><td><strong>요청 보내기</strong></td><td>앱에서 요청 보내기, <a href="create.html#keep">앱 안 세션 다시 열기와 계속 돌리기</a>, 새 세션의 기본 모델·생각 정도, 모델은 최신 버전만 사용, 여러 요청을 합치는 방식, 인수인계 글.</td></tr>
+<tr><td><strong>IDE</strong></td><td>IDE 고르기, 설치, 업데이트. 파일 종류별로 여는 곳.</td></tr>
 <tr><td><strong>데이터 경로</strong></td><td>Ezer가 Claude Code의 파일을 읽는 곳. <a href="start.html#data-folder">데이터 경로</a> 참고.</td></tr>
 <tr><td><strong>정보</strong></td><td>버전, 문의, 개인정보 처리방침, 이용약관, 오픈소스 라이선스.</td></tr>
 </tbody>
 {{/table}}
 
+<p>설정은 <kbd>Ctrl</kbd> + <kbd>,</kbd>로도 엽니다. <kbd>Esc</kbd>를 누르면 설정을 열기 전에 보던 화면으로 돌아갑니다.</p>
+
 {{shot:g-settings-general|언어, 글자 크기, 화면 테마, 테마 프리셋, 색맹용 색, 하단 상태 줄, 유휴 기준이 있는 설정의 화면 탭.|설정 → 화면.|mid}}
 
 <h3 id="alerts">알림</h3>
 
-<p>알림마다 <em>켜기</em>나 <em>끄기</em>를 고릅니다. 세션이 내 답을 기다릴 때, 세션이 멈춘 듯할 때, 주간 사용량이 80%와 90%를 넘을 때, 대기 중인 세션의 캐시가 곧 만료될 때(기본값은 꺼짐)입니다. <strong>알림 효과음</strong>은 알림창이 뜰 때 맑은 물방울 소리를 내며, <strong>들어 보기</strong>로 미리 들을 수 있습니다. <strong>방해 금지 시간</strong>은 두 시각 사이의 알림을 건너뜁니다. 자정을 넘겨도 됩니다. 모든 알림창은 트레이 메뉴의 <strong>알림 받기</strong>로 끕니다.</p>
+<p>알림마다 스위치로 켜고 끕니다. 기본값은 다음과 같습니다.</p>
+
+{{table:cmp}}
+<thead><tr><th>알림</th><th>기본값</th></tr></thead>
+<tbody>
+<tr><td><strong>내 응답이 필요할 때</strong></td><td>켜짐</td></tr>
+<tr><td><strong>주간 사용량이 많을 때</strong>(80%와 90%)</td><td>켜짐</td></tr>
+<tr><td><strong>오래 멈춘 것 같을 때</strong>(10분 넘게 새 기록 없음)</td><td>꺼짐</td></tr>
+<tr><td><strong>프롬프트 캐시가 곧 식을 때</strong>(컨텍스트가 큰, 쉬는 세션만)</td><td>꺼짐</td></tr>
+</tbody>
+{{/table}}
+
+<p><strong>알림 효과음</strong>은 물방울, 여울, 젤리, 나무 건반, 오르골, 로봇, 8비트, 네온, 터미널, 톡의 열 가지이며, 고르면 바로 들려줍니다. 어느 소리든 작업이 끝나면 올라가고, 응답이 필요하면 두 번 울립니다. <strong>방해 금지 시간</strong>은 두 시각 사이의 알림을 건너뜁니다. 자정을 넘겨도 됩니다. 모든 알림창은 트레이 메뉴의 <strong>알림 받기</strong>로 끕니다.</p>
 
 <h2 id="ide">IDE</h2>
 
-<p><strong>설정 → IDE</strong>에서 쓰는 IDE를 고릅니다. 고른 IDE는 대화에서 파일 이름을 <kbd>Ctrl</kbd> + 클릭할 때 파일을 여는 데 쓰이고, 세션이 끝날 때 그 IDE의 터미널 탭을 닫는 데도 쓰입니다. 고르지 않았다면 실행 중인 IDE를 씁니다.</p>
+<p><strong>설정 → IDE</strong>에서 쓰는 IDE를 고릅니다. 고른 IDE는 대화에서 코드나 글 파일 이름을 <kbd>Ctrl</kbd> + 클릭할 때 파일을 여는 데 쓰입니다. 고르지 않았다면 실행 중인 IDE를, 없으면 설치된 IDE를 씁니다.</p>
 
 {{shot:g-settings-ide|파일 종류별로 여는 곳을 정하는 목록과 Rider, Visual Studio, VS Code 카드가 있는 설정의 IDE 탭. 카드마다 설치된 버전과 사용·설치·업데이트 단추가 보입니다.|설정 → IDE.|mid}}
 
 <ul>
   <li><strong>이 IDE 사용</strong>으로 고릅니다. 카드에 설치된 버전과 최신 버전이 보입니다.</li>
   <li><strong>IDE 설치</strong>와 업데이트는 Windows 패키지 관리자(winget)에 맡깁니다. winget은 배포사의 설치 파일을 내려받아 해시를 확인합니다. 시작하려면 두 번 누릅니다.</li>
+  <li><strong>파일 종류별로 여는 곳</strong>에서 웹, 문서, 사진, 소리·영상, 3D·디자인 파일 등을 무엇으로 열지 정합니다. 기본 동작은 <a href="session.html#open-files">파일과 주소 열기</a>에 있습니다.</li>
+  <li><strong>세션을 끝낼 때 IDE 터미널도 닫기</strong>를 켜면 대화 종료 뒤 그 터미널 탭도 닫습니다(기본값은 꺼짐).</li>
 </ul>
 
 {{limit}}Visual Studio는 파일을 열 때 줄 번호로 이동하지 않습니다.{{/limit}}
@@ -40,9 +56,19 @@
 
 <p><strong>Windows 설정 따르기</strong>, <strong>라이트</strong>, <strong>다크</strong> 중에 고르고 글자 크기를 100%, 115%, 130% 중에 고릅니다. <kbd>Ctrl</kbd> + <kbd>+</kbd>, <kbd>Ctrl</kbd> + <kbd>−</kbd>, <kbd>Ctrl</kbd> + <kbd>0</kbd>, <kbd>Ctrl</kbd> + 휠로도 바꿉니다.</p>
 
-<p><strong>테마 프리셋</strong>은 색, 글꼴, 모양, 배경 그림을 한꺼번에 바꾸고 주 창 위쪽에 작은 마스코트를 더합니다. 상태 색도 프리셋을 따르므로 늘 상태 이름을 읽어 확인합니다. 격납고, 사이버, 해커는 어두운 테마여서, 이 프리셋을 쓰는 동안은 라이트·다크 선택이 잠기고 내가 고른 값은 기억됩니다.</p>
+<p><strong>테마 프리셋</strong>은 색, 글꼴, 모양을 한꺼번에 바꿉니다. 기본을 포함해 열 가지이며 성격이 둘로 나뉩니다.</p>
+
+<ul>
+  <li><strong>플랫, 모노, 여울</strong>은 읽기 편하도록 장식을 덜어 냈습니다. 플랫과 여울은 라이트·다크 선택을 따르고, 모노는 늘 어둡고 상태처럼 뜻이 있는 것에만 색을 씁니다.</li>
+  <li><strong>말랑, 도토리, 격납고, 모험, 사이버, 해커</strong>는 배경 그림과 주 창 위쪽의 작은 마스코트가 있고, 상태 색도 프리셋에 맞게 달라집니다. 늘 상태 이름을 읽어 확인합니다.</li>
+</ul>
+
+<p>플랫과 여울을 뺀 프리셋은 밝기를 스스로 정합니다. 그동안 라이트·다크 선택은 잠기고, 내가 고른 값은 기억됩니다.</p>
 
 <div class="preset-grid">
+{{shot:preset-flat|그림자와 광택 없이 평평한 카드와 단추의 플랫 프리셋. 라이트 테마.|플랫|preset}}
+{{shot:preset-mono|검정과 회색 바탕에 상태만 색으로 보이는 모노 프리셋.|모노|preset}}
+{{shot:preset-ripple|물이 담긴 둥근 타일로 상태를 보이는 여울 프리셋. 라이트 테마.|여울|preset}}
 {{shot:preset-malang|분홍빛 카드와 젤리 마스코트의 말랑 프리셋.|말랑|preset}}
 {{shot:preset-acorn|손으로 그린 그림책 느낌에 도토리 마스코트가 있는 도토리 프리셋.|도토리|preset}}
 {{shot:preset-hangar|로봇 마스코트가 있는 어두운 정비 격납고 느낌의 격납고 프리셋.|격납고|preset}}
@@ -56,22 +82,35 @@
 {{table:cmp}}
 <thead><tr><th>키</th><th>동작</th></tr></thead>
 <tbody>
+<tr><td><kbd>F1</kbd></td><td>단축키 안내</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td><a href="screens.html#find">빠른 이동</a></td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>J</kbd></td><td>내 차례인 다음 세션</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>1</kbd>~<kbd>9</kbd></td><td>목록의 1~9번째 세션</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Tab</kbd> / <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>다음 / 이전 세션</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>사이드바 접기·펴기</td></tr>
-<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd></td><td>새 세션</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>N</kbd></td><td>새 세션</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd></td><td>세션 지도</td></tr>
-<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd></td><td>명령 팔레트(Ezer 안의 세션)</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>,</kbd></td><td>설정</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd></td><td>명령 목록(Ezer 안의 세션)</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>−</kbd> / <kbd>0</kbd></td><td>글자 크기</td></tr>
 <tr><td><kbd>Enter</kbd> / <kbd>Shift</kbd> + <kbd>Enter</kbd></td><td>보내기 / 줄 바꿈</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td><td>보내기(작업 중이면 대기열에 들어감)</td></tr>
-<tr><td><kbd>Shift</kbd> + <kbd>Esc</kbd></td><td>작업 중단</td></tr>
-<tr><td><kbd>→</kbd></td><td>제안된 다음 요청 채우기</td></tr>
-<tr><td><kbd>Ctrl</kbd> + 클릭</td><td>파일은 IDE에서, 주소는 브라우저에서 열기</td></tr>
+<tr><td><kbd>Shift</kbd> + <kbd>Esc</kbd></td><td>작업 중단, 질문 취소</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>E</kbd></td><td>입력줄 크게·원래대로</td></tr>
+<tr><td><kbd>↑</kbd></td><td>빈 입력줄에서 전에 보낸 요청 불러오기</td></tr>
+<tr><td><kbd>→</kbd></td><td>빈 입력줄에서 제안된 다음 요청 채우기</td></tr>
+<tr><td><kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td><td>이전 / 다음 요청으로</td></tr>
+<tr><td><kbd>End</kbd></td><td>최신 대화로</td></tr>
+<tr><td><kbd>Ctrl</kbd> + 클릭</td><td>파일은 종류에 맞는 곳에서, 주소는 브라우저에서 열기</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + 클릭</td><td>파일을 열 프로그램 고르기</td></tr>
 <tr><td><kbd>Ctrl</kbd> + 오른쪽 클릭</td><td>파일·폴더 경로의 <a href="session.html#open-files">상위 폴더 열기</a></td></tr>
 <tr><td><kbd>Esc</kbd></td><td>패널 닫기, 뒤로 가기</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>세션 히스토리와 지도에서 검색</td></tr>
 </tbody>
 {{/table}}
 
+<p>Ezer 안의 <strong>터미널</strong> 탭에 글을 쓰는 동안에는 키가 Claude Code로 갑니다. 그때도 <kbd>Ctrl</kbd> + <kbd>Shift</kbd>와 함께 누르는 <kbd>K</kbd>(빠른 이동), <kbd>N</kbd>(새 세션), <kbd>P</kbd>(명령 목록), <kbd>M</kbd>(세션 지도)과 <kbd>Ctrl</kbd> + <kbd>Tab</kbd>은 동작합니다.</p>
+
 <h2 id="tray-menu">트레이 메뉴</h2>
 
-<p>트레이 아이콘 메뉴에는 <strong>열기</strong>, <strong>미니 모드로 열기</strong>, <strong>알림 받기</strong>, <strong>알림 시험</strong>, <strong>종료</strong>가 있습니다.</p>
+<p>트레이 아이콘 메뉴에는 <strong>열기</strong>, <strong>미니 모드로 열기</strong>, <strong>알림 받기</strong>, <strong>알림 시험</strong>, <strong>모든 세션 끝내고 종료</strong>, <strong>종료</strong>가 있습니다. 두 종료의 차이는 <a href="create.html#keep">앱을 끝낼 때</a>에 있습니다.</p>

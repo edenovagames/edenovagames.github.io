@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../../assets/ezer.css?v=6">
+  <link rel="stylesheet" href="../../assets/ezer.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -71,23 +71,23 @@
 
 <h2 id="install">설치<a class="anchor" href="#install" aria-label="이 절로 연결되는 링크">#</a></h2>
 
-<p>Ezer는 설치 파일과 휴대용 zip 두 가지입니다. 설치 파일은 사용자 폴더에 설치하므로 관리자 권한이 필요 없습니다. 새 설치 파일을 실행하면 설정을 유지한 채 그 자리에서 업데이트합니다. 휴대용 zip은 아무 폴더에서나 <code>Ezer.exe</code>로 실행합니다.</p>
+<p>Ezer는 설치 파일과 휴대용 zip 두 가지입니다. 설치 파일은 사용자 폴더에 설치하므로 관리자 권한이 필요 없고, 설치할 때 기본 언어를 고릅니다. 새 설치 파일을 실행하면 설정을 유지한 채 그 자리에서 업데이트합니다. 휴대용 zip은 아무 폴더에서나 <code>Ezer.exe</code>로 실행하며, 처음 언어는 Windows 언어를 따릅니다.</p>
 
 <h2 id="first-run">첫 실행<a class="anchor" href="#first-run" aria-label="이 절로 연결되는 링크">#</a></h2>
 
 <ol class="steps">
   <li>시작 메뉴에서 Ezer를 실행합니다.</li>
-  <li>주 창에 찾은 세션이 나열됩니다. 실행 중인 세션이 없으면 <em>실행 중인 세션이 없습니다</em>라고 표시됩니다.</li>
+  <li>주 창에 찾은 세션이 나열됩니다. 실행 중인 세션이 없으면 <em>실행 중인 Claude Code 세션이 없습니다</em>라고 표시됩니다.</li>
   <li>아무 터미널에서 Claude Code를 시작합니다. 몇 초 안에 카드가 나타납니다.</li>
 </ol>
 
 <figure class="shot "><a href="../../assets/img/g-sessions-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-sessions-ko.webp" srcset="../../assets/img/g-sessions-ko-800.webp 800w, ../../assets/img/g-sessions-ko-1600.webp 1600w, ../../assets/img/g-sessions-ko-3200.webp 3200w, ../../assets/img/g-sessions-ko.webp 4720w" sizes="(min-width:1100px) 820px, 94vw" width="4720" height="3680" alt="응답이 필요한 세션 배너와 세션 카드 네 장이 보이는 Ezer 주 창." loading="lazy" decoding="async"></a><figcaption>주 창. 이 가이드의 화면은 예시 데이터입니다.</figcaption></figure>
 
-<p>언어는 <strong>설정 → 화면</strong>에서 고릅니다.</p>
+<p>언어는 <strong>설정 → 화면</strong>에서 언제든 바꿉니다. 단축키는 <kbd>F1</kbd>을 누르면 한 화면에 나옵니다.</p>
 
 <h3 id="tray">창 닫기<a class="anchor" href="#tray" aria-label="이 절로 연결되는 링크">#</a></h3>
 
-<p>창의 <strong>X</strong>는 Ezer를 시스템 트레이로 보냅니다. Ezer는 계속 세션을 지켜보고 알림을 보여 줍니다. 트레이 아이콘을 누르거나 Ezer를 다시 실행하면 창이 돌아오며, 두 번째 창은 열리지 않습니다. 완전히 끝내려면 트레이 메뉴의 <strong>종료</strong>를 누릅니다.</p>
+<p>창의 <strong>X</strong>는 Ezer를 시스템 트레이로 보냅니다. Ezer는 계속 세션을 지켜보고 알림을 보여 줍니다. 트레이 아이콘을 누르거나 Ezer를 다시 실행하면 창이 돌아오며, 두 번째 창은 열리지 않습니다. 완전히 끝내려면 트레이 메뉴의 <strong>종료</strong>를 누릅니다. Ezer 안에서 연 세션이 그 뒤에 어떻게 되는지는 <a href="create.html#keep">앱을 끝낼 때</a>에 있습니다.</p>
 
 <h2 id="data-folder">데이터 경로<a class="anchor" href="#data-folder" aria-label="이 절로 연결되는 링크">#</a></h2>
 
@@ -111,7 +111,7 @@
 
 <h2 id="uninstall">제거<a class="anchor" href="#uninstall" aria-label="이 절로 연결되는 링크">#</a></h2>
 
-<p>Windows <strong>설정 → 앱</strong>에서 제거합니다. 다시 설치할 예정이면 <strong>설정도 함께 지우기</strong>를 선택하지 않습니다. 제거해도 Claude Code의 세션과 기록은 지워지지 않습니다.</p>
+<p>Windows <strong>설정 → 앱</strong>에서 제거합니다. 다시 설치할 예정이면 <strong>설정과 앱이 저장한 기록도 함께 지우기</strong>를 선택하지 않습니다. 제거해도 Claude Code의 세션과 기록은 지워지지 않습니다.</p>
 
     </div>
     <nav class="pager" aria-label="사용 가이드"><a class="prev" href="index.html" rel="prev"><small>이전</small>← 가이드 첫 화면</a><a class="next" href="screens.html" rel="next"><small>다음</small>화면 읽기 →</a></nav>
@@ -142,7 +142,7 @@
   </div>
   <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">맨 위로 ↑</a></div>
 </footer>
-<script src="../../assets/search-ko.js?v=3"></script>
+<script src="../../assets/search-ko.js?v=4"></script>
 <script src="../../assets/ezer.js?v=2" defer></script>
 </body>
 </html>

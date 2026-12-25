@@ -15,7 +15,8 @@
 
 <ul>
   <li><strong>Done stays on a session you read in the terminal.</strong> Ezer cannot see what you read there. Open it, press <strong>Got it</strong> or send a request.</li>
-  <li><strong>A session says Working but nothing happens.</strong> After 10 minutes without activity Ezer warns that it seems stuck. Open it and read the last line, then use <strong>Stop (Shift+Esc)</strong> or go to the terminal.</li>
+  <li><strong>A session says Working but nothing happens.</strong> Open it and read the last line, then use <strong>Stop (Shift+Esc)</strong> or go to the terminal. Turn on <strong>Settings → Alerts → A session seems stuck</strong> to be told when nothing new appears for over 10 minutes.</li>
+  <li><strong>A finished session says Checking or Running.</strong> A command it started is still running (<a href="screens.html#running">Checking and running in background</a>).</li>
   <li><strong>Something broke after a Claude Code update.</strong> Ezer reads Claude Code's file formats, which can change. Update Ezer, and if that does not help, tell us your Claude Code version.</li>
 </ul>
 
@@ -25,11 +26,12 @@
 <thead><tr><th>You see</th><th>What to do</th></tr></thead>
 <tbody>
 <tr><td>No input line and no Clear, End or Model buttons</td><td>Sending is off. Turn on <strong>Settings → Requests → Send requests from the app</strong>.</td></tr>
-<tr><td>Buttons <strong>1 2 3 Enter Esc</strong> instead of an input line</td><td>The session waits for your answer. Choose there.</td></tr>
+<tr><td>Buttons <strong>1 2 3 Enter Esc</strong></td><td>Ezer could not read a question in an outside terminal. Check it in the terminal, then choose.</td></tr>
+<tr><td>"A command screen is open in the terminal"</td><td>Close the screen, such as <code>/usage</code>, in the terminal and send again.</td></tr>
 <tr><td>"Only sessions running in a terminal can receive requests"</td><td>The session is a background task or runs elsewhere. Open its terminal, or start a session from Ezer.</td></tr>
 <tr><td>Text starting with <code>/</code> or <code>!</code> is not sent</td><td>Type it in the outside terminal. Sessions inside Ezer accept it.</td></tr>
 <tr><td>"Could not confirm delivery"</td><td>Nothing new appeared within 15 seconds. Look at the terminal for a menu or a slow start.</td></tr>
-<tr><td>Clear, End or Model is greyed out</td><td>The session is working or waiting for you. The reason is shown under the button.</td></tr>
+<tr><td>Clear, End or Model is greyed out</td><td>The session is working or waiting for you. Open the <strong>⋯</strong> menu on its card to see the reason beneath the item.</td></tr>
 </tbody>
 {{/table}}
 
@@ -43,13 +45,13 @@
   <li>Pop-ups wait during full-screen apps and the lock screen.</li>
 </ol>
 
-<h2 id="ide-file">A file does not open in my IDE</h2>
+<h2 id="ide-file">A file opens in the wrong place</h2>
 
-<p>If <kbd>Ctrl</kbd> + click does not open a file, check that an IDE is chosen in <strong>Settings → IDE</strong>.</p>
+<p>Ezer picks the place by file type. Use <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + click to choose the program for that file. To change it for good, set your IDE and <strong>What opens each kind of file</strong> in <strong>Settings → IDE</strong>.</p>
 
 <h2 id="quit-sessions">My sessions ended when I quit</h2>
 
-<p>Sessions inside Ezer survive quitting when <strong>Keep sessions running after quitting</strong> is on, which is the default. If they ended anyway, turn on <strong>Reopen in-app sessions</strong> to reopen the conversations next time. Sessions in an IDE or outside terminal never end with Ezer. See <a href="create.html#keep">When you quit Ezer</a>.</p>
+<p>Sessions inside Ezer survive quitting when <strong>Keep sessions running when the app is gone</strong> is on, which is the default. They do end if you choose <strong>End all sessions and exit</strong> in the tray menu or shut down the PC. After a shutdown, <strong>Reopen in-app sessions</strong> reopens the conversations the next time you start Ezer. Sessions in an IDE or outside terminal never end with Ezer. See <a href="create.html#keep">When you quit Ezer</a>.</p>
 
 <h2 id="report">Report a problem</h2>
 
@@ -61,10 +63,10 @@
 <p>No. It is an unofficial tool and is not affiliated with Anthropic.</p>
 
 <h3 id="needs-claude">Do I need Claude Code?</h3>
-<p>Yes. Ezer reads the files Claude Code saves on the same PC. It supports Windows 10 and 11 (64-bit) and Claude Code only.</p>
+<p>Yes. Ezer reads the files Claude Code saves on the same PC. It runs on Windows 10 and 11 (64-bit) and shows sessions of Claude Code only. For Codex and Antigravity it shows usage limits.</p>
 
 <h3 id="tokens">Does Ezer use my tokens?</h3>
 <p>Not by watching. Requests you send and the optional cache keep-alive do. See <a href="privacy.html#tokens">Where tokens can be used</a>.</p>
 
 <h3 id="approve">Can Ezer approve permissions for me?</h3>
-<p>No. A permission question stays a question for you. Ezer shows the same choices as buttons, and only sends one when you press it.</p>
+<p>No. A permission question stays a question for you. Ezer shows the same choices, and only sends one when you press it.</p>
