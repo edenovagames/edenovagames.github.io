@@ -133,6 +133,13 @@ def expand(body, lang, ui, depth_assets, chapters_html=""):
         extra = ' id="hero-shot" fetchpriority="high"' if eager else ' loading="lazy" decoding="async"'
         return f'<img draggable="false" src="{A}img/{name}-{lang}-1600.webp" srcset="{srcset(name + "-" + lang, A)}" sizes="{sizes(name)}" width="{w}" height="{h}" alt="{html.escape(alt, quote=True)}"{extra}>'
 
+    def pulse(m):
+        # 구슬의 빛만 숨 쉬는 그림: 빛이 약한 바탕(<이름>-base) 위에 빛 층(<이름>-glow)을 겹치고 위층의 투명도만 움직인다
+        # (ezer.css 의 .pulse). 움직임을 줄인 방문자에게는 두 장이 겹친 채라 가장 밝은 그림이 보인다.
+        name, alt = (p.strip() for p in m.group(1).split("|"))
+        over = pic(re.match(r"(.*)", f"{name}-glow|"))
+        return f'<div class="pulse">{pic(re.match(r"(.*)", f"{name}-base|{alt}"))}{over.replace("<img ", '<img aria-hidden="true" ', 1)}</div>'
+
     def demo(m):
         # 홈의 재생 데모(assets/demo-<이름>.js 가 채운다). 누를 수 있는 것은 장면 이름뿐이다(map-card 는 움직이는 그림).
         # 스크립트를 끈 방문자에게는 그림이 보인다.
@@ -158,6 +165,7 @@ def expand(body, lang, ui, depth_assets, chapters_html=""):
 
     body = re.sub(r"\{\{shot:(.*?)\}\}", shot, body, flags=re.S)
     body = re.sub(r"\{\{pic:(.*?)\}\}", pic, body, flags=re.S)
+    body = re.sub(r"\{\{pulse:(.*?)\}\}", pulse, body, flags=re.S)
     body = re.sub(r"\{\{demo:(.*?)\}\}", demo, body, flags=re.S)
     body = re.sub(r"\{\{ball:(\w+)\|(.*?)\}\}", ball, body)
     body = re.sub(r"\{\{srcset:([\w-]+)\}\}", lambda m: srcset(f"{m.group(1)}-{lang}", A), body)

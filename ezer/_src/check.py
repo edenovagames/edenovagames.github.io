@@ -69,7 +69,7 @@ for rel, p in pages.items():
     if img.startswith("https://edenovagames.github.io/ezer/") and not os.path.exists(os.path.join(ROOT, img[len("https://edenovagames.github.io/ezer/"):])): err(f"{rel}: og 그림 없음 {img}")
     for a in p.imgs:
         if "alt" not in a: err(f"{rel}: alt 속성 없음 {a.get('src')}")
-        elif a["alt"] == "" and "mark" not in a.get("src", "") and "logo" not in a.get("src", ""): err(f"{rel}: 빈 alt {a.get('src')}")
+        elif a["alt"] == "" and a.get("aria-hidden") != "true" and "mark" not in a.get("src", "") and "logo" not in a.get("src", ""): err(f"{rel}: 빈 alt {a.get('src')}")
         if not a.get("width") or not a.get("height"): warns.append(f"{rel}: 그림에 width/height 없음 {a.get('src')}")
         src = a.get("src", "")
         if src and not src.startswith(("http", "data:")) and not os.path.exists(os.path.join(ROOT, posixpath.normpath(posixpath.join(posixpath.dirname(rel), src)))): err(f"{rel}: 그림 파일 없음 {src}")
