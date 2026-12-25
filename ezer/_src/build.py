@@ -87,6 +87,9 @@ def img_dims(name, lang):
             _dims[key] = im.size
     return _dims[key]
 
+# 메인의 움직이는 구슬 GIF 폭(orb-<상태>-anim-<폭>.gif)
+ORB_STEPS = (600, 1200)
+
 # 화면 크기에 맞는 해상도를 브라우저가 고른다(원본은 4배율 무손실). 작은 판은 <이름>-<폭>.webp
 STEPS = (800, 1600, 3200)
 SIZES = {"hero": "(min-width:1450px) 1360px, 94vw", "hl": "(min-width:530px) 430px, 82vw", "ft-eta": "(min-width:900px) 620px, 94vw",
@@ -132,7 +135,13 @@ def expand(body, lang, ui, depth_assets, chapters_html=""):
 
     def ball(m):
         name = f"orb-{m.group(1)}"
-        return f'<img src="{A}img/{name}-800.webp" srcset="{srcset(name, A)}" sizes="{SIZES["orb"]}" width="1539" height="1539" alt="{html.escape(m.group(2).strip(), quote=True)}" loading="lazy" decoding="async">'
+        still = f'<img src="{A}img/{name}-800.webp" srcset="{srcset(name, A)}" sizes="{SIZES["orb"]}" width="1539" height="1539" alt="{html.escape(m.group(2).strip(), quote=True)}" loading="lazy" decoding="async">'
+        # 물이 흐르는 GIF(바탕색은 .chap.dark 와 같다). 선명도가 더 필요한 화면만 1200 판을 받는다.
+        # 동작 줄이기를 켠 방문자에게는 <img> 의 정지 그림이 보인다.
+        for w in ORB_STEPS:
+            if not os.path.exists(os.path.join(ROOT, "assets", "img", f"{name}-anim-{w}.gif")): raise SystemExit(f"움직이는 그림 없음: {name}-anim-{w}.gif")
+        items = ", ".join(f"{A}img/{name}-anim-{w}.gif {w}w" for w in ORB_STEPS)
+        return f'<picture><source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="{items}" sizes="{SIZES["orb"]}">{still}</picture>'
 
     def src(m):
         return f"{A}img/{m.group(1)}-{lang}.webp"
