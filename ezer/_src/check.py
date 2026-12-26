@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOWED_EXT = ("https://fonts.googleapis.com", "https://fonts.gstatic.com", "https://cdn.jsdelivr.net", "https://discord.gg/y9m83Y4SRe",
-               "https://edenovagames.github.io/", "mailto:edenovagames@gmail.com")
+               "https://edenovagames.com/", "mailto:edenovagames@gmail.com")
 errors, warns = [], []
 
 def err(m): errors.append(m)
@@ -66,7 +66,7 @@ for rel, p in pages.items():
     for k in ("description", "og:title", "og:description", "og:image", "og:url", "hreflang:en", "hreflang:ko"):
         if not p.metas.get(k): err(f"{rel}: meta {k} 없음")
     img = p.metas.get("og:image", "")
-    if img.startswith("https://edenovagames.github.io/ezer/") and not os.path.exists(os.path.join(ROOT, img[len("https://edenovagames.github.io/ezer/"):])): err(f"{rel}: og 그림 없음 {img}")
+    if img.startswith("https://edenovagames.com/ezer/") and not os.path.exists(os.path.join(ROOT, img[len("https://edenovagames.com/ezer/"):])): err(f"{rel}: og 그림 없음 {img}")
     for a in p.imgs:
         if "alt" not in a: err(f"{rel}: alt 속성 없음 {a.get('src')}")
         elif a["alt"] == "" and a.get("aria-hidden") != "true" and "mark" not in a.get("src", "") and "logo" not in a.get("src", ""): err(f"{rel}: 빈 alt {a.get('src')}")
