@@ -1,6 +1,6 @@
 # Edenova Games
 
-A minimal studio homepage and a separate portfolio page with an embedded ToolDeck video, screenshots, and contact links.
+A minimal studio homepage and a separate portfolio page with screenshots and contact links.
 
 ## Publishing
 
