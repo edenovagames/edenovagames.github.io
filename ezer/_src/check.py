@@ -56,7 +56,7 @@ def target(frm, href):
     path, _, frag = href.partition("#")
     if not path: return frm, frag
     t = posixpath.normpath(posixpath.join(posixpath.dirname(frm), path))
-    if t.endswith("/") or os.path.isdir(os.path.join(ROOT, t)): t = posixpath.join(t, "index.html")
+    if t.endswith("/") or os.path.isdir(os.path.join(ROOT, t)): t = posixpath.normpath(posixpath.join(t, "index.html"))
     return t, frag
 
 for rel, p in pages.items():

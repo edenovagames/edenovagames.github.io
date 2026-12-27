@@ -19,6 +19,11 @@
   function write(store, key, value) { try { window[store].setItem(key, value); } catch (e) {} }
   function valid(lang) { return lang === 'ko' || lang === 'en' ? lang : null; }
 
+  // 주소 끝의 index.html 은 지운다(같은 쪽이라 다시 불러오지 않는다). 내 PC 에서 파일로 열 때는 두어야 한다.
+  if (/^https?:$/.test(location.protocol) && /\/index\.html$/.test(location.pathname)) {
+    history.replaceState(history.state, '', location.pathname.slice(0, -'index.html'.length) + location.search + location.hash);
+  }
+
   // 언어 전환 링크(?lang=ko|en)로 들어오면 그 선택을 기억하고 주소에서는 지운다.
   var params = new URLSearchParams(location.search);
   var chosen = valid(params.get('lang'));
