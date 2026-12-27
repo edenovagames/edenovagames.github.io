@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="../../lang.js?v=2" data-ko="../ko/guide/help.html"></script>
+  <script src="../../lang.js?v=3" data-ko="../ko/guide/help"></script>
   <script>document.documentElement.className+=' js'</script>
   <meta name="theme-color" content="#0e1013">
   <title>Troubleshooting and FAQ — Ezer user guide</title>
@@ -14,11 +14,11 @@
   <meta property="og:title" content="Troubleshooting and FAQ — Ezer user guide">
   <meta property="og:description" content="Start with the problem you see.">
   <meta property="og:image" content="https://edenovagames.com/ezer/assets/og-ezer-en.png">
-  <meta property="og:url" content="https://edenovagames.com/ezer/guide/help.html">
+  <meta property="og:url" content="https://edenovagames.com/ezer/guide/help">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="alternate" hreflang="en" href="https://edenovagames.com/ezer/guide/help.html">
-  <link rel="alternate" hreflang="ko" href="https://edenovagames.com/ezer/ko/guide/help.html">
-  <link rel="alternate" hreflang="x-default" href="https://edenovagames.com/ezer/guide/help.html">
+  <link rel="alternate" hreflang="en" href="https://edenovagames.com/ezer/guide/help">
+  <link rel="alternate" hreflang="ko" href="https://edenovagames.com/ezer/ko/guide/help">
+  <link rel="alternate" hreflang="x-default" href="https://edenovagames.com/ezer/guide/help">
   <link rel="icon" href="../assets/ezer-favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/ezer-favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/ezer-favicon-16.png">
@@ -37,7 +37,7 @@
   <nav class="lnav-links" aria-label="Ezer">
     <a href="../#overview">Overview</a><a href="../#highlights">Highlights</a><a href="../#features">Features</a><a href="../#privacy">Privacy</a><a href="./" aria-current="page">Guide</a>
   </nav>
-  <div class="lnav-actions"><a class="lang" href="../ko/guide/help.html?lang=ko" hreflang="ko" lang="ko">한국어</a><a class="btn primary" href="./">Read the guide</a></div>
+  <div class="lnav-actions"><a class="lang" href="../ko/guide/help?lang=ko" hreflang="ko" lang="ko">한국어</a><a class="btn primary" href="./">Read the guide</a></div>
 </header>
 <div class="guide">
   <div class="guide-side">
@@ -51,7 +51,7 @@
       </div>
       <h2>Guide</h2>
       <a class="nav-home" href="./">Guide home</a>
-      <ol><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html">Usage, context and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html" aria-current="page">Troubleshooting and FAQ</a></li></ol>
+      <ol><li><a href="start">Getting started</a></li><li><a href="screens">Reading the screens</a></li><li><a href="session">Working in a session</a></li><li><a href="time">Usage, context and cache</a></li><li><a href="create">New sessions, map and history</a></li><li><a href="settings">Settings, IDE and themes</a></li><li><a href="privacy">Privacy and tokens</a></li><li><a href="help" aria-current="page">Troubleshooting and FAQ</a></li></ol>
     </nav>
   </div>
   <main class="article" id="main">
@@ -64,9 +64,9 @@
 
 <ol>
   <li>Ezer lists interactive Claude Code sessions in a terminal on this PC, plus background sessions and sub-agents. Cloud sessions and sessions on other PCs do not appear.</li>
-  <li>Check <strong>Dormant</strong> in the sidebar. A session idle for 10 hours moves there (<a href="screens.html#dormant">Dormant sessions</a>).</li>
+  <li>Check <strong>Dormant</strong> in the sidebar. A session idle for 10 hours moves there (<a href="screens#dormant">Dormant sessions</a>).</li>
   <li>A session you cleared with <code>/clear</code> in a terminal is hidden until its first request.</li>
-  <li>Open <strong>Settings → Data folder</strong>. It must show your Claude Code folder and a number of sessions above zero (<a href="start.html#data-folder">Data folder</a>).</li>
+  <li>Open <strong>Settings → Data folder</strong>. It must show your Claude Code folder and a number of sessions above zero (<a href="start#data-folder">Data folder</a>).</li>
 </ol>
 
 <h2 id="wrong-state">A state looks wrong<a class="anchor" href="#wrong-state" aria-label="Link to this section">#</a></h2>
@@ -74,7 +74,7 @@
 <ul>
   <li><strong>Done stays on a session you read in the terminal.</strong> Ezer cannot see what you read there. Open it, press <strong>Got it</strong> or send a request.</li>
   <li><strong>A session says Working but nothing happens.</strong> Open it and read the last line, then use <strong>Stop (Shift+Esc)</strong> or go to the terminal. Turn on <strong>Settings → Alerts → A session seems stuck</strong> to be told when nothing new appears for over 10 minutes.</li>
-  <li><strong>A finished session says Checking or Running.</strong> A command it started is still running (<a href="screens.html#running">Checking and running in background</a>).</li>
+  <li><strong>A finished session says Checking or Running.</strong> A command it started is still running (<a href="screens#running">Checking and running in background</a>).</li>
   <li><strong>Something broke after a Claude Code update.</strong> Ezer reads Claude Code's file formats, which can change. Update Ezer, and if that does not help, tell us your Claude Code version.</li>
 </ul>
 
@@ -107,7 +107,7 @@
 
 <h2 id="quit-sessions">My sessions ended when I quit<a class="anchor" href="#quit-sessions" aria-label="Link to this section">#</a></h2>
 
-<p>Sessions inside Ezer survive quitting when <strong>Keep sessions running when the app is gone</strong> is on, which is the default. They do end if you choose <strong>End all sessions and exit</strong> in the tray menu or shut down the PC. After a shutdown, <strong>Reopen in-app sessions</strong> reopens the conversations the next time you start Ezer. Sessions in an IDE or outside terminal never end with Ezer. See <a href="create.html#keep">When you quit Ezer</a>.</p>
+<p>Sessions inside Ezer survive quitting when <strong>Keep sessions running when the app is gone</strong> is on, which is the default. They do end if you choose <strong>End all sessions and exit</strong> in the tray menu or shut down the PC. After a shutdown, <strong>Reopen in-app sessions</strong> reopens the conversations the next time you start Ezer. Sessions in an IDE or outside terminal never end with Ezer. See <a href="create#keep">When you quit Ezer</a>.</p>
 
 <h2 id="report">Report a problem<a class="anchor" href="#report" aria-label="Link to this section">#</a></h2>
 
@@ -122,13 +122,13 @@
 <p>Yes. Ezer reads the files Claude Code saves on the same PC. It runs on Windows 10 and 11 (64-bit) and shows sessions of Claude Code only. For Codex and Antigravity it shows usage limits.</p>
 
 <h3 id="tokens">Does Ezer use my tokens?<a class="anchor" href="#tokens" aria-label="Link to this section">#</a></h3>
-<p>Not by watching. Requests you send and the optional cache keep-alive do. See <a href="privacy.html#tokens">Where tokens can be used</a>.</p>
+<p>Not by watching. Requests you send and the optional cache keep-alive do. See <a href="privacy#tokens">Where tokens can be used</a>.</p>
 
 <h3 id="approve">Can Ezer approve permissions for me?<a class="anchor" href="#approve" aria-label="Link to this section">#</a></h3>
 <p>No. A permission question stays a question for you. Ezer shows the same choices, and only sends one when you press it.</p>
 
     </div>
-    <nav class="pager" aria-label="User guide"><a class="prev" href="privacy.html" rel="prev"><small>Previous</small>← Privacy and tokens</a></nav>
+    <nav class="pager" aria-label="User guide"><a class="prev" href="privacy" rel="prev"><small>Previous</small>← Privacy and tokens</a></nav>
     <p class="updated">Screens show sample data.</p>
   </main>
   <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#missing">A session is not in the list</a></li><li class="l2"><a href="#wrong-state">A state looks wrong</a></li><li class="l2"><a href="#cannot-send">I cannot send a request</a></li><li class="l2"><a href="#no-notifications">I get no notifications</a></li><li class="l2"><a href="#ide-file">A file opens in the wrong place</a></li><li class="l2"><a href="#quit-sessions">My sessions ended when I quit</a></li><li class="l2"><a href="#report">Report a problem</a></li><li class="l2"><a href="#faq">FAQ</a></li><li class="l3"><a href="#official">Is Ezer an official Anthropic product?</a></li><li class="l3"><a href="#needs-claude">Do I need Claude Code?</a></li><li class="l3"><a href="#tokens">Does Ezer use my tokens?</a></li><li class="l3"><a href="#approve">Can Ezer approve permissions for me?</a></li></ul></aside>
@@ -142,7 +142,7 @@
     </div>
     <div>
       <h2>Guide</h2>
-      <ul><li><a href="./">Guide home</a></li><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html">Usage, context and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ul>
+      <ul><li><a href="./">Guide home</a></li><li><a href="start">Getting started</a></li><li><a href="screens">Reading the screens</a></li><li><a href="session">Working in a session</a></li><li><a href="time">Usage, context and cache</a></li><li><a href="create">New sessions, map and history</a></li><li><a href="settings">Settings, IDE and themes</a></li><li><a href="privacy">Privacy and tokens</a></li><li><a href="help">Troubleshooting and FAQ</a></li></ul>
     </div>
     <div>
       <h2>Contact</h2>
@@ -150,13 +150,13 @@
         <li><a href="mailto:edenovagames@gmail.com">edenovagames@gmail.com</a></li>
         <li><a href="https://discord.gg/y9m83Y4SRe" target="_blank" rel="noopener noreferrer">Discord community</a></li>
         <li><a href="../../">Studio home</a></li>
-        <li><a href="../../portfolio.html">Portfolio</a></li>
+        <li><a href="../../portfolio">Portfolio</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
 </footer>
-<script src="../assets/search-en.js?v=5"></script>
+<script src="../assets/search-en.js?v=6"></script>
 <script src="../assets/ezer.js?v=3" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="../../lang.js?v=2" data-ko="../ko/guide/settings.html"></script>
+  <script src="../../lang.js?v=3" data-ko="../ko/guide/settings"></script>
   <script>document.documentElement.className+=' js'</script>
   <meta name="theme-color" content="#0e1013">
   <title>Settings, IDE and themes — Ezer user guide</title>
@@ -14,11 +14,11 @@
   <meta property="og:title" content="Settings, IDE and themes — Ezer user guide">
   <meta property="og:description" content="Where to change how Ezer looks, alerts you and works with your IDE.">
   <meta property="og:image" content="https://edenovagames.com/ezer/assets/og-ezer-en.png">
-  <meta property="og:url" content="https://edenovagames.com/ezer/guide/settings.html">
+  <meta property="og:url" content="https://edenovagames.com/ezer/guide/settings">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="alternate" hreflang="en" href="https://edenovagames.com/ezer/guide/settings.html">
-  <link rel="alternate" hreflang="ko" href="https://edenovagames.com/ezer/ko/guide/settings.html">
-  <link rel="alternate" hreflang="x-default" href="https://edenovagames.com/ezer/guide/settings.html">
+  <link rel="alternate" hreflang="en" href="https://edenovagames.com/ezer/guide/settings">
+  <link rel="alternate" hreflang="ko" href="https://edenovagames.com/ezer/ko/guide/settings">
+  <link rel="alternate" hreflang="x-default" href="https://edenovagames.com/ezer/guide/settings">
   <link rel="icon" href="../assets/ezer-favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/ezer-favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/ezer-favicon-16.png">
@@ -37,7 +37,7 @@
   <nav class="lnav-links" aria-label="Ezer">
     <a href="../#overview">Overview</a><a href="../#highlights">Highlights</a><a href="../#features">Features</a><a href="../#privacy">Privacy</a><a href="./" aria-current="page">Guide</a>
   </nav>
-  <div class="lnav-actions"><a class="lang" href="../ko/guide/settings.html?lang=ko" hreflang="ko" lang="ko">한국어</a><a class="btn primary" href="./">Read the guide</a></div>
+  <div class="lnav-actions"><a class="lang" href="../ko/guide/settings?lang=ko" hreflang="ko" lang="ko">한국어</a><a class="btn primary" href="./">Read the guide</a></div>
 </header>
 <div class="guide">
   <div class="guide-side">
@@ -51,7 +51,7 @@
       </div>
       <h2>Guide</h2>
       <a class="nav-home" href="./">Guide home</a>
-      <ol><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html">Usage, context and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html" aria-current="page">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ol>
+      <ol><li><a href="start">Getting started</a></li><li><a href="screens">Reading the screens</a></li><li><a href="session">Working in a session</a></li><li><a href="time">Usage, context and cache</a></li><li><a href="create">New sessions, map and history</a></li><li><a href="settings" aria-current="page">Settings, IDE and themes</a></li><li><a href="privacy">Privacy and tokens</a></li><li><a href="help">Troubleshooting and FAQ</a></li></ol>
     </nav>
   </div>
   <main class="article" id="main">
@@ -66,10 +66,10 @@
 <tbody>
 <tr><td><strong>Display</strong></td><td>Language, theme (<em>Match Windows</em>, <em>Light</em>, <em>Dark</em>), theme preset, text size, scroll sensitivity, color-blind friendly colors, status bar, simple session view, session list grouping, attached images, and when a session becomes dormant.</td></tr>
 <tr><td><strong>Alerts</strong></td><td>Which notifications you get, the notification sound and quiet hours.</td></tr>
-<tr><td><strong>Usage &amp; cache</strong></td><td>Which agents and limits to show, automatic refresh, and the <a href="time.html#keepalive">cache keep-alive</a>.</td></tr>
-<tr><td><strong>Requests</strong></td><td>Sending requests from the app, <a href="create.html#keep">reopening and keeping in-app sessions</a>, default model and effort for new sessions, using only the latest model versions, how several requests are merged, and the handoff text.</td></tr>
+<tr><td><strong>Usage &amp; cache</strong></td><td>Which agents and limits to show, automatic refresh, and the <a href="time#keepalive">cache keep-alive</a>.</td></tr>
+<tr><td><strong>Requests</strong></td><td>Sending requests from the app, <a href="create#keep">reopening and keeping in-app sessions</a>, default model and effort for new sessions, using only the latest model versions, how several requests are merged, and the handoff text.</td></tr>
 <tr><td><strong>IDE</strong></td><td>Choosing, installing and updating an IDE, and what opens each kind of file.</td></tr>
-<tr><td><strong>Data folder</strong></td><td>Where Ezer reads Claude Code's files. See <a href="start.html#data-folder">Data folder</a>.</td></tr>
+<tr><td><strong>Data folder</strong></td><td>Where Ezer reads Claude Code's files. See <a href="start#data-folder">Data folder</a>.</td></tr>
 <tr><td><strong>About</strong></td><td>Version, contact, privacy policy, terms and open-source licenses.</td></tr>
 </tbody></table></div>
 
@@ -100,7 +100,7 @@
 <ul>
   <li><strong>Use this IDE</strong> selects it. The card shows the installed and the latest version.</li>
   <li><strong>Install</strong> and <strong>Update</strong> hand the job to Windows Package Manager (winget), which downloads the publisher's installer and checks its hash. Press twice to start.</li>
-  <li><strong>What opens each kind of file</strong> sets where web pages, documents, pictures, audio and video, 3D files and others open. The defaults are in <a href="session.html#open-files">Open files and addresses</a>.</li>
+  <li><strong>What opens each kind of file</strong> sets where web pages, documents, pictures, audio and video, 3D files and others open. The defaults are in <a href="session#open-files">Open files and addresses</a>.</li>
   <li><strong>Close the IDE terminal when a session ends</strong> also closes that terminal tab after you end a session (off by default).</li>
 </ul>
 
@@ -136,7 +136,7 @@
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table (scrolls sideways on small screens)"><table class="cmp"><thead><tr><th>Keys</th><th>Action</th></tr></thead>
 <tbody>
 <tr><td><kbd>F1</kbd></td><td>Shortcut list</td></tr>
-<tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td><a href="screens.html#find">Go to</a></td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td><a href="screens#find">Go to</a></td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>J</kbd></td><td>Next session that needs you</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>1</kbd>–<kbd>9</kbd></td><td>Sessions 1 to 9 in the list</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>Tab</kbd> / <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Tab</kbd></td><td>Next / previous session</td></tr>
@@ -156,7 +156,7 @@
 <tr><td><kbd>End</kbd></td><td>Latest line of the conversation</td></tr>
 <tr><td><kbd>Ctrl</kbd> + click</td><td>Open a file in the place that suits it, or an address in your browser</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + click</td><td>Choose the program that opens a file</td></tr>
-<tr><td><kbd>Ctrl</kbd> + right-click</td><td><a href="session.html#open-files">Open the parent folder</a> of a file or folder path</td></tr>
+<tr><td><kbd>Ctrl</kbd> + right-click</td><td><a href="session#open-files">Open the parent folder</a> of a file or folder path</td></tr>
 <tr><td><kbd>Esc</kbd></td><td>Close a panel or go back</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>Search in Session history and on the map</td></tr>
 </tbody></table></div>
@@ -165,10 +165,10 @@
 
 <h2 id="tray-menu">Tray menu<a class="anchor" href="#tray-menu" aria-label="Link to this section">#</a></h2>
 
-<p>The tray icon's menu has <strong>Open</strong>, <strong>Open in mini mode</strong>, <strong>Show notifications</strong>, <strong>Test notification</strong>, <strong>End all sessions and exit</strong> and <strong>Exit</strong>. <a href="create.html#keep">When you quit Ezer</a> explains the difference between the two exits.</p>
+<p>The tray icon's menu has <strong>Open</strong>, <strong>Open in mini mode</strong>, <strong>Show notifications</strong>, <strong>Test notification</strong>, <strong>End all sessions and exit</strong> and <strong>Exit</strong>. <a href="create#keep">When you quit Ezer</a> explains the difference between the two exits.</p>
 
     </div>
-    <nav class="pager" aria-label="User guide"><a class="prev" href="create.html" rel="prev"><small>Previous</small>← New sessions, map and history</a><a class="next" href="privacy.html" rel="next"><small>Next</small>Privacy and tokens →</a></nav>
+    <nav class="pager" aria-label="User guide"><a class="prev" href="create" rel="prev"><small>Previous</small>← New sessions, map and history</a><a class="next" href="privacy" rel="next"><small>Next</small>Privacy and tokens →</a></nav>
     <p class="updated">Screens show sample data.</p>
   </main>
   <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#tabs">Settings tabs</a></li><li class="l3"><a href="#alerts">Alerts</a></li><li class="l2"><a href="#ide">IDE</a></li><li class="l2"><a href="#presets">Themes</a></li><li class="l2"><a href="#shortcuts">Keyboard shortcuts</a></li><li class="l2"><a href="#tray-menu">Tray menu</a></li></ul></aside>
@@ -182,7 +182,7 @@
     </div>
     <div>
       <h2>Guide</h2>
-      <ul><li><a href="./">Guide home</a></li><li><a href="start.html">Getting started</a></li><li><a href="screens.html">Reading the screens</a></li><li><a href="session.html">Working in a session</a></li><li><a href="time.html">Usage, context and cache</a></li><li><a href="create.html">New sessions, map and history</a></li><li><a href="settings.html">Settings, IDE and themes</a></li><li><a href="privacy.html">Privacy and tokens</a></li><li><a href="help.html">Troubleshooting and FAQ</a></li></ul>
+      <ul><li><a href="./">Guide home</a></li><li><a href="start">Getting started</a></li><li><a href="screens">Reading the screens</a></li><li><a href="session">Working in a session</a></li><li><a href="time">Usage, context and cache</a></li><li><a href="create">New sessions, map and history</a></li><li><a href="settings">Settings, IDE and themes</a></li><li><a href="privacy">Privacy and tokens</a></li><li><a href="help">Troubleshooting and FAQ</a></li></ul>
     </div>
     <div>
       <h2>Contact</h2>
@@ -190,13 +190,13 @@
         <li><a href="mailto:edenovagames@gmail.com">edenovagames@gmail.com</a></li>
         <li><a href="https://discord.gg/y9m83Y4SRe" target="_blank" rel="noopener noreferrer">Discord community</a></li>
         <li><a href="../../">Studio home</a></li>
-        <li><a href="../../portfolio.html">Portfolio</a></li>
+        <li><a href="../../portfolio">Portfolio</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
 </footer>
-<script src="../assets/search-en.js?v=5"></script>
+<script src="../assets/search-en.js?v=6"></script>
 <script src="../assets/ezer.js?v=3" defer></script>
 </body>
 </html>

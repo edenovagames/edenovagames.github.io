@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="../../../lang.js?v=2"></script>
+  <script src="../../../lang.js?v=3"></script>
   <script>document.documentElement.className+=' js'</script>
   <meta name="theme-color" content="#0e1013">
   <title>사용량, 컨텍스트, 캐시 — Ezer 사용 가이드</title>
@@ -14,11 +14,11 @@
   <meta property="og:title" content="사용량, 컨텍스트, 캐시 — Ezer 사용 가이드">
   <meta property="og:description" content="카드의 숫자를 읽는 법과, 같은 컨텍스트를 다시 읽는 비용을 줄이는 방법을 설명합니다.">
   <meta property="og:image" content="https://edenovagames.com/ezer/assets/og-ezer-ko.png">
-  <meta property="og:url" content="https://edenovagames.com/ezer/ko/guide/time.html">
+  <meta property="og:url" content="https://edenovagames.com/ezer/ko/guide/time">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="alternate" hreflang="en" href="https://edenovagames.com/ezer/guide/time.html">
-  <link rel="alternate" hreflang="ko" href="https://edenovagames.com/ezer/ko/guide/time.html">
-  <link rel="alternate" hreflang="x-default" href="https://edenovagames.com/ezer/guide/time.html">
+  <link rel="alternate" hreflang="en" href="https://edenovagames.com/ezer/guide/time">
+  <link rel="alternate" hreflang="ko" href="https://edenovagames.com/ezer/ko/guide/time">
+  <link rel="alternate" hreflang="x-default" href="https://edenovagames.com/ezer/guide/time">
   <link rel="icon" href="../../assets/ezer-favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/ezer-favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../../assets/ezer-favicon-16.png">
@@ -37,7 +37,7 @@
   <nav class="lnav-links" aria-label="Ezer">
     <a href="../#overview">개요</a><a href="../#highlights">하이라이트</a><a href="../#features">기능</a><a href="../#privacy">개인정보</a><a href="./" aria-current="page">가이드</a>
   </nav>
-  <div class="lnav-actions"><a class="lang" href="../../guide/time.html?lang=en" hreflang="en" lang="en">EN</a><a class="btn primary" href="./">가이드 보기</a></div>
+  <div class="lnav-actions"><a class="lang" href="../../guide/time?lang=en" hreflang="en" lang="en">EN</a><a class="btn primary" href="./">가이드 보기</a></div>
 </header>
 <div class="guide">
   <div class="guide-side">
@@ -51,7 +51,7 @@
       </div>
       <h2>가이드</h2>
       <a class="nav-home" href="./">가이드 첫 화면</a>
-      <ol><li><a href="start.html">시작하기</a></li><li><a href="screens.html">화면 읽기</a></li><li><a href="session.html">세션 다루기</a></li><li><a href="time.html" aria-current="page">사용량, 컨텍스트, 캐시</a></li><li><a href="create.html">새 세션, 지도, 히스토리</a></li><li><a href="settings.html">설정, IDE, 테마</a></li><li><a href="privacy.html">개인정보와 토큰</a></li><li><a href="help.html">문제 해결과 FAQ</a></li></ol>
+      <ol><li><a href="start">시작하기</a></li><li><a href="screens">화면 읽기</a></li><li><a href="session">세션 다루기</a></li><li><a href="time" aria-current="page">사용량, 컨텍스트, 캐시</a></li><li><a href="create">새 세션, 지도, 히스토리</a></li><li><a href="settings">설정, IDE, 테마</a></li><li><a href="privacy">개인정보와 토큰</a></li><li><a href="help">문제 해결과 FAQ</a></li></ol>
     </nav>
   </div>
   <main class="article" id="main">
@@ -62,7 +62,7 @@
     <div class="article-body">
 <h2 id="usage">주간 사용량<a class="anchor" href="#usage" aria-label="이 절로 연결되는 링크">#</a></h2>
 
-<p>사이드바의 <strong>사용량</strong>을 엽니다. 맨 위에는 에이전트(Claude, Codex, Antigravity)마다 카드가 하나씩 있어, 주간 한도와 5시간 한도, 모델별 한도 중 쓴 비율과 이 속도면 한도에 닿는지를 보여 줍니다. 막대의 세로선은 시간이 얼마나 지났는지 나타냅니다. <a href="screens.html#status-bar">하단 상태 줄</a>에서도 에이전트별 주간 사용량을 볼 수 있습니다.</p>
+<p>사이드바의 <strong>사용량</strong>을 엽니다. 맨 위에는 에이전트(Claude, Codex, Antigravity)마다 카드가 하나씩 있어, 주간 한도와 5시간 한도, 모델별 한도 중 쓴 비율과 이 속도면 한도에 닿는지를 보여 줍니다. 막대의 세로선은 시간이 얼마나 지났는지 나타냅니다. <a href="screens#status-bar">하단 상태 줄</a>에서도 에이전트별 주간 사용량을 볼 수 있습니다.</p>
 
 <figure class="shot "><a href="../../assets/img/g-usage-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-usage-ko.webp" srcset="../../assets/img/g-usage-ko-800.webp 800w, ../../assets/img/g-usage-ko-1600.webp 1600w, ../../assets/img/g-usage-ko-3200.webp 3200w, ../../assets/img/g-usage-ko.webp 3760w" sizes="(min-width:1100px) 820px, 94vw" width="3760" height="4440" alt="Claude 48%, Codex 58%, Antigravity 12%의 주간 사용 카드와 이번 주 예측, 최근 30일 그래프, 세션별 내역이 보이는 사용량 화면." loading="lazy" decoding="async"></a><figcaption>예시 숫자가 든 사용량 화면.</figcaption></figure>
 
@@ -103,7 +103,7 @@
 <div class="callout limit"><span class="c-label">한계</span>구독을 자동으로 쓰는 것이 Anthropic의 약관에 맞는지는 직접 확인해야 합니다. Ezer가 보여 주는 절약액은 추정값입니다.</div>
 
     </div>
-    <nav class="pager" aria-label="사용 가이드"><a class="prev" href="session.html" rel="prev"><small>이전</small>← 세션 다루기</a><a class="next" href="create.html" rel="next"><small>다음</small>새 세션, 지도, 히스토리 →</a></nav>
+    <nav class="pager" aria-label="사용 가이드"><a class="prev" href="session" rel="prev"><small>이전</small>← 세션 다루기</a><a class="next" href="create" rel="next"><small>다음</small>새 세션, 지도, 히스토리 →</a></nav>
     <p class="updated">화면의 내용은 예시 데이터입니다.</p>
   </main>
   <aside class="toc" aria-label="이 페이지에서"><h2>이 페이지에서</h2><ul><li class="l2"><a href="#usage">주간 사용량</a></li><li class="l2"><a href="#context">컨텍스트 막대</a></li><li class="l2"><a href="#cache">프롬프트 캐시</a></li><li class="l3"><a href="#keepalive">캐시 자동 유지</a></li></ul></aside>
@@ -117,7 +117,7 @@
     </div>
     <div>
       <h2>가이드</h2>
-      <ul><li><a href="./">가이드 첫 화면</a></li><li><a href="start.html">시작하기</a></li><li><a href="screens.html">화면 읽기</a></li><li><a href="session.html">세션 다루기</a></li><li><a href="time.html">사용량, 컨텍스트, 캐시</a></li><li><a href="create.html">새 세션, 지도, 히스토리</a></li><li><a href="settings.html">설정, IDE, 테마</a></li><li><a href="privacy.html">개인정보와 토큰</a></li><li><a href="help.html">문제 해결과 FAQ</a></li></ul>
+      <ul><li><a href="./">가이드 첫 화면</a></li><li><a href="start">시작하기</a></li><li><a href="screens">화면 읽기</a></li><li><a href="session">세션 다루기</a></li><li><a href="time">사용량, 컨텍스트, 캐시</a></li><li><a href="create">새 세션, 지도, 히스토리</a></li><li><a href="settings">설정, IDE, 테마</a></li><li><a href="privacy">개인정보와 토큰</a></li><li><a href="help">문제 해결과 FAQ</a></li></ul>
     </div>
     <div>
       <h2>문의</h2>
@@ -125,13 +125,13 @@
         <li><a href="mailto:edenovagames@gmail.com">edenovagames@gmail.com</a></li>
         <li><a href="https://discord.gg/y9m83Y4SRe" target="_blank" rel="noopener noreferrer">Discord 커뮤니티</a></li>
         <li><a href="../../../ko/">스튜디오 홈</a></li>
-        <li><a href="../../../ko/portfolio.html">포트폴리오</a></li>
+        <li><a href="../../../ko/portfolio">포트폴리오</a></li>
       </ul>
     </div>
   </div>
   <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">맨 위로 ↑</a></div>
 </footer>
-<script src="../../assets/search-ko.js?v=5"></script>
+<script src="../../assets/search-ko.js?v=6"></script>
 <script src="../../assets/ezer.js?v=3" defer></script>
 </body>
 </html>

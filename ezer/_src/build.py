@@ -63,12 +63,12 @@ def rel(frm, to):
     r = posixpath.relpath(to, posixpath.dirname(frm) or ".")
     if posixpath.basename(r) == "index.html":   # 주소에 index.html 이 붙지 않게 폴더 주소로 건다
         r = r[: -len("index.html")] or "./"
-    return r
+    return r.removesuffix(".html")              # .html 없는 주소(GitHub Pages 가 같은 이름의 .html 파일을 내준다)
 
 def abs_url(path):
     if path.endswith("index.html"):
         path = path[: -len("index.html")]
-    return BASE + path
+    return BASE + path.removesuffix(".html")
 
 # ───────────────────────── 내용 불러오기 ─────────────────────────
 def read_content(lang, name):
@@ -183,6 +183,7 @@ def expand(body, lang, ui, depth_assets, chapters_html=""):
     body = re.sub(r"\{\{table(?::([\w-]+))?\}\}(.*?)\{\{/table\}\}",
                   lambda m: f'<div class="table-wrap" tabindex="0" role="region" aria-label="{ui["table_label"]}"><table class="{m.group(1) or ""}">{m.group(2).strip()}</table></div>', body, flags=re.S)
     body = body.replace("{A}", A).replace("{{chapters}}", chapters_html)
+    body = re.sub(r'href="((?![a-z]+:)[^"?#]*)\.html(?=[?#"])', r'href="\1', body)
     body = body.replace("{{discord}}", DISCORD).replace("{{email}}", EMAIL)
     return body
 
@@ -219,7 +220,7 @@ def head(lang, ui, path, title, desc, og_image, extra_alt=True, extra=""):
     A = "../" * depth(path) + "assets/"
     S = "../" * (depth(path) + 1)             # 스튜디오 루트
     en_path, ko_path = page_path_alt(path)
-    lang_js = f'<script src="{S}lang.js?v=2" data-ko="{rel(path, ko_path)}"></script>' if lang == "en" else f'<script src="{S}lang.js?v=2"></script>'
+    lang_js = f'<script src="{S}lang.js?v=3" data-ko="{rel(path, ko_path)}"></script>' if lang == "en" else f'<script src="{S}lang.js?v=3"></script>'
     og_img = BASE + "assets/" + og_image
     loc = "ko_KR" if lang == "ko" else "en_US"
     return f'''<!doctype html>
@@ -270,7 +271,7 @@ def site_header(lang, ui, path, current):
     other_path = page_path_alt(path)[1] if lang == "en" else page_path_alt(path)[0]
     other = rel(path, other_path) + f"?lang={ui['other']}"
     studio = S + ("" if lang == "en" else "ko/")
-    portfolio = S + ("portfolio.html" if lang == "en" else "ko/portfolio.html")
+    portfolio = S + ("portfolio" if lang == "en" else "ko/portfolio")
     on_home = current == "home"
     pre = "" if on_home else home
     def sec(i, label):
@@ -292,7 +293,7 @@ def site_footer(lang, ui, path):
     S = "../" * (depth(path) + 1)
     guide = rel(path, page_path(lang, guide=True))
     studio = S + ("" if lang == "en" else "ko/")
-    portfolio = S + ("portfolio.html" if lang == "en" else "ko/portfolio.html")
+    portfolio = S + ("portfolio" if lang == "en" else "ko/portfolio")
     links = "".join(
         f'<li><a href="{rel(path, page_path(lang, s, True))}">{CHAPTER_TITLES[lang][s]}</a></li>' for s in CHAPTERS)
     return f'''<footer class="site-footer">
@@ -423,7 +424,7 @@ def build_guide_page(lang, slug):
 </div>
 '''
     out += site_footer(lang, ui, path)
-    out += f'<script src="{A}search-{lang}.js?v=5"></script>\n<script src="{A}ezer.js?v=3" defer></script>\n</body>\n</html>\n'
+    out += f'<script src="{A}search-{lang}.js?v=6"></script>\n<script src="{A}ezer.js?v=3" defer></script>\n</body>\n</html>\n'
     write(path, out)
     SEARCH[lang].extend(search_sections(body, title_h1 if slug else ui["guide_label"], rel(path, path)))
     return heads
