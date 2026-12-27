@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # .../ezer
 SRC = os.path.join(ROOT, "_src")
 BASE = "https://edenovagames.com/ezer/"
 DISCORD = "https://discord.gg/y9m83Y4SRe"
-EMAIL = "edenovagames@gmail.com"
+EMAIL = "support@edenovagames.com"
 
 CHAPTERS = ["start", "screens", "session", "time", "create", "settings", "privacy", "help"]
 

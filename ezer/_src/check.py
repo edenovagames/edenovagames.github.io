@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOWED_EXT = ("https://fonts.googleapis.com", "https://fonts.gstatic.com", "https://cdn.jsdelivr.net", "https://discord.gg/y9m83Y4SRe",
-               "https://edenovagames.com/", "mailto:edenovagames@gmail.com")
+               "https://edenovagames.com/", "mailto:support@edenovagames.com")
 errors, warns = [], []
 
 def err(m): errors.append(m)
@@ -98,7 +98,7 @@ for rel, p in pages.items():
                      (r"[\w.+-]+@[\w-]+\.[\w.]+", None)]:
         for m in re.finditer(pat, plain):
             if why is None:
-                if m.group(0) != "edenovagames@gmail.com": err(f"{rel}: 다른 이메일 {m.group(0)}")
+                if m.group(0) != "support@edenovagames.com": err(f"{rel}: 다른 이메일 {m.group(0)}")
             else: err(f"{rel}: {why} {m.group(0)}")
     if not rel.endswith("usage.html"):
         for m in re.finditer(r"\$\s?\d|₩|\d\s?원\b|USD|\bEUR\b|\bprice\b|\bpricing\b|\bbuy\b|\bpurchase\b|\border now\b|가격|구매하|할인|\bdiscount\b", plain, re.I):
