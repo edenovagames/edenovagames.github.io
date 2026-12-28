@@ -16,5 +16,5 @@ English pages live at the root and Korean pages under `ko/`. `lang.js` picks the
 
 - `index.html`, `portfolio.html` (Ezer, then ToolDeck; entries are unnumbered): studio home and portfolio, with Korean versions under `ko/`.
 - `ezer/`: the dedicated Ezer site and user guide (`ezer/` English, `ezer/ko/` Korean). The portfolio links to it.
-- `contact.html` (Korean `ko/contact.html`): contact form, with `contact.js` and `contact.css`. The topic picks the alias (support, contact, business, billing, security or privacy `@edenovagames.com`) and the template. It opens the visitor's mail app, Gmail or Outlook with the message filled in; the site itself sends and stores nothing. Link to a topic with `contact?type=billing&topic=refund`.
+- `contact.html` (Korean `ko/contact.html`): grid of contact topics. Each card opens `compose.html` (`ko/compose.html`) with `contact.js`; both pages share `contact.css`. The topic picks the alias (support, contact, business, billing, security or privacy `@edenovagames.com`) and the template, whose headings are fixed. The buttons open the visitor's mail app, Gmail or Outlook with the message filled in; the site sends nothing, and the draft stays in that tab's `sessionStorage`. Link straight to a template with `compose?type=billing&topic=refund`.
 - `shootthemup/privacy/`: ShootThemUp privacy policy.

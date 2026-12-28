@@ -1,6 +1,7 @@
-// 문의 페이지: 종류를 고르면 그 별칭 주소와 양식이 정해지고, 방문자의 메일 앱이나 웹메일 쓰기 화면으로 넘긴다.
+// 문의 작성 페이지(compose): 주소의 ?type= 에 따라 별칭 주소와 양식이 정해지고, 방문자의 메일 앱이나 웹메일 쓰기 화면으로 넘긴다.
 // 양식의 머리말과 항목 이름은 고칠 수 없는 글자이고, 방문자는 항목 아래 칸에만 적는다.
-// 서버가 없어 이 페이지는 아무것도 저장하거나 전송하지 않는다. 영어·한국어 페이지가 함께 쓴다(<html lang>).
+// 서버가 없어 이 페이지는 아무것도 전송하지 않는다. 적던 글만 그 탭의 sessionStorage 에 남긴다.
+// 주제는 contact 페이지에서 고른다. 영어·한국어 페이지가 함께 쓴다(<html lang>).
 (function () {
   var DOMAIN = '@edenovagames.com';
   // 주소가 이보다 길면 브라우저나 메일 서비스가 열지 못한다. 한글 한 글자는 주소에서 9자가 된다.
@@ -41,8 +42,8 @@
   var TYPES = {
     support: {
       mailbox: 'support',
-      en: { hint: 'Please do not include passwords, tokens, keys or private conversation contents. Attach screenshots in your mail window.' },
-      ko: { hint: '비밀번호, 토큰, 키, 대화 내용은 적지 마세요. 화면 사진은 열리는 메일 창에서 첨부할 수 있습니다.' },
+      en: { name: 'Support', hint: 'Please do not include passwords, tokens, keys or private conversation contents. Attach screenshots in your mail window.' },
+      ko: { name: '지원', hint: '비밀번호, 토큰, 키, 대화 내용은 적지 마세요. 화면 사진은 열리는 메일 창에서 첨부할 수 있습니다.' },
       topics: {
         tech: {
           en: { label: 'Technical support', fields: fields('Product and version', 'Operating system', 'The problem', 'What you have tried') },
@@ -64,8 +65,8 @@
     },
     contact: {
       mailbox: 'contact',
-      en: { hint: 'Not sure where it belongs? Send it here and we will pass it to the right person.' },
-      ko: { hint: '어디로 보낼지 애매하면 여기로 보내 주세요. 담당자에게 전달합니다.' },
+      en: { name: 'General', hint: 'Not sure where it belongs? Send it here and we will pass it to the right person.' },
+      ko: { name: '일반 문의', hint: '어디로 보낼지 애매하면 여기로 보내 주세요. 담당자에게 전달합니다.' },
       topics: {
         general: {
           en: { label: 'General', fields: fields('Your question') },
@@ -83,8 +84,8 @@
     },
     business: {
       mailbox: 'business',
-      en: { hint: 'Links to decks or references help. Attach files in your mail window.' },
-      ko: { hint: '소개 자료나 참고 링크가 있으면 함께 적어 주세요. 파일은 열리는 메일 창에서 첨부할 수 있습니다.' },
+      en: { name: 'Business', hint: 'Links to decks or references help. Attach files in your mail window.' },
+      ko: { name: '비즈니스', hint: '소개 자료나 참고 링크가 있으면 함께 적어 주세요. 파일은 열리는 메일 창에서 첨부할 수 있습니다.' },
       topics: {
         proposal: {
           en: { label: 'Business proposal', fields: fields('Company and contact person', 'Proposal', 'Timeline', 'References') },
@@ -106,8 +107,8 @@
     },
     billing: {
       mailbox: 'billing',
-      en: { hint: 'Never send a full card number or your card security code.' },
-      ko: { hint: '카드 번호 전체나 보안 코드(CVC)는 절대 적지 마세요.' },
+      en: { name: 'Billing', hint: 'Never send a full card number or your card security code.' },
+      ko: { name: '결제', hint: '카드 번호 전체나 보안 코드(CVC)는 절대 적지 마세요.' },
       topics: {
         payment: {
           en: { label: 'Payment', fields: fields('Product', 'Store where you bought it', 'Order number', 'Purchase date', 'The problem') },
@@ -129,8 +130,8 @@
     },
     security: {
       mailbox: 'security',
-      en: { hint: 'Please report privately and hold off publishing until we reply. Do not include other people’s data or real passwords.' },
-      ko: { hint: '답변을 받기 전에는 공개하지 말아 주세요. 다른 사람의 정보나 실제 비밀번호는 적지 마세요.' },
+      en: { name: 'Security', hint: 'Please report privately and hold off publishing until we reply. Do not include other people’s data or real passwords.' },
+      ko: { name: '보안', hint: '답변을 받기 전에는 공개하지 말아 주세요. 다른 사람의 정보나 실제 비밀번호는 적지 마세요.' },
       topics: {
         vulnerability: {
           en: { label: 'Vulnerability', fields: fields('Product or address affected', 'What the vulnerability is', 'Steps to reproduce', 'Possible impact') },
@@ -148,8 +149,8 @@
     },
     privacy: {
       mailbox: 'privacy',
-      en: { hint: 'Do not send ID numbers, copies of ID documents or passwords.' },
-      ko: { hint: '주민등록번호, 신분증 사본, 비밀번호는 보내지 마세요.' },
+      en: { name: 'Privacy', hint: 'Do not send ID numbers, copies of ID documents or passwords.' },
+      ko: { name: '개인정보', hint: '주민등록번호, 신분증 사본, 비밀번호는 보내지 마세요.' },
       topics: {
         access: {
           en: { label: 'Access or correction', fields: fields('Product', 'Account or identifier you used', 'What you want to see or correct') },
@@ -170,7 +171,7 @@
   var lang = document.documentElement.lang === 'ko' ? 'ko' : 'en';
   var ui = UI[lang];
   var form = document.getElementById('contact-form');
-  var typeSelect = document.getElementById('type');
+  var heading = document.getElementById('contact-title');
   var topicBox = document.getElementById('topics');
   var hint = document.getElementById('hint');
   var tag = document.getElementById('tag');
@@ -181,8 +182,22 @@
   var langHref = langLink.getAttribute('href');
 
   var typeId, topicId;
-  // 항목 이름별로 적은 내용. 유형을 바꿔도 남고, 이름이 같은 항목에는 이어서 보인다.
+  // 항목 이름별로 적은 내용. 유형이나 주제를 바꿔도 남고, 이름이 같은 항목에는 이어서 보인다.
   var answers = Object.create(null);
+  var DRAFT = 'edenova-draft';
+
+  function loadDraft() {
+    answers = Object.create(null);
+    subject.value = '';
+    try {
+      var draft = JSON.parse(sessionStorage.getItem(DRAFT)) || {};
+      Object.keys(draft.answers || {}).forEach(function (name) { answers[name] = String(draft.answers[name]); });
+      subject.value = draft.subject || '';
+    } catch (e) {}
+  }
+  function saveDraft() {
+    try { sessionStorage.setItem(DRAFT, JSON.stringify({ answers: answers, subject: subject.value })); } catch (e) {}
+  }
 
   function own(object, key) { return Object.prototype.hasOwnProperty.call(object, key); }
   function topic() { return TYPES[typeId].topics[topicId][lang]; }
@@ -216,7 +231,7 @@
       area.rows = 2;
       area.spellcheck = false;
       area.value = answers[name] || '';
-      area.addEventListener('input', function () { answers[name] = area.value; grow(area); });
+      area.addEventListener('input', function () { answers[name] = area.value; saveDraft(); grow(area); });
       label.appendChild(text);
       label.appendChild(area);
       answersBox.appendChild(label);
@@ -227,11 +242,13 @@
   }
 
   function select(type, topic) {
-    typeId = own(TYPES, type) ? type : 'contact';
+    typeId = type;
     var topics = TYPES[typeId].topics;
     topicId = own(topics, topic) ? topic : Object.keys(topics)[0];
 
-    typeSelect.value = typeId;
+    heading.textContent = TYPES[typeId][lang].name;
+    document.title = heading.textContent + ' — Edenova Games';
+    document.querySelector('.topic-icon[data-type="' + typeId + '"]').removeAttribute('hidden');
     topicBox.textContent = '';
     Object.keys(topics).forEach(function (id) {
       var label = document.createElement('label');
@@ -294,7 +311,7 @@
     else window.open(url, '_blank', 'noopener,noreferrer');
   }
 
-  typeSelect.addEventListener('change', function () { select(typeSelect.value); remember(); });
+  subject.addEventListener('input', saveDraft);
   topicBox.addEventListener('change', function (event) {
     topicId = event.target.value;
     fill();
@@ -323,10 +340,15 @@
   });
   document.getElementById('greeting').textContent = ui.greeting;
 
-  form.hidden = false;
   var params = new URLSearchParams(location.search);
-  // 뒤로 가기 등으로 브라우저가 되살린 입력값은 지우고 주소의 선택에서 다시 채운다.
-  subject.value = '';
+  // 주제 없이 들어오면 고르는 화면으로 보낸다.
+  if (!own(TYPES, params.get('type'))) { location.replace('contact'); return; }
+  form.hidden = false;
+  loadDraft();
   select(params.get('type'), params.get('topic'));
-  if (params.has('type')) remember();
+  remember();
+  // 뒤로 가기로 되살아난 화면에는 그 뒤에 적은 글을 다시 채운다.
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted) { loadDraft(); fill(); }
+  });
 })();
