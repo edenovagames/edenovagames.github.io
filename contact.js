@@ -458,6 +458,10 @@
       // 스팸 확인 상자는 방문자가 직접 눌러야 할 때만 보인다.
       widget = window.turnstile.render('#turnstile', {
         sitekey: SEND.siteKey, theme: 'dark', language: lang, appearance: 'interaction-only',
+        // 확인에 실패해도 상자가 안 보일 수 있어, 기억해 두고 보내기를 누를 때 알린다. 다시 통과하면 지운다.
+        callback: function () { checkFailed = false; },
+        'error-callback': function () { checkFailed = true; return true; },
+        'unsupported-callback': function () { checkFailed = true; },
         'before-interactive-callback': function () { checkShown = true; },
         'after-interactive-callback': function () { checkShown = false; }
       });
