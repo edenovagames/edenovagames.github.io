@@ -35,6 +35,7 @@
       needReply: 'Enter the email address we should reply to.',
       needText: 'Write your message first.',
       needCheck: 'Complete the spam check above, then press Send again.',
+      checking: 'Still running the spam check. Press Send again in a moment.',
       sendFailed: 'Could not send. Press Copy all and email it yourself.',
       privacy: 'Your email address and message are used only to answer you. They are delivered through Cloudflare to our mailbox.'
     },
@@ -60,6 +61,7 @@
       needReply: '답장받을 이메일 주소를 적어 주세요.',
       needText: '내용을 적어 주세요.',
       needCheck: '위의 스팸 확인을 마친 뒤 다시 눌러 주세요.',
+      checking: '스팸 확인 중입니다. 잠시 후 다시 눌러 주세요.',
       sendFailed: '보내지 못했습니다. 전체 복사를 눌러 메일로 직접 보내 주세요.',
       privacy: '적어 주신 이메일과 내용은 답변에만 씁니다. Cloudflare를 거쳐 저희 메일함으로 전달됩니다.'
     }
@@ -211,7 +213,7 @@
   var reply = document.getElementById('reply');
   var trap = document.getElementById('website');
   var sendButton = form.querySelector('[type=submit]');
-  var widget, busy = false, checkFailed = false;
+  var widget, busy = false, checkFailed = false, checkShown = false;
   var langLink = document.querySelector('.site-header nav a[hreflang]');
   var langHref = langLink.getAttribute('href');
 
@@ -413,7 +415,7 @@
     if (!address || !reply.checkValidity()) { warn(ui.needReply, reply); return; }
     if (!written()) { warn(ui.needText, answersBox.querySelector('textarea')); return; }
     var token = widget !== undefined && window.turnstile.getResponse(widget);
-    if (!token) { say(checkFailed ? ui.sendFailed : ui.needCheck); return; }
+    if (!token) { say(checkFailed ? ui.sendFailed : checkShown ? ui.needCheck : ui.checking); return; }
     setBusy(true);
     say('');
     var sentFields = topic().fields;
@@ -453,7 +455,12 @@
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
     // 이렇게 넣은 스크립트는 async 라서 turnstile.ready() 를 부르면 오류가 난다. onload 에서 바로 그린다.
     script.onload = function () {
-      widget = window.turnstile.render('#turnstile', { sitekey: SEND.siteKey, theme: 'dark', language: lang });
+      // 스팸 확인 상자는 방문자가 직접 눌러야 할 때만 보인다.
+      widget = window.turnstile.render('#turnstile', {
+        sitekey: SEND.siteKey, theme: 'dark', language: lang, appearance: 'interaction-only',
+        'before-interactive-callback': function () { checkShown = true; },
+        'after-interactive-callback': function () { checkShown = false; }
+      });
     };
     script.onerror = function () { checkFailed = true; say(ui.sendFailed); };
     document.head.appendChild(script);
@@ -464,7 +471,11 @@
     remember();
   });
   form.addEventListener('input', function () {
-    Array.prototype.forEach.call(form.querySelectorAll('input, textarea'), function (field) { field.setCustomValidity(''); });
+    Array.prototype.forEach.call(form.querySelectorAll('input, textarea'), function (field) {
+      // 빠뜨렸다는 안내는 채우기 시작하면 지운다.
+      if (field.validity.customError && status.textContent === field.validationMessage) status.textContent = '';
+      field.setCustomValidity('');
+    });
   });
   window.addEventListener('resize', growAll);
   if (document.fonts) document.fonts.ready.then(growAll);
