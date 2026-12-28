@@ -1,20 +1,22 @@
 // 메일 세 가지의 문구와 모양. 각각 { subject, text, html } 을 돌려준다.
 //   letter      사람이 직접 보내는 편지 (금색 · 가운데 로고 · 서명)
-//   autoReply   방문자에게 가는 자동 회신 (별빛 파랑 · '자동 회신' 배지 · 접수증)
+//   autoReply   방문자에게 가는 자동 회신 (아이보리 · '자동 회신' 배지 · 접수증)
 //   inquiryMail 팀이 받는 문의 메일 (금색 · '새 문의' 배지)
 // 모양은 THEME, 문구는 TEXT 를 고친 뒤 `node preview.mjs` 로 previews/ 를 다시 만든다.
 // 메일 앱은 외부 CSS 와 웹 글꼴을 거의 읽지 않으므로 표와 인라인 스타일만 쓴다.
 // 그러데이션을 못 읽는 앱(Windows Outlook 등)에는 같은 색의 단색 배경이 보인다.
 
+// 방문자에게 가는 메일의 홈페이지 링크는 상단 로고 하나뿐이다. SNS·커뮤니티 초대·슬로건 같은 홍보 요소를 넣으면
+// 메일 전체가 광고성 정보로 판단될 수 있다(KISA 불법스팸 방지 안내서 2026.11).
 const SITE = 'https://edenovagames.com';
-const DISCORD = 'https://discord.gg/y9m83Y4SRe';
 
 export const THEME = {
   backdrop: 'horizon', // 'horizon': 빛과 별이 있는 배경, 'plain': 단색
   radius: 16, // 모서리: 0 각짐 · 8 부드럽게 · 16 둥글게
   logo: { url: `${SITE}/assets/edenova-logo.png`, width: 115, height: 46 },
-  colors: { page: '#08090c', sky: '#0e1119', card: '#181a20', cardEnd: '#131419', well: '#0f1014', edge: '#2a2d36', text: '#f3f0e8', body: '#cbcbc8', muted: '#8e9098', ink: '#14130f' },
-  accents: { gold: { main: '#e6b652', soft: '#f5d38a' }, star: { main: '#8db2ff', soft: '#c3d6ff' } },
+  // 바탕과 선은 따뜻한 먹색이다. 푸른 계열은 쓰지 않는다.
+  colors: { page: '#0b0a09', sky: '#14110d', card: '#1b1a17', cardEnd: '#151412', well: '#100f0d', edge: '#302d27', text: '#f3f0e8', body: '#cdc9c1', muted: '#958f84', ink: '#14130f' },
+  accents: { gold: { main: '#e6b652', soft: '#f5d38a' }, ivory: { main: '#cfc6b2', soft: '#ece6d6' } },
 };
 const C = THEME.colors;
 const R = THEME.radius;
@@ -33,28 +35,26 @@ const TEXT = {
   ko: {
     subject: ticket => `[Edenova Games] 문의를 접수했습니다 (#${ticket})`,
     badge: '자동 회신',
+    safetyTitle: '안전 안내',
     title: '문의를 잘 받았습니다.',
     lead: '연락해 주셔서 감사합니다. 담당자가 확인한 뒤 이 메일 주소로 답변드리겠습니다.',
     ticket: '접수 번호', topic: '문의 종류', time: '접수 시각',
     more: '덧붙일 내용이 있으면 이 메일에 답장해 주세요. 제목의 접수 번호는 그대로 두시면 더 빨리 확인할 수 있습니다.',
     safety: 'Edenova Games는 메일로 비밀번호, 인증 코드, 카드 번호를 묻지 않습니다.',
-    button: 'Discord 커뮤니티 참여하기',
     ignore: '문의하신 적이 없다면 이 메일은 무시하셔도 됩니다. 누군가 주소를 잘못 적었을 수 있습니다.',
     auto: '자동으로 보내 드리는 메일입니다.',
-    tagline: '재미있는 게임, 유용한 도구',
   },
   en: {
     subject: ticket => `[Edenova Games] We received your message (#${ticket})`,
     badge: 'AUTOMATED',
+    safetyTitle: 'STAY SAFE',
     title: 'We’ve got your message.',
     lead: 'Thanks for reaching out. Our team will look into it and reply to this email address.',
     ticket: 'Reference', topic: 'Topic', time: 'Received',
     more: 'To add anything, just reply to this email. Keeping the reference number in the subject helps us find it faster.',
     safety: 'Edenova Games will never ask for your password, verification codes or card number by email.',
-    button: 'Join our Discord',
     ignore: 'If you didn’t contact us, you can ignore this email. Someone may have typed the wrong address.',
     auto: 'This is an automated message.',
-    tagline: 'Fun games. Useful tools.',
   },
 };
 
@@ -121,10 +121,9 @@ ${rows}
 </html>`;
 }
 
-function brandFooter(lang, date) {
-  return `<strong style="color:${C.body};">Edenova Games</strong> · ${escapeHtml(TEXT[lang].tagline)}<br>
-${link(SITE, 'edenovagames.com', C.body)} &nbsp;·&nbsp; ${link('https://www.youtube.com/@EdenovaGames', 'YouTube', C.body)} &nbsp;·&nbsp; ${link('https://github.com/EdenovaGames', 'GitHub', C.body)}<br>
-&copy; ${date.getUTCFullYear()} Edenova Games`;
+function brandFooter(date) {
+  // 홈페이지 링크는 상단 로고가 맡는다.
+  return `&copy; ${date.getUTCFullYear()} Edenova Games`;
 }
 
 // 사람이 직접 보내는 편지. body 의 빈 줄은 문단을 나눈다.
@@ -141,32 +140,32 @@ export function letter({ lang, subject, body, name, role, email, date }) {
 <div style="font-size:13px;line-height:1.7;">${link(`mailto:${escapeHtml(email)}`, escapeHtml(email), accent.soft)}</div>`),
   ].join('\n');
   const text = `${body.trim()}\n\n--\n${name}\n${role}\n${email}`;
-  return { subject, text, html: layout({ lang, preheader: body.trim().split('\n')[0], accent, rows, footer: brandFooter(lang, date) }) };
+  return { subject, text, html: layout({ lang, preheader: body.trim().split('\n')[0], accent, rows, footer: brandFooter(date) }) };
 }
 
 export function autoReply({ type, lang, ticket, date }) {
   const t = TEXT[lang];
-  const accent = THEME.accents.star;
+  const accent = THEME.accents.ivory;
   const topic = TOPICS[type][lang];
-  const fact = (name, value, big) => `<tr>
-<td style="padding:7px 0;font-size:12px;color:${C.muted};white-space:nowrap;" width="80">${escapeHtml(name)}</td>
-<td style="padding:7px 0;font-size:${big ? '16px' : '14px'};font-weight:${big ? 'bold' : 'normal'};color:${big ? accent.soft : C.text};${big ? "font-family:Consolas,'SFMono-Regular',monospace;letter-spacing:.5px;white-space:nowrap;" : ''}">${escapeHtml(value)}</td></tr>`;
+  const fact = (name, value) => `<tr>
+<td style="padding:5px 0;font-size:12px;color:${C.muted};white-space:nowrap;" width="80">${escapeHtml(name)}</td>
+<td style="padding:5px 0;font-size:14px;color:${C.text};">${escapeHtml(value)}</td></tr>`;
 
   const rows = [
     cell(`padding:36px 32px 0;font-size:28px;line-height:1.3;font-weight:bold;color:${C.text};`, escapeHtml(t.title)),
     cell(`padding:14px 32px 0;font-size:15px;line-height:1.8;color:${C.body};`, escapeHtml(t.lead)),
-    cell('padding:24px 32px 0;', `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.well}" style="border-collapse:separate;background-color:${C.well};border:1px solid ${C.edge};border-left:3px solid ${accent.main};border-radius:${R / 2}px;box-shadow:inset 0 2px 8px rgba(0,0,0,.45);"><tr><td style="padding:14px 20px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${fact(t.ticket, ticket, true)}${fact(t.topic, topic)}${fact(t.time, when(date, lang))}</table></td></tr></table>`),
+    cell('padding:24px 32px 0;', `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.well}" style="border-collapse:separate;background-color:${C.well};border:1px solid ${C.edge};border-radius:${R / 2}px;box-shadow:inset 0 2px 8px rgba(0,0,0,.45);">
+<tr><td style="padding:16px 20px 15px;border-bottom:1px dashed ${C.edge};"><div style="font-size:12px;color:${C.muted};">${escapeHtml(t.ticket)}</div><div style="margin-top:4px;font-family:Consolas,'SFMono-Regular',monospace;font-size:21px;font-weight:bold;letter-spacing:1px;color:${C.text};white-space:nowrap;">${escapeHtml(ticket)}</div></td></tr>
+<tr><td style="padding:9px 20px 11px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${fact(t.topic, topic)}${fact(t.time, when(date, lang))}</table></td></tr></table>`),
     cell(`padding:24px 32px 0;font-size:14px;line-height:1.8;color:${C.body};`, escapeHtml(t.more)),
-    cell(`padding:14px 32px 0;font-size:13px;line-height:1.7;color:${C.muted};`, escapeHtml(t.safety)),
-    cell('padding:26px 32px 34px;', `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr><td bgcolor="${accent.main}" style="background-color:${accent.main};background-image:linear-gradient(180deg,${accent.soft},${accent.main});border-radius:${R / 2}px;box-shadow:0 8px 22px ${rgba(accent.main, .3)};"><a href="${DISCORD}" style="display:inline-block;padding:13px 22px;font-size:13px;font-weight:bold;color:${C.ink};text-decoration:none;">${escapeHtml(t.button)} &#8599;</a></td></tr></table>`),
+    cell('padding:20px 32px 30px;', `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:14px 0 0;border-top:1px solid ${C.edge};"><div style="font-size:12px;font-weight:bold;letter-spacing:1px;color:${accent.soft};">&#10003;&nbsp; ${escapeHtml(t.safetyTitle)}</div><div style="margin-top:6px;font-size:13px;line-height:1.7;color:${C.muted};">${escapeHtml(t.safety)}</div></td></tr></table>`),
     cell(`padding:18px 32px 22px;border-top:1px solid ${C.edge};font-size:12px;line-height:1.7;color:${C.muted};`, `${escapeHtml(t.auto)} ${escapeHtml(t.ignore)}`),
   ].join('\n');
 
   const text = [t.title, '', t.lead, '', `${t.ticket}: ${ticket}`, `${t.topic}: ${topic}`, `${t.time}: ${when(date, lang)}`, '', t.more, '', t.safety,
-    '', `${t.button}: ${DISCORD}`, '', `${t.auto} ${t.ignore}`, `Edenova Games · ${SITE}`].join('\n');
+    '', `${t.auto} ${t.ignore}`, `Edenova Games · ${SITE}`].join('\n');
 
-  return { subject: t.subject(ticket), text, html: layout({ lang, preheader: `${t.lead} ${ticket}`, accent, badge: `${t.badge} · ${topic}`, rows, footer: brandFooter(lang, date) }) };
+  return { subject: t.subject(ticket), text, html: layout({ lang, preheader: `${t.lead} ${ticket}`, accent, badge: `${t.badge} · ${topic}`, rows, footer: brandFooter(date) }) };
 }
 
 // 팀이 받는 메일. 방문자가 쓴 글은 모두 이스케이프한다. '■ ' 로 시작하는 줄은 항목 제목이다.
