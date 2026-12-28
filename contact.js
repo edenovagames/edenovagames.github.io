@@ -26,10 +26,15 @@
       subject: 'Subject: ',
       send: 'Send',
       sending: 'Sending…',
-      sent: 'Sent. A confirmation is on its way to your email. Reference: ',
+      doneTitle: 'Your message was sent.',
+      doneText: 'We will reply to the address below and have sent a confirmation there. If you do not see it, check your spam folder.',
+      replyAt: 'Reply address',
+      ticket: 'Reference',
+      again: 'Write another message',
+      home: 'Back to home',
       needReply: 'Enter the email address we should reply to.',
       needText: 'Write your message first.',
-      needCheck: 'Please wait for the spam check to finish, then press Send again.',
+      needCheck: 'Complete the spam check above, then press Send again.',
       sendFailed: 'Could not send. Press Copy all and email it yourself.',
       privacy: 'Your email address and message are used only to answer you. They are delivered through Cloudflare to our mailbox.'
     },
@@ -46,10 +51,15 @@
       subject: '제목: ',
       send: '문의 보내기',
       sending: '보내는 중…',
-      sent: '보냈습니다. 접수 확인 메일을 보내 드렸습니다. 접수 번호: ',
+      doneTitle: '문의를 보냈습니다.',
+      doneText: '아래 주소로 답변드립니다. 접수 확인 메일도 보내 드렸으니 보이지 않으면 스팸함을 확인해 주세요.',
+      replyAt: '답장받을 주소',
+      ticket: '접수 번호',
+      again: '새 문의 작성',
+      home: '홈으로',
       needReply: '답장받을 이메일 주소를 적어 주세요.',
       needText: '내용을 적어 주세요.',
-      needCheck: '스팸 확인이 끝난 뒤 다시 눌러 주세요.',
+      needCheck: '위의 스팸 확인을 마친 뒤 다시 눌러 주세요.',
       sendFailed: '보내지 못했습니다. 전체 복사를 눌러 메일로 직접 보내 주세요.',
       privacy: '적어 주신 이메일과 내용은 답변에만 씁니다. Cloudflare를 거쳐 저희 메일함으로 전달됩니다.'
     }
@@ -201,7 +211,7 @@
   var reply = document.getElementById('reply');
   var trap = document.getElementById('website');
   var sendButton = form.querySelector('[type=submit]');
-  var widget, busy = false;
+  var widget, busy = false, checkFailed = false;
   var langLink = document.querySelector('.site-header nav a[hreflang]');
   var langHref = langLink.getAttribute('href');
 
@@ -342,19 +352,77 @@
     return topic().fields.some(function (name) { return (answers[name] || '').trim(); });
   }
 
+  // 상태 글은 버튼 아래에 있어, 화면 밖이면 보이도록 옮긴다.
+  function say(text) {
+    status.textContent = text;
+    status.scrollIntoView({ block: 'nearest' });
+  }
+
+  // 빠뜨린 칸에는 브라우저의 말풍선을 띄운다. 무엇이든 입력하면 지운다.
+  function warn(text, field) {
+    status.textContent = text;
+    field.setCustomValidity(text);
+    field.reportValidity();
+  }
+
+  function setBusy(on) {
+    busy = sendButton.disabled = on;
+    sendButton.setAttribute('aria-busy', on);
+    sendButton.textContent = on ? ui.sending : ui.send;
+  }
+
+  // 보낸 뒤에는 양식 대신 접수 결과를 보인다.
+  function showDone(ticket, address) {
+    function add(parent, tag, className, text) {
+      var element = document.createElement(tag);
+      if (className) element.className = className;
+      if (text) element.textContent = text;
+      parent.appendChild(element);
+      return element;
+    }
+    var done = document.createElement('div');
+    done.className = 'contact-panel done';
+    add(done, 'div', 'done-mark').setAttribute('aria-hidden', 'true');
+    var doneTitle = add(done, 'h2', '', ui.doneTitle);
+    doneTitle.tabIndex = -1;
+    add(done, 'p', 'done-text', ui.doneText);
+    var facts = add(done, 'dl', 'done-facts');
+    if (ticket) { add(facts, 'dt', '', ui.ticket); add(facts, 'dd', 'done-ticket', ticket); }
+    add(facts, 'dt', '', ui.replyAt);
+    add(facts, 'dd', '', address);
+    var row = add(done, 'div', 'send-row');
+    var again = add(row, 'button', 'primary-link', ui.again);
+    again.type = 'button';
+    again.addEventListener('click', function () {
+      done.remove();
+      form.hidden = false;
+      fill();
+      if (widget !== undefined) window.turnstile.reset(widget);
+      form.scrollIntoView();
+    });
+    add(row, 'a', 'ghost-button', ui.home).href = './';
+    form.hidden = true;
+    form.parentNode.appendChild(done);
+    doneTitle.focus({ preventScroll: true });
+    done.scrollIntoView({ block: 'center' });
+  }
+
   function sendDirect() {
     if (busy) return;
-    if (!reply.value.trim() || !reply.checkValidity()) { status.textContent = ui.needReply; reply.focus(); return; }
-    if (!written()) { status.textContent = ui.needText; answersBox.querySelector('textarea').focus(); return; }
-    var token = window.turnstile && window.turnstile.getResponse(widget);
-    if (!token) { status.textContent = ui.needCheck; return; }
-    busy = sendButton.disabled = true;
-    status.textContent = ui.sending;
+    var address = reply.value.trim();
+    if (!address || !reply.checkValidity()) { warn(ui.needReply, reply); return; }
+    if (!written()) { warn(ui.needText, answersBox.querySelector('textarea')); return; }
+    var token = widget !== undefined && window.turnstile.getResponse(widget);
+    if (!token) { say(checkFailed ? ui.sendFailed : ui.needCheck); return; }
+    setBusy(true);
+    say('');
     var sentFields = topic().fields;
     fetch(SEND.url, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ type: typeId, lang: lang, replyTo: reply.value.trim(), subject: title(), body: message(), token: token, website: trap.value })
+      body: JSON.stringify({ type: typeId, lang: lang, replyTo: address, subject: title(), body: message(), token: token, website: trap.value }),
+      // 응답이 없으면 '보내는 중'에 머물지 않고 실패를 알린다.
+      signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(40000) : undefined
     }).then(function (response) {
       if (!response.ok) throw new Error(response.status);
       return response.json();
@@ -364,11 +432,11 @@
       subject.value = '';
       saveDraft();
       fill();
-      status.textContent = ui.sent + result.ticket;
+      showDone(result.ticket, address);
     }).catch(function () {
-      status.textContent = ui.sendFailed;
+      say(ui.sendFailed);
     }).then(function () {
-      busy = sendButton.disabled = false;
+      setBusy(false);
       // 확인 값은 한 번만 쓸 수 있다.
       window.turnstile.reset(widget);
     });
@@ -383,18 +451,20 @@
     document.getElementById('send-note').textContent = ui.privacy;
     var script = document.createElement('script');
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    // 이렇게 넣은 스크립트는 async 라서 turnstile.ready() 를 부르면 오류가 난다. onload 에서 바로 그린다.
     script.onload = function () {
-      window.turnstile.ready(function () {
-        widget = window.turnstile.render('#turnstile', { sitekey: SEND.siteKey, theme: 'dark', language: lang });
-      });
+      widget = window.turnstile.render('#turnstile', { sitekey: SEND.siteKey, theme: 'dark', language: lang });
     };
-    script.onerror = function () { status.textContent = ui.sendFailed; };
+    script.onerror = function () { checkFailed = true; say(ui.sendFailed); };
     document.head.appendChild(script);
   }
   topicBox.addEventListener('change', function (event) {
     topicId = event.target.value;
     fill();
     remember();
+  });
+  form.addEventListener('input', function () {
+    Array.prototype.forEach.call(form.querySelectorAll('input, textarea'), function (field) { field.setCustomValidity(''); });
   });
   window.addEventListener('resize', growAll);
   if (document.fonts) document.fonts.ready.then(growAll);
