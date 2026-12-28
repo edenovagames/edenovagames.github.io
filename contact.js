@@ -228,6 +228,7 @@
   function recipient() { return TYPES[typeId].mailbox + DOMAIN; }
   function title() { return (tag.textContent + ' ' + subject.value.trim()).trim(); }
 
+  // 인사말은 화면에 보이지 않고 받는 메일에만 들어간다.
   function message() {
     return [ui.greeting].concat(topic().fields.map(function (name) {
       return '■ ' + name + '\n' + (answers[name] || '').replace(/\s+$/, '');
@@ -416,7 +417,6 @@
     var text = ui.to + recipient() + '\n' + ui.subject + title() + '\n\n' + message();
     status.textContent = copy(text) ? ui.copied : ui.copyFailed + recipient();
   });
-  document.getElementById('greeting').textContent = ui.greeting;
 
   var params = new URLSearchParams(location.search);
   // 주제 없이 들어오면 고르는 화면으로 보낸다.

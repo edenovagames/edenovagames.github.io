@@ -16,7 +16,6 @@
 .subject-box span{color:var(--gold-soft);font-weight:600}
 .subject-box input{flex:1 1 150px;min-width:0;height:42px;padding:0;border:0;outline:0;background:none;color:var(--text);font:inherit}
 .letter{padding:18px;border:1px solid var(--line);border-radius:3px;background:var(--surface);font-family:var(--write)}
-.greeting{margin:0 0 18px;font-size:16px}
 .answer{display:block}
 .answer+.answer{margin-top:18px}
 .answer span{display:block;margin-bottom:8px;font-size:15px;font-weight:600;cursor:text}
