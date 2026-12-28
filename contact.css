@@ -23,6 +23,10 @@
 .answer span:before{content:"■ ";color:var(--gold)}
 .answer textarea{display:block;min-height:84px;padding:12px 14px;background:var(--deep);line-height:1.75;resize:vertical;overflow:hidden}
 .answer:only-child textarea{min-height:200px}
+input.control{height:52px;padding:0 16px}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#turnstile{margin-top:12px}
+.send-row button:disabled{opacity:.6;cursor:default}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{position:relative;cursor:pointer}
 .chips input{position:absolute;opacity:0;width:1px;height:1px}

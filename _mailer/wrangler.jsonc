@@ -1,0 +1,9 @@
+{
+  // '문의 보내기'를 처리하는 Worker. 폴더 이름이 _ 로 시작해 GitHub Pages 사이트에는 올라가지 않는다.
+  "name": "edenova-mailer",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // 같은 주소로 보내는 접수 확인은 1분에 2통까지.
+  "ratelimits": [{ "name": "REPLY_LIMIT", "namespace_id": "1001", "simple": { "limit": 2, "period": 60 } }]
+}

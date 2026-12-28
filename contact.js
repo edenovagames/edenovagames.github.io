@@ -1,9 +1,12 @@
 // 문의 작성 페이지(compose): 주소의 ?type= 에 따라 별칭 주소와 양식이 정해지고, 방문자의 메일 앱이나 웹메일 쓰기 화면으로 넘긴다.
 // 양식의 머리말과 항목 이름은 고칠 수 없는 글자이고, 방문자는 항목 아래 칸에만 적는다.
-// 서버가 없어 이 페이지는 아무것도 전송하지 않는다. 적던 글만 그 탭의 sessionStorage 에 남긴다.
+// '문의 보내기' 한 번으로 Worker(_mailer/)가 보낸다. SEND 를 비우면 방문자의 메일 쓰기 화면을 여는 방식으로 돌아간다.
+// 적던 글은 그 탭의 sessionStorage 에 남긴다.
 // 주제는 contact 페이지에서 고른다. 영어·한국어 페이지가 함께 쓴다(<html lang>).
 (function () {
   var DOMAIN = '@edenovagames.com';
+  // 배포한 Worker 주소와 Turnstile 위젯의 사이트 키(공개 값). 둘 다 채워야 원클릭 전송이 켜진다.
+  var SEND = { url: 'https://edenova-mailer.aged-night-3147.workers.dev/', siteKey: '0x4AAAAAAHFIgzT2MMCJMCNK' };
   // 주소가 이보다 길면 브라우저나 메일 서비스가 열지 못한다. 한글 한 글자는 주소에서 9자가 된다.
   // mailto: 의 2000자 남짓한 제한은 Windows 것이라 휴대폰 등에서는 넉넉히 넘긴다.
   var MAX_MAILTO = /Windows/.test(navigator.userAgent) ? 1900 : 30000;
@@ -20,7 +23,15 @@
       tooLong: 'Your message is too long to carry over, so it was copied. Paste it into the message body, then send.',
       pasteHere: '(Paste your message here)',
       to: 'To: ',
-      subject: 'Subject: '
+      subject: 'Subject: ',
+      send: 'Send',
+      sending: 'Sending…',
+      sent: 'Sent. A confirmation is on its way to your email. Reference: ',
+      needReply: 'Enter the email address we should reply to.',
+      needText: 'Write your message first.',
+      needCheck: 'Please wait for the spam check to finish, then press Send again.',
+      sendFailed: 'Could not send. Press Copy all and email it yourself.',
+      privacy: 'Your email address and message are used only to answer you. They are delivered through Cloudflare to our mailbox.'
     },
     ko: {
       greeting: '안녕하세요, Edenova Games 팀.',
@@ -32,7 +43,15 @@
       tooLong: '내용이 길어 본문을 클립보드에 복사했습니다. 열린 메일의 본문에 붙여넣은 뒤 보내 주세요.',
       pasteHere: '(여기에 붙여넣어 주세요)',
       to: '받는 사람: ',
-      subject: '제목: '
+      subject: '제목: ',
+      send: '문의 보내기',
+      sending: '보내는 중…',
+      sent: '보냈습니다. 접수 확인 메일을 보내 드렸습니다. 접수 번호: ',
+      needReply: '답장받을 이메일 주소를 적어 주세요.',
+      needText: '내용을 적어 주세요.',
+      needCheck: '스팸 확인이 끝난 뒤 다시 눌러 주세요.',
+      sendFailed: '보내지 못했습니다. 전체 복사를 눌러 메일로 직접 보내 주세요.',
+      privacy: '적어 주신 이메일과 내용은 답변에만 씁니다. Cloudflare를 거쳐 저희 메일함으로 전달됩니다.'
     }
   };
 
@@ -178,6 +197,11 @@
   var subject = document.getElementById('subject');
   var answersBox = document.getElementById('answers');
   var status = document.getElementById('status');
+  var direct = !!(SEND.url && SEND.siteKey);
+  var reply = document.getElementById('reply');
+  var trap = document.getElementById('website');
+  var sendButton = form.querySelector('[type=submit]');
+  var widget, busy = false;
   var langLink = document.querySelector('.site-header nav a[hreflang]');
   var langHref = langLink.getAttribute('href');
 
@@ -312,6 +336,60 @@
   }
 
   subject.addEventListener('input', saveDraft);
+
+  function written() {
+    return topic().fields.some(function (name) { return (answers[name] || '').trim(); });
+  }
+
+  function sendDirect() {
+    if (busy) return;
+    if (!reply.value.trim() || !reply.checkValidity()) { status.textContent = ui.needReply; reply.focus(); return; }
+    if (!written()) { status.textContent = ui.needText; answersBox.querySelector('textarea').focus(); return; }
+    var token = window.turnstile && window.turnstile.getResponse(widget);
+    if (!token) { status.textContent = ui.needCheck; return; }
+    busy = sendButton.disabled = true;
+    status.textContent = ui.sending;
+    var sentFields = topic().fields;
+    fetch(SEND.url, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ type: typeId, lang: lang, replyTo: reply.value.trim(), subject: title(), body: message(), token: token, website: trap.value })
+    }).then(function (response) {
+      if (!response.ok) throw new Error(response.status);
+      return response.json();
+    }).then(function (result) {
+      // 보낸 글은 지워 같은 문의를 두 번 보내지 않게 한다.
+      sentFields.forEach(function (name) { delete answers[name]; });
+      subject.value = '';
+      saveDraft();
+      fill();
+      status.textContent = ui.sent + result.ticket;
+    }).catch(function () {
+      status.textContent = ui.sendFailed;
+    }).then(function () {
+      busy = sendButton.disabled = false;
+      // 확인 값은 한 번만 쓸 수 있다.
+      window.turnstile.reset(widget);
+    });
+  }
+
+  // 원클릭 전송이 켜지면 답장 주소 칸을 보이고 메일 화면 버튼들은 없앤다.
+  function useDirect() {
+    document.getElementById('reply-field').hidden = false;
+    document.getElementById('send-gmail').remove();
+    document.getElementById('send-outlook').remove();
+    sendButton.textContent = ui.send;
+    document.getElementById('send-note').textContent = ui.privacy;
+    var script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.onload = function () {
+      window.turnstile.ready(function () {
+        widget = window.turnstile.render('#turnstile', { sitekey: SEND.siteKey, theme: 'dark', language: lang });
+      });
+    };
+    script.onerror = function () { status.textContent = ui.sendFailed; };
+    document.head.appendChild(script);
+  }
   topicBox.addEventListener('change', function (event) {
     topicId = event.target.value;
     fill();
@@ -322,12 +400,12 @@
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    send('app');
+    if (direct) sendDirect(); else send('app');
   });
   form.addEventListener('keydown', function (event) {
-    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); send('app'); }
-    // 제목 칸의 Enter 로 메일 앱이 열리지 않게 하고 첫 항목으로 넘어간다.
-    else if (event.key === 'Enter' && event.target === subject && !event.isComposing) {
+    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) { event.preventDefault(); form.requestSubmit(); }
+    // 제목이나 이메일 칸의 Enter 로 바로 보내지 않고 첫 항목으로 넘어간다.
+    else if (event.key === 'Enter' && (event.target === subject || event.target === reply) && !event.isComposing) {
       event.preventDefault();
       answersBox.querySelector('textarea').focus();
     }
@@ -344,6 +422,7 @@
   // 주제 없이 들어오면 고르는 화면으로 보낸다.
   if (!own(TYPES, params.get('type'))) { location.replace('contact'); return; }
   form.hidden = false;
+  if (direct) useDirect();
   loadDraft();
   select(params.get('type'), params.get('topic'));
   remember();
