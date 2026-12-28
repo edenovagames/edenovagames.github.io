@@ -1,0 +1,44 @@
+/* 문의 페이지(영어·한국어 공용). 색과 선은 styles.css 의 변수를 따른다. */
+.contact-hero{padding:clamp(48px,7vw,84px) 22px 36px;max-width:764px;margin:0 auto}
+.contact-hero .eyebrow{margin-bottom:14px}
+.contact-hero h1{font-size:clamp(40px,5.6vw,60px);line-height:1.08;font-weight:600;margin:0 0 12px}
+.contact-hero>p:last-child{margin:0;color:var(--muted);font-size:15px}
+.contact-section{background:var(--deep);border-top:1px solid rgba(255,255,255,.07);padding:44px 22px 88px}
+.contact-panel{max-width:720px;margin:0 auto;--write:"Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+.contact-panel [hidden]{display:none}
+.field{margin:0 0 26px;padding:0;border:0;min-width:0}
+.field-label{display:block;margin:0 0 10px;padding:0;color:#c9c9c7;font-size:13px;font-weight:700;letter-spacing:.02em}
+.field-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.control{width:100%;border:1px solid rgba(255,255,255,.16);border-radius:3px;background:var(--surface);color:var(--text);font-family:var(--write);font-size:16px;transition:border-color .2s}
+.control:hover{border-color:rgba(255,255,255,.3)}
+.control:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+input.control,select.control{height:52px;padding:0 16px}
+select.control{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23f5d38a' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+select.control option{background:var(--surface);color:var(--text)}
+textarea.control{display:block;min-height:300px;padding:18px;line-height:1.75;letter-spacing:0;resize:vertical;overflow:hidden}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:20px;color:#c9c9c7;font-size:13px;font-weight:600;transition:border-color .2s,color .2s,background .2s}
+.chips span:hover{border-color:rgba(230,182,82,.6)}
+.chips input:checked+span{border-color:var(--gold);background:rgba(230,182,82,.14);color:var(--gold-soft)}
+.chips input:focus-visible+span{outline:2px solid var(--gold-soft);outline-offset:3px}
+.recipient{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;padding:13px 16px;border-left:2px solid var(--gold);background:rgba(230,182,82,.07);font-size:13px}
+.recipient>span{color:#a7a8aa;font-weight:700}
+.recipient strong{color:var(--gold-soft);font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.text-button{margin-left:auto;padding:4px 0;border:0;background:none;color:#bebfc2;font:600 12px var(--write);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.text-button:hover{color:var(--gold-soft)}
+.hint{margin:0 0 26px;color:#9a9ca1;font-size:13px;line-height:1.7}
+.send-row{display:flex;flex-wrap:wrap;gap:10px}
+.send-row button{min-height:48px;padding:0 20px;border-radius:3px;font:700 13px var(--write);cursor:pointer}
+.send-row .primary-link{border:0;font-size:13px}
+.ghost-button{border:1px solid rgba(255,255,255,.2);background:none;color:var(--text);transition:border-color .2s,background .2s}
+.ghost-button:hover{border-color:rgba(230,182,82,.6);background:#202226}
+.contact-panel button:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+.send-note{margin:14px 0 0;color:#85878b;font-size:12px;line-height:1.7}
+.status{margin:12px 0 0;color:var(--gold-soft);font-size:13px;line-height:1.7}
+.status:empty{margin:0}
+.address-list{margin:0;padding-left:18px;color:#c9c9c7;line-height:2}
+.address-list a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){.contact-hero{padding-top:44px}.contact-section{padding:32px 16px 64px}.send-row button{flex:1 1 40%}.send-row .primary-link{flex-basis:100%}textarea.control{padding:14px}}
+@media(min-width:761px){.site-footer .contact-list{grid-template-columns:minmax(0,320px);justify-content:end}}
