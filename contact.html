@@ -24,7 +24,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="styles.css?v=novideo1">
-  <link rel="stylesheet" href="contact.css?v=1">
+  <link rel="stylesheet" href="contact.css?v=2">
 </head>
 <body>
   <header class="site-header">
@@ -43,7 +43,7 @@
     <section class="contact-hero" aria-labelledby="contact-title">
       <p class="eyebrow">CONTACT</p>
       <h1 id="contact-title">Contact us.</h1>
-      <p>Pick a topic and the address and template are ready. Just fill in the blanks.</p>
+      <p>Pick a topic and the template is ready. Just fill in the blanks.</p>
     </section>
 
     <section class="contact-section" aria-labelledby="contact-title">
@@ -76,19 +76,21 @@
           <legend class="field-label">What is it about?</legend>
           <div class="chips" id="topics"></div>
         </fieldset>
-        <p class="recipient"><span>To</span><strong id="address"></strong><button type="button" class="text-button" id="copy-address">Copy address</button></p>
         <p class="hint" id="hint"></p>
         <div class="field">
           <label class="field-label" for="subject">Subject</label>
-          <input class="control" id="subject" type="text" maxlength="150">
-        </div>
-        <div class="field">
-          <div class="field-head">
-            <label class="field-label" for="body">Message</label>
-            <button type="button" class="text-button" id="reset" hidden>Use the new template</button>
+          <div class="control subject-box">
+            <span id="tag"></span>
+            <input id="subject" type="text" maxlength="150" placeholder="Add a short title" aria-describedby="tag">
           </div>
-          <textarea class="control" id="body" spellcheck="false"></textarea>
         </div>
+        <fieldset class="field">
+          <legend class="field-label">Message</legend>
+          <div class="letter">
+            <p class="greeting" id="greeting"></p>
+            <div id="answers"></div>
+          </div>
+        </fieldset>
         <div class="send-row">
           <button type="submit" class="primary-link">Send with mail app</button>
           <button type="button" class="ghost-button" id="send-gmail">Send with Gmail</button>
@@ -116,6 +118,6 @@
     </div>
     <div class="footer-bottom"><span>© 2026 Edenova Games<a draggable="false" class="youtube-link" href="https://www.youtube.com/@EdenovaGames" target="_blank" rel="noopener noreferrer" aria-label="Edenova Games on YouTube" title="Edenova Games on YouTube"><svg viewBox="0 3.5 24 17" aria-hidden="true"><path fill-rule="evenodd" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a><a draggable="false" class="github-link" href="https://github.com/EdenovaGames" target="_blank" rel="noopener noreferrer" aria-label="Edenova Games on GitHub" title="Edenova Games on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path></svg></a></span><a href="#top">Back to top ↑</a></div>
   </footer>
-  <script src="contact.js?v=1"></script>
+  <script src="contact.js?v=2"></script>
 </body>
 </html>

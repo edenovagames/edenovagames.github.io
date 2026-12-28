@@ -8,14 +8,24 @@
 .contact-panel [hidden]{display:none}
 .field{margin:0 0 26px;padding:0;border:0;min-width:0}
 .field-label{display:block;margin:0 0 10px;padding:0;color:#c9c9c7;font-size:13px;font-weight:700;letter-spacing:.02em}
-.field-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .control{width:100%;border:1px solid rgba(255,255,255,.16);border-radius:3px;background:var(--surface);color:var(--text);font-family:var(--write);font-size:16px;transition:border-color .2s}
 .control:hover{border-color:rgba(255,255,255,.3)}
 .control:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-input.control,select.control{height:52px;padding:0 16px}
+select.control{height:52px;padding:0 16px}
 select.control{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23f5d38a' stroke-width='1.6'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
 select.control option{background:var(--surface);color:var(--text)}
-textarea.control{display:block;min-height:300px;padding:18px;line-height:1.75;letter-spacing:0;resize:vertical;overflow:hidden}
+.subject-box{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;min-height:52px;padding:4px 16px}
+.subject-box:focus-within{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.subject-box span{color:var(--gold-soft);font-weight:600}
+.subject-box input{flex:1 1 150px;min-width:0;height:42px;padding:0;border:0;outline:0;background:none;color:var(--text);font:inherit}
+.letter{padding:18px;border:1px solid var(--line);border-radius:3px;background:var(--surface);font-family:var(--write)}
+.greeting{margin:0 0 18px;font-size:16px}
+.answer{display:block}
+.answer+.answer{margin-top:18px}
+.answer span{display:block;margin-bottom:8px;font-size:15px;font-weight:600;cursor:text}
+.answer span:before{content:"■ ";color:var(--gold)}
+.answer textarea{display:block;min-height:84px;padding:12px 14px;background:var(--deep);line-height:1.75;resize:vertical;overflow:hidden}
+.answer:only-child textarea{min-height:200px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{position:relative;cursor:pointer}
 .chips input{position:absolute;opacity:0;width:1px;height:1px}
@@ -23,11 +33,6 @@ textarea.control{display:block;min-height:300px;padding:18px;line-height:1.75;le
 .chips span:hover{border-color:rgba(230,182,82,.6)}
 .chips input:checked+span{border-color:var(--gold);background:rgba(230,182,82,.14);color:var(--gold-soft)}
 .chips input:focus-visible+span{outline:2px solid var(--gold-soft);outline-offset:3px}
-.recipient{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;padding:13px 16px;border-left:2px solid var(--gold);background:rgba(230,182,82,.07);font-size:13px}
-.recipient>span{color:#a7a8aa;font-weight:700}
-.recipient strong{color:var(--gold-soft);font-size:15px;font-weight:600;overflow-wrap:anywhere}
-.text-button{margin-left:auto;padding:4px 0;border:0;background:none;color:#bebfc2;font:600 12px var(--write);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.text-button:hover{color:var(--gold-soft)}
 .hint{margin:0 0 26px;color:#9a9ca1;font-size:13px;line-height:1.7}
 .send-row{display:flex;flex-wrap:wrap;gap:10px}
 .send-row button{min-height:48px;padding:0 20px;border-radius:3px;font:700 13px var(--write);cursor:pointer}
@@ -40,5 +45,5 @@ textarea.control{display:block;min-height:300px;padding:18px;line-height:1.75;le
 .status:empty{margin:0}
 .address-list{margin:0;padding-left:18px;color:#c9c9c7;line-height:2}
 .address-list a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:480px){.contact-hero{padding-top:44px}.contact-section{padding:32px 16px 64px}.send-row button{flex:1 1 40%}.send-row .primary-link{flex-basis:100%}textarea.control{padding:14px}}
+@media(max-width:480px){.contact-hero{padding-top:44px}.contact-section{padding:32px 16px 64px}.send-row button{flex:1 1 40%}.send-row .primary-link{flex-basis:100%}.letter{padding:14px}}
 @media(min-width:761px){.site-footer .contact-list{grid-template-columns:minmax(0,320px);justify-content:end}}
