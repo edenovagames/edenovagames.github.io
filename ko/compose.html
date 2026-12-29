@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="../styles.css?v=social1">
   <link rel="stylesheet" href="ko.css?v=5">
-  <link rel="stylesheet" href="../contact.css?v=14">
+  <link rel="stylesheet" href="../contact.css?v=15">
 </head>
 <body>
   <header class="site-header">
@@ -89,14 +89,17 @@
           </div>
         </fieldset>
         <div class="field" id="file-field" hidden>
-          <span class="field-label">첨부 파일</span>
-          <div class="dropzone" id="dropzone">
-            <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4.5m0 0L8 8.5m4-4 4 4M4.5 15v2.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15"></path></svg>
-            <div class="drop-row"><span class="drop-hint">파일을 여기에 끌어다 놓거나</span><button type="button" class="ghost-button file-add" id="file-add" aria-describedby="file-rule">파일 선택</button></div>
-            <p class="file-rule" id="file-rule"></p>
-            <dl class="file-formats" id="file-formats"></dl>
-            <input id="files" type="file" multiple hidden>
+          <div class="field-head">
+            <span class="field-label">첨부 파일</span>
+            <button type="button" class="info-button" id="formats-toggle" aria-expanded="false" aria-controls="file-formats" aria-label="첨부할 수 있는 형식">!</button>
+            <dl class="file-formats" id="file-formats" hidden></dl>
           </div>
+          <button type="button" class="dropzone" id="dropzone">
+            <svg class="drop-icon" viewBox="3.75 3.75 16.5 16.5" aria-hidden="true"><path d="M12 15V4.5m0 0L8 8.5m4-4 4 4M4.5 15v2.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15"></path></svg>
+            <span class="drop-row"><span class="drop-hint">클릭하거나 파일을 끌어다 놓으세요</span><span class="tap-hint">눌러서 파일 선택</span></span>
+            <span class="file-rule" id="file-rule"></span>
+          </button>
+          <input id="files" type="file" multiple hidden>
           <p class="status" id="file-error" role="alert"></p>
           <ul class="file-list" id="file-list"></ul>
           <div class="file-usage" id="file-usage" aria-live="polite" hidden><span class="usage-count"></span><span class="usage-size"></span><div class="usage-bar" aria-hidden="true"><span></span></div></div>
@@ -135,6 +138,6 @@
     </div>
     <div class="footer-bottom"><span>© 2026 Edenova Games<a draggable="false" class="social-link youtube-link" href="https://www.youtube.com/@EdenovaGames" target="_blank" rel="noopener noreferrer" aria-label="Edenova Games 유튜브 채널" title="Edenova Games 유튜브 채널"><svg viewBox="0 3.5 24 17" aria-hidden="true"><path fill-rule="evenodd" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg></a><a draggable="false" class="social-link instagram-link" href="https://www.instagram.com/edenovagames/" target="_blank" rel="noopener noreferrer" aria-label="Edenova Games 인스타그램" title="Edenova Games 인스타그램"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"></rect><circle cx="12" cy="12" r="4.6"></circle><circle class="dot" cx="17.6" cy="6.4" r="1.5"></circle></svg></a><a draggable="false" class="social-link x-link" href="https://x.com/edenovagames" target="_blank" rel="noopener noreferrer" aria-label="Edenova Games X(트위터)" title="Edenova Games X(트위터)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path></svg></a></span><a href="#top">맨 위로 ↑</a></div>
   </footer>
-  <script src="../contact.js?v=22"></script>
+  <script src="../contact.js?v=23"></script>
 </body>
 </html>

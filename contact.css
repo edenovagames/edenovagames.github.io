@@ -29,12 +29,20 @@
 .answer.over textarea:focus{box-shadow:0 0 0 1px #f28b82}
 input.control{height:52px;padding:0 16px}
 .subject-box input::placeholder,.answer textarea::placeholder{color:#6f7278}
-.dropzone{display:grid;justify-items:center;gap:10px;padding:24px 18px;border:1px dashed rgba(255,255,255,.26);border-radius:3px;background:var(--surface);font-family:var(--write);text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
-.dropzone:hover{border-color:rgba(230,182,82,.6)}
-.drop-icon{width:30px;height:30px;fill:none;stroke:var(--gold-soft);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
-.drop-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 12px;font-size:15px}
-.file-rule{margin:0;color:#c9c9c7;font-size:13px;line-height:1.6}
-.file-formats{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;width:100%;margin:6px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.6;text-align:left}
+.dropzone{display:grid;justify-items:center;gap:10px;width:100%;padding:28px;border:1px dashed rgba(255,255,255,.26);border-radius:3px;background:var(--surface);color:var(--text);font-family:var(--write);text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.dropzone:hover:not(:disabled){border-color:rgba(230,182,82,.6);background:#1d1f23}
+.dropzone:disabled{opacity:.6;cursor:default}
+.drop-icon{width:21px;height:21px;margin-bottom:6px;fill:none;stroke:var(--gold-soft);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.drop-row{font-size:15px;line-height:1.6}
+.tap-hint{display:none}
+.file-rule{margin:0 0 -6px;color:#c9c9c7;font-size:13px;line-height:1.6}
+.field-head{position:relative;display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.field-head .field-label{margin:0}
+.info-button{position:relative;width:18px;height:18px;padding:0;border:1px solid rgba(255,255,255,.34);border-radius:50%;background:none;color:#c9c9c7;font:700 11px/1 var(--write);cursor:pointer;transition:border-color .2s,color .2s}
+/* 보이는 원보다 넓게(44px) 눌린다. */
+.info-button:before{content:"";position:absolute;inset:-14px}
+.info-button:hover,.info-button[aria-expanded=true]{border-color:var(--gold);color:var(--gold-soft)}
+.file-formats{position:absolute;z-index:5;bottom:calc(100% + 8px);left:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;width:min(380px,100%);margin:0;padding:14px 16px;border:1px solid rgba(255,255,255,.18);border-radius:6px;background:#202226;box-shadow:0 12px 32px rgba(0,0,0,.45);color:#b9bbbf;font:12px/1.6 var(--write)}
 .file-formats dt{color:#c9c9c7;font-weight:600}
 .file-formats dd{margin:0}
 #file-error,#reply-error{color:#f28b82;white-space:pre-line;overflow-wrap:anywhere}
@@ -66,8 +74,6 @@ button.file-thumb:hover{border-color:var(--gold)}
 .file-viewer-bar button{min-height:36px;padding:0 14px;border-radius:3px;font-weight:700;font-size:12px;font-family:inherit;white-space:nowrap;cursor:pointer}
 .file-viewer-bar button:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
 .file-viewer img{display:block;max-width:100%;max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px);margin:0 auto;background:var(--deep)}
-.file-add{min-height:44px;padding:0 18px;border-radius:3px;font:700 13px var(--write);cursor:pointer}
-.file-add:disabled{opacity:.6;cursor:default}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #turnstile{margin-top:12px}
 .send-row button:disabled{opacity:.6;cursor:default;transform:none}
@@ -120,7 +126,7 @@ button.file-thumb:hover{border-color:var(--gold)}
 .topic-heading{display:flex;align-items:center;gap:16px}
 .compose-hero .topic-heading h1{margin:0;font-size:clamp(32px,4.4vw,46px)}
 /* 손가락으로 쓰는 기기에서는 끌어다 놓을 수 없다. */
-@media(hover:none) and (pointer:coarse){.drop-hint{display:none}}
+@media(hover:none) and (pointer:coarse){.drop-hint{display:none}.tap-hint{display:inline}}
 @media(max-width:760px){.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.contact-hero{padding-top:44px}.contact-section{padding:32px 16px 64px}.topic-grid{gap:10px}.topic-card{min-height:170px;padding:18px 14px}.topic-card strong{font-size:16px}.topic-card span{font-size:12px}.send-row button,.send-row a.ghost-button{flex:1 1 40%}.send-row .primary-link{flex-basis:100%}.letter{padding:14px}}
 @media(min-width:761px){.site-footer .contact-list{grid-template-columns:minmax(0,320px);justify-content:end}}

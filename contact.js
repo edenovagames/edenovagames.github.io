@@ -21,6 +21,8 @@
   var MAX_FILES = 5;
   // @ 뒤에 이 이름이 들어간 주소는 답장받을 주소로 받지 않는다(TLD·하위 도메인·대소문자 무관). Worker 도 같은 규칙으로 막는다.
   var OWN_DOMAIN = /@.*edenovagames/i;
+  // @ 앞이 이 이름인 주소도 도메인과 상관없이 받지 않는다. 점을 넣거나 + 를 붙인 표기도 같은 이름으로 본다(Gmail 등에서 같은 메일함이다).
+  var OWN_NAME = new RegExp('^\\.*' + 'edenovagames'.split('').join('\\.*') + '\\.*(\\+[^@]*)?@', 'i');
   var MAX_FILE_MB = 30;
   var MAX_FILE_BYTES = MAX_FILE_MB * 1024 * 1024;
   // 미리보기를 시도하는 형식. 브라우저가 그리지 못하면(Safari 밖의 HEIC, 깨진 파일) 확장자 표시를 그대로 둔다.
@@ -47,6 +49,7 @@
       home: 'Back to home',
       needReply: 'Enter the email address we should reply to.',
       ownReply: 'This email domain is not allowed. Please enter a different email address.',
+      ownAddress: 'This email address is not allowed. Please enter a different one.',
       needText: 'Write your message first.',
       count: '{used} / {max}',
       countOver: '{used} / {max} · {over} over',
@@ -89,6 +92,7 @@
       home: '홈으로',
       needReply: '답장받으실 이메일 주소를 적어 주세요.',
       ownReply: '허용되지 않는 도메인입니다. 다른 이메일 주소를 적어 주세요.',
+      ownAddress: '허용되지 않는 이메일 주소입니다. 다른 이메일 주소를 적어 주세요.',
       needText: '내용을 적어 주세요.',
       count: '{used} / {max}자',
       countOver: '{used} / {max}자 · {over}자 초과',
@@ -393,7 +397,6 @@
   var picker = document.getElementById('files');
   var fileList = document.getElementById('file-list');
   var fileError = document.getElementById('file-error');
-  var fileAdd = document.getElementById('file-add');
   var fileUsage = document.getElementById('file-usage');
   var dropzone = document.getElementById('dropzone');
   // 고른 첨부 파일. 글과 달리 새로고침하면 남지 않는다.
@@ -597,18 +600,17 @@
     field.reportValidity();
   }
 
-  // 받을 수 없는 주소는 다 적기를 기다리지 않고 칸 바로 아래에 알린다. 이미 들어간 이름은 더 적는다고 없어지지 않는다.
+  // 받을 수 없는 주소는 보내기를 기다리지 않고 칸 바로 아래에 알린다.
   function replyAllowed() {
-    var blocked = OWN_DOMAIN.test(reply.value);
-    var text = blocked ? ui.ownReply : '';
+    var text = OWN_NAME.test(reply.value) ? ui.ownAddress : OWN_DOMAIN.test(reply.value) ? ui.ownReply : '';
     // 같은 글을 다시 넣으면 화면 읽기 프로그램이 글자마다 되풀이해 읽는다.
     if (replyError.textContent !== text) replyError.textContent = text;
-    reply.setAttribute('aria-invalid', blocked);
-    return !blocked;
+    reply.setAttribute('aria-invalid', !!text);
+    return !text;
   }
 
   function setBusy(on) {
-    busy = sendButton.disabled = fileAdd.disabled = on;
+    busy = sendButton.disabled = dropzone.disabled = on;
     sendButton.setAttribute('aria-busy', on);
     sendButton.textContent = on ? ui.sending : ui.send;
   }
@@ -676,7 +678,7 @@
       attached.splice(attached.indexOf(file), 1);
       fileError.textContent = '';
       showFiles();
-      fileAdd.focus();
+      dropzone.focus();
     });
     info.appendChild(name);
     info.appendChild(size);
@@ -896,9 +898,20 @@
       list.textContent = FORMATS[kind].join(', ').toUpperCase();
       document.getElementById('file-formats').append(name, list);
     });
+    // 확장자 목록은 '!' 를 눌렀을 때만 보인다. 다시 누르거나, Esc 를 누르거나, 바깥을 누르거나, 초점이 다른 곳으로 가면 닫는다.
+    var formats = document.getElementById('file-formats');
+    var formatsToggle = document.getElementById('formats-toggle');
+    function showFormats(on) { formats.hidden = !on; formatsToggle.setAttribute('aria-expanded', on); }
+    formatsToggle.addEventListener('click', function () { showFormats(formats.hidden); });
+    ['click', 'focusin'].forEach(function (type) {
+      document.addEventListener(type, function (event) {
+        if (!formats.contains(event.target) && event.target !== formatsToggle) showFormats(false);
+      });
+    });
+    document.addEventListener('keydown', function (event) { if (event.key === 'Escape') showFormats(false); });
     picker.accept = '.' + EXTENSIONS.join(',.');
-    // 상자 어디를 눌러도 고르는 창을 연다. 버튼을 누른 것도 여기로 올라온다.
-    dropzone.addEventListener('click', function (event) { if (!busy && event.target !== picker) picker.click(); });
+    // 상자 전체가 하나의 버튼이다. 어디를 눌러도(키보드의 Enter·Space 도) 고르는 창을 연다.
+    dropzone.addEventListener('click', function () { picker.click(); });
     acceptDrops();
     picker.addEventListener('change', function () {
       addFiles(picker.files);
