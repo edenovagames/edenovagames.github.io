@@ -23,6 +23,8 @@
   var OWN_DOMAIN = /@.*edenovagames/i;
   var MAX_FILE_MB = 30;
   var MAX_FILE_BYTES = MAX_FILE_MB * 1024 * 1024;
+  // 미리보기를 시도하는 형식. 브라우저가 그리지 못하면(Safari 밖의 HEIC, 깨진 파일) 확장자 표시를 그대로 둔다.
+  var IMAGE_NAME = new RegExp('\\.(' + FORMATS.image.join('|') + ')$', 'i');
 
   var UI = {
     en: {
@@ -54,6 +56,8 @@
       checking: 'Still running the spam check. Press Send again in a moment.',
       sendFailed: 'Could not send. Press Copy all and email it yourself.',
       removeFile: 'Remove',
+      viewFile: 'View larger',
+      closeView: 'Close',
       fileRule: 'Up to {count} files · {size} MB in total',
       formats: { image: 'Images', document: 'Documents' },
       fileDrop: 'Drop to attach · {size} MB in total',
@@ -94,6 +98,8 @@
       checking: '스팸 확인 중입니다. 잠시 후 다시 눌러 주세요.',
       sendFailed: '보내지 못했습니다. 전체 복사를 눌러 메일로 직접 보내 주세요.',
       removeFile: '삭제',
+      viewFile: '크게 보기',
+      closeView: '닫기',
       fileRule: '최대 {count}개 · 합계 {size}MB까지',
       formats: { image: '이미지', document: '문서' },
       fileDrop: '놓으면 첨부됩니다 · 합계 {size}MB까지',
@@ -392,6 +398,10 @@
   var dropzone = document.getElementById('dropzone');
   // 고른 첨부 파일. 글과 달리 새로고침하면 남지 않는다.
   var attached = [];
+  // 파일마다 만든 목록 줄. 미리보기는 방문자의 브라우저 메모리를 가리키는 임시 주소(blob:)로 그리며 어디에도 올리거나 저장하지 않는다.
+  // 파일을 빼거나 다 보내면 그 주소를 거둔다.
+  var rows = new Map();
+  var viewer;
   var tokenAt = 0, gotToken = null;
   var widget, busy = false, checkFailed = false, checkShown = false;
   var langLink = document.querySelector('.site-header nav a[hreflang]');
@@ -607,28 +617,87 @@
     return bytes < 1024 * 1024 ? Math.max(1, Math.round(bytes / 1024)) + ' KB' : (bytes / 1024 / 1024).toFixed(1) + ' MB';
   }
 
+  // 이미지를 화면 가득 보인다. 닫기 단추, Esc, 바깥을 누르면 닫힌다.
+  function view(file, url) {
+    if (!viewer) {
+      viewer = document.createElement('dialog');
+      viewer.className = 'file-viewer';
+      viewer.setAttribute('aria-labelledby', 'file-viewer-name');
+      viewer.innerHTML = '<div class="file-viewer-bar"><span id="file-viewer-name"></span><small></small>'
+        + '<button type="button" class="ghost-button"></button></div><img alt="" draggable="false">';
+      var close = viewer.querySelector('button');
+      close.textContent = ui.closeView;
+      close.addEventListener('click', function () { viewer.close(); });
+      // 안쪽은 내용이 빈틈없이 채우므로, 대상이 상자 자신이면 바깥을 누른 것이다.
+      viewer.addEventListener('click', function (event) { if (event.target === viewer) viewer.close(); });
+      document.body.appendChild(viewer);
+    }
+    viewer.querySelector('span').textContent = file.name;
+    viewer.querySelector('small').textContent = fileSize(file.size);
+    viewer.querySelector('img').src = url;
+    viewer.showModal();
+  }
+
+  function fileRow(file) {
+    var item = document.createElement('li');
+    var thumb = document.createElement('span');
+    var info = document.createElement('div');
+    var name = document.createElement('span');
+    var size = document.createElement('small');
+    var remove = document.createElement('button');
+    var url = IMAGE_NAME.test(file.name) ? URL.createObjectURL(file) : '';
+    thumb.className = 'file-thumb';
+    thumb.textContent = file.name.slice(file.name.lastIndexOf('.') + 1).toUpperCase();
+    thumb.setAttribute('aria-hidden', 'true');
+    if (url) {
+      var image = new Image();
+      image.alt = '';
+      image.draggable = false;
+      // 그려진 뒤에야 바꿔 넣어 깨진 그림이 보이지 않게 한다.
+      image.onload = function () {
+        var open = document.createElement('button');
+        open.type = 'button';
+        open.className = 'file-thumb';
+        open.setAttribute('aria-label', ui.viewFile + ': ' + file.name);
+        open.addEventListener('click', function () { view(file, url); });
+        open.appendChild(image);
+        item.replaceChild(open, thumb);
+      };
+      image.src = url;
+    }
+    info.className = 'file-info';
+    name.textContent = file.name;
+    size.textContent = fileSize(file.size);
+    remove.type = 'button';
+    remove.className = 'file-remove';
+    remove.textContent = ui.removeFile;
+    remove.setAttribute('aria-label', ui.removeFile + ': ' + file.name);
+    remove.addEventListener('click', function () {
+      attached.splice(attached.indexOf(file), 1);
+      fileError.textContent = '';
+      showFiles();
+      fileAdd.focus();
+    });
+    info.appendChild(name);
+    info.appendChild(size);
+    item.appendChild(thumb);
+    item.appendChild(info);
+    item.appendChild(remove);
+    return { item: item, url: url };
+  }
+
+  // 남은 줄은 다시 만들지 않는다. 다시 만들면 GIF 가 처음부터 돌고 미리보기가 깜빡인다.
   function showFiles() {
-    fileList.textContent = '';
+    rows.forEach(function (row, file) {
+      if (attached.indexOf(file) >= 0) return;
+      row.item.remove();
+      if (row.url) URL.revokeObjectURL(row.url);
+      rows.delete(file);
+    });
     attached.forEach(function (file) {
-      var item = document.createElement('li');
-      var name = document.createElement('span');
-      var size = document.createElement('small');
-      var remove = document.createElement('button');
-      name.textContent = file.name;
-      size.textContent = fileSize(file.size);
-      remove.type = 'button';
-      remove.textContent = ui.removeFile;
-      remove.setAttribute('aria-label', ui.removeFile + ': ' + file.name);
-      remove.addEventListener('click', function () {
-        attached.splice(attached.indexOf(file), 1);
-        fileError.textContent = '';
-        showFiles();
-        fileAdd.focus();
-      });
-      item.appendChild(name);
-      item.appendChild(size);
-      item.appendChild(remove);
-      fileList.appendChild(item);
+      if (rows.has(file)) return;
+      rows.set(file, fileRow(file));
+      fileList.appendChild(rows.get(file).item);
     });
     var total = attachedBytes();
     fileUsage.hidden = !attached.length;
@@ -673,7 +742,7 @@
   function acceptDrops() {
     var timer;
     function hasFiles(event) { return Array.prototype.indexOf.call(event.dataTransfer.types, 'Files') >= 0; }
-    function ready() { return !busy && !form.hidden; }
+    function ready() { return !busy && !form.hidden && !(viewer && viewer.open); }
     // 끄는 동안에는 dragover 가 계속 온다. 나갔다는 신호를 놓쳐도 dragover 가 끊기면 표시를 지운다.
     function mark(on) {
       clearTimeout(timer);
@@ -799,6 +868,8 @@
       subject.value = '';
       attached = attached.filter(function (file) { return sentFiles.indexOf(file) < 0; });
       fileError.textContent = '';
+      // 보내는 동안 열어 둔 미리보기는 닫는다.
+      if (viewer) viewer.close();
       showFiles();
       saveDraft();
       fill();
