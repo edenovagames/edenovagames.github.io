@@ -112,7 +112,7 @@ export default {
     } catch {
       return reply(400, { error: 'invalid' });
     }
-    const { type, replyTo, subject, body, token, website } = data || {};
+    const { type, topic, replyTo, subject, body, token, website } = data || {};
     const lang = data?.lang === 'ko' ? 'ko' : 'en';
     if (![type, replyTo, subject, body, token].every(v => typeof v === 'string')
       || !TYPES.includes(type) || replyTo.length > 254 || !EMAIL.test(replyTo)
@@ -145,7 +145,7 @@ export default {
         fromName: 'Edenova Games',
         to: replyTo,
         replyTo: `${type}@edenovagames.com`,
-        ...autoReply({ type, lang, ticket, date }),
+        ...autoReply({ type, topic, lang, ticket, date }),
         headers: { 'Auto-Submitted': 'auto-replied', 'X-Auto-Response-Suppress': 'All', 'X-Edenova-Ticket': ticket },
         date,
         id: crypto.randomUUID(),

@@ -38,6 +38,7 @@ const TEXT = {
     safetyTitle: '안전 안내',
     title: '문의를 잘 받았습니다.',
     lead: '연락해 주셔서 감사합니다. 담당자가 확인한 뒤 이 메일 주소로 답변드리겠습니다.',
+    proposalLead: '제안해 주셔서 감사합니다. 내용을 검토한 뒤, 함께할 수 있는 제안에 한해 이 메일 주소로 연락드리겠습니다.',
     ticket: '접수 번호', topic: '문의 종류', time: '접수 시각',
     more: '덧붙일 내용이 있으면 이 메일에 답장해 주세요. 제목의 접수 번호는 그대로 두시면 더 빨리 확인할 수 있습니다.',
     safety: 'Edenova Games는 메일로 비밀번호, 인증 코드, 카드 번호를 묻지 않습니다.',
@@ -50,6 +51,7 @@ const TEXT = {
     safetyTitle: 'STAY SAFE',
     title: 'We’ve got your message.',
     lead: 'Thanks for reaching out. Our team will look into it and reply to this email address.',
+    proposalLead: 'Thank you for your proposal. We will review it and contact you at this email address if it is something we can move forward on.',
     ticket: 'Reference', topic: 'Topic', time: 'Received',
     more: 'To add anything, just reply to this email. Keeping the reference number in the subject helps us find it faster.',
     safety: 'Edenova Games will never ask for your password, verification codes or card number by email.',
@@ -143,8 +145,12 @@ export function letter({ lang, subject, body, name, role, email, date }) {
   return { subject, text, html: layout({ lang, preheader: body.trim().split('\n')[0], accent, rows, footer: brandFooter(date) }) };
 }
 
-export function autoReply({ type, lang, ticket, date }) {
+// 사업 제안·제휴·협업에는 답변을 약속하지 않는다. 플랫폼 운영사 문의에는 답해야 한다.
+const PROPOSALS = ['proposal', 'partnership', 'collab'];
+
+export function autoReply({ type, topic: subtype, lang, ticket, date }) {
   const t = TEXT[lang];
+  const lead = type === 'business' && PROPOSALS.includes(subtype) ? t.proposalLead : t.lead;
   const accent = THEME.accents.ivory;
   const topic = TOPICS[type][lang];
   const fact = (name, value) => `<tr>
@@ -153,7 +159,7 @@ export function autoReply({ type, lang, ticket, date }) {
 
   const rows = [
     cell(`padding:36px 32px 0;font-size:28px;line-height:1.3;font-weight:bold;color:${C.text};`, escapeHtml(t.title)),
-    cell(`padding:14px 32px 0;font-size:15px;line-height:1.8;color:${C.body};`, escapeHtml(t.lead)),
+    cell(`padding:14px 32px 0;font-size:15px;line-height:1.8;color:${C.body};`, escapeHtml(lead)),
     cell('padding:24px 32px 0;', `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.well}" style="border-collapse:separate;background-color:${C.well};border:1px solid ${C.edge};border-radius:${R / 2}px;box-shadow:inset 0 2px 8px rgba(0,0,0,.45);">
 <tr><td style="padding:16px 20px 15px;border-bottom:1px dashed ${C.edge};"><div style="font-size:12px;color:${C.muted};">${escapeHtml(t.ticket)}</div><div style="margin-top:4px;font-family:Consolas,'SFMono-Regular',monospace;font-size:21px;font-weight:bold;letter-spacing:1px;color:${C.text};white-space:nowrap;">${escapeHtml(ticket)}</div></td></tr>
 <tr><td style="padding:9px 20px 11px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${fact(t.topic, topic)}${fact(t.time, when(date, lang))}</table></td></tr></table>`),
@@ -162,10 +168,10 @@ export function autoReply({ type, lang, ticket, date }) {
     cell(`padding:18px 32px 22px;border-top:1px solid ${C.edge};font-size:12px;line-height:1.7;color:${C.muted};`, `${escapeHtml(t.auto)} ${escapeHtml(t.ignore)}`),
   ].join('\n');
 
-  const text = [t.title, '', t.lead, '', `${t.ticket}: ${ticket}`, `${t.topic}: ${topic}`, `${t.time}: ${when(date, lang)}`, '', t.more, '', t.safety,
+  const text = [t.title, '', lead, '', `${t.ticket}: ${ticket}`, `${t.topic}: ${topic}`, `${t.time}: ${when(date, lang)}`, '', t.more, '', t.safety,
     '', `${t.auto} ${t.ignore}`, `Edenova Games · ${SITE}`].join('\n');
 
-  return { subject: t.subject(ticket), text, html: layout({ lang, preheader: `${t.lead} ${ticket}`, accent, badge: `${t.badge} · ${topic}`, rows, footer: brandFooter(date) }) };
+  return { subject: t.subject(ticket), text, html: layout({ lang, preheader: `${lead} ${ticket}`, accent, badge: `${t.badge} · ${topic}`, rows, footer: brandFooter(date) }) };
 }
 
 // 팀이 받는 메일. 방문자가 쓴 글은 모두 이스케이프한다. '■ ' 로 시작하는 줄은 항목 제목이다.

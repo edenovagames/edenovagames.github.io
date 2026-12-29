@@ -595,7 +595,7 @@
     var sentFields = topic().fields;
     var sentFiles = attached.slice();
     // 파일을 읽는 사이에 주제를 바꿔도 누를 때의 내용을 보낸다.
-    var data = { type: typeId, lang: lang, replyTo: address, subject: title(), body: message(), token: token, website: trap.value };
+    var data = { type: typeId, topic: topicId, lang: lang, replyTo: address, subject: title(), body: message(), token: token, website: trap.value };
     Promise.all(sentFiles.map(encodeFile)).then(function (files) {
       if (files.length) data.files = files;
       return fetch(SEND.url, {

@@ -24,7 +24,7 @@ for (const lang of ['ko', 'en']) {
   writeFileSync(new URL(`letter.${lang}.html`, out), sent.html);
   for (const type of Object.keys(TOPICS)) {
     list.push({ file: `letter.${lang}.html`, kind: 'letter', type, lang, subject: sent.subject });
-    const reply = autoReply({ type, lang, ticket, date });
+    const reply = autoReply({ type, topic: 'proposal', lang, ticket, date });
     const inquiry = inquiryMail({ type, lang, ticket, date, replyTo: 'visitor@example.com', ...sample[lang] });
     for (const [kind, mail] of [['auto-reply', reply], ['inquiry', inquiry]]) {
       const file = `${kind}.${type}.${lang}.html`;
