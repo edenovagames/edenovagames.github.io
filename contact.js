@@ -63,6 +63,107 @@
     }
   };
 
+  // 빈칸에 흐리게 보이는 도움말. 항목 이름으로 찾는다.
+  var HINTS = {
+    en: {
+      'Product and version': 'e.g. Ezer 1.0',
+      'Operating system': 'e.g. Windows 11',
+      'The problem': 'What is happening, and since when',
+      'What you have tried': 'e.g. restarting, reinstalling',
+      'What happened': 'What you saw, including any error message',
+      'Steps to reproduce': 'e.g. 1. Launch  2. Open settings',
+      'What you expected': 'What should have happened',
+      'Product': 'e.g. Ezer, ToolDeck',
+      'What you want to do': 'The result you want',
+      'Where you got stuck': 'Which screen or step',
+      'The feature you would like': 'How it should work',
+      'When you would use it': 'When and why you need it',
+      'Your question': 'What you would like to know',
+      'Name and organization': 'e.g. Alex Kim, Example Co.',
+      'What it is about': 'In one line',
+      'Details': 'Background and what you need from us',
+      'Company and contact person': 'e.g. Example Co., Alex Kim',
+      'Proposal': 'The goal and key points',
+      'Timeline': 'Start date and duration',
+      'References': 'Links to a deck or website',
+      'Kind of partnership': 'e.g. co-marketing, distribution',
+      'What each side brings': 'What you offer and what you hope for',
+      'Your name or team': 'Your name, alias or team',
+      'What you would like to make together': 'The idea and your role',
+      'Previous work': 'Portfolio links',
+      'Platform and your role': 'e.g. store review team',
+      'Product concerned': 'e.g. Ezer, ToolDeck',
+      'Reference or case number': 'The number your platform assigned',
+      'Request and deadline': 'Action needed and due date',
+      'Store where you bought it': 'e.g. Steam, Google Play',
+      'Order number': 'The number on your receipt',
+      'Purchase date': 'e.g. 2026-12-01',
+      'Reason for the refund': 'Why you want a refund',
+      'Store or payment service': 'e.g. Google Play, PayPal',
+      'Order or subscription number': 'The number on your receipt',
+      'Your request': 'What you would like us to do',
+      'Name or company': 'Who made the purchase',
+      'Billing date and amount': 'e.g. 2026-12-01, US$10',
+      'Product or address affected': 'Product name or URL',
+      'What the vulnerability is': 'What is wrong',
+      'Possible impact': 'Who could be affected, and how',
+      'What happened and when': 'The events and their dates',
+      'What you would like us to do': 'e.g. lock or recover the account',
+      'Account or identifier you used': 'e.g. the email you signed up with',
+      'What you want to see or correct': 'Which data and what to do with it',
+      'What you want deleted': 'e.g. account data, usage history'
+    },
+    ko: {
+      '제품과 버전': '예: Ezer 1.0',
+      '사용 환경(운영체제 등)': '예: Windows 11',
+      '겪고 있는 문제': '언제부터, 어떤 증상인지',
+      '시도해 본 방법': '예: 다시 실행, 재설치',
+      '일어난 일': '화면에 보인 현상이나 오류 문구',
+      '다시 나타나게 하는 순서': '예: 1. 실행  2. 설정 열기',
+      '기대한 동작': '원래 어떻게 되어야 했는지',
+      '제품': '예: Ezer, ToolDeck',
+      '하고 싶은 작업': '얻고 싶은 결과',
+      '막힌 부분': '어느 화면, 어느 단계인지',
+      '원하는 기능': '어떻게 동작하면 좋을지',
+      '필요한 상황': '언제, 왜 필요한지',
+      '문의 내용': '궁금한 점',
+      '이름과 소속': '예: 홍길동, ○○회사',
+      '어떤 일인가요': '한 줄로 간단히',
+      '자세한 내용': '배경과 원하시는 답변',
+      '회사명과 담당자': '예: ○○회사, 홍길동',
+      '제안 내용': '목적과 주요 내용',
+      '희망 일정': '시작 시점과 기간',
+      '참고 자료': '소개 자료나 웹사이트 링크',
+      '제휴 형태': '예: 공동 마케팅, 유통',
+      '서로 기대하는 것': '제공하는 것과 원하는 것',
+      '이름 또는 팀': '활동명이나 팀 이름',
+      '함께 하고 싶은 작업': '만들고 싶은 것과 맡을 역할',
+      '이전 작업물': '포트폴리오 링크',
+      '플랫폼과 담당 업무': '예: ○○스토어 심사팀',
+      '해당 제품': '예: Ezer, ToolDeck',
+      '참조 번호(사례 번호)': '플랫폼에서 부여한 번호',
+      '요청 사항과 기한': '필요한 조치와 마감일',
+      '구입한 곳(스토어)': '예: Steam, Google Play',
+      '주문 번호': '영수증에 적힌 번호',
+      '결제일': '예: 2026-12-01',
+      '환불 사유': '환불을 원하시는 이유',
+      '스토어 또는 결제 서비스': '예: Google Play, PayPal',
+      '주문 번호 또는 구독 번호': '영수증에 적힌 번호',
+      '요청 사항': '원하시는 처리',
+      '이름 또는 회사명': '결제한 사람이나 회사',
+      '청구일과 금액': '예: 2026-12-01, 10,000원',
+      '해당 제품 또는 주소': '제품 이름이나 웹 주소(URL)',
+      '취약점 설명': '어떤 문제가 있는지',
+      '재현 순서': '확인할 수 있는 단계',
+      '예상되는 영향': '누가, 어떤 피해를 볼 수 있는지',
+      '일어난 일과 시점': '언제, 어떤 일이 있었는지',
+      '원하시는 조치': '예: 계정 잠금, 복구',
+      '사용하신 계정 또는 식별 정보': '예: 가입한 이메일 주소',
+      '확인하거나 고칠 내용': '대상 정보와 원하시는 처리',
+      '삭제를 원하는 정보': '예: 계정 정보, 이용 기록'
+    }
+  };
+
   // 한 유형의 항목 이름들. 메일에는 '■ 이름' 아래에 적은 내용이 들어간다.
   function fields() { return Array.prototype.slice.call(arguments); }
 
@@ -264,6 +365,7 @@
       area.rows = 2;
       area.spellcheck = false;
       area.value = answers[name] || '';
+      area.placeholder = HINTS[lang][name] || '';
       area.addEventListener('input', function () { answers[name] = area.value; saveDraft(); grow(area); });
       label.appendChild(text);
       label.appendChild(area);

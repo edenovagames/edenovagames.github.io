@@ -22,6 +22,7 @@
 .answer textarea{display:block;min-height:84px;padding:12px 14px;background:var(--deep);line-height:1.75;resize:vertical;overflow:hidden}
 .answer:only-child textarea{min-height:200px}
 input.control{height:52px;padding:0 16px}
+.subject-box input::placeholder,.answer textarea::placeholder{color:#6f7278}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #turnstile{margin-top:12px}
 .send-row button:disabled{opacity:.6;cursor:default;transform:none}
