@@ -37,6 +37,10 @@
       home: 'Back to home',
       needReply: 'Enter the email address we should reply to.',
       needText: 'Write your message first.',
+      count: '{used} / {max}',
+      countOver: '{used} / {max} · {over} over',
+      tooMany: 'The limit is {max} characters. Shorten this by {over}.',
+      attachLong: ' Longer material can be attached as a file.',
       needCheck: 'Complete the spam check above, then press Send again.',
       checking: 'Still running the spam check. Press Send again in a moment.',
       sendFailed: 'Could not send. Press Copy all and email it yourself.',
@@ -65,6 +69,10 @@
       home: '홈으로',
       needReply: '답장받으실 이메일 주소를 적어 주세요.',
       needText: '내용을 적어 주세요.',
+      count: '{used} / {max}자',
+      countOver: '{used} / {max}자 · {over}자 초과',
+      tooMany: '{max}자까지 보낼 수 있습니다. {over}자를 줄여 주세요.',
+      attachLong: ' 긴 내용은 파일로 첨부해 주세요.',
       needCheck: '위의 스팸 확인을 마친 뒤 다시 눌러 주세요.',
       checking: '스팸 확인 중입니다. 잠시 후 다시 눌러 주세요.',
       sendFailed: '보내지 못했습니다. 전체 복사를 눌러 메일로 직접 보내 주세요.',
@@ -100,8 +108,8 @@
       'References': 'Links to a deck or website',
       'Kind of partnership': 'e.g. co-marketing, distribution',
       'What each side brings': 'What you offer and what you hope for',
-      'Your name or team': 'Your name, alias or team',
-      'What you would like to make together': 'The idea and your role',
+      'Your name or team': 'e.g. Alex Kim, Example Studio',
+      'What you would like to make together': 'The idea, and the part you would handle',
       'Previous work': 'Portfolio links',
       'Platform and your role': 'e.g. store review team',
       'Product concerned': 'e.g. Ezer, ToolDeck',
@@ -148,8 +156,8 @@
       '참고 자료': '소개 자료나 웹사이트 링크',
       '제휴 형태': '예: 공동 마케팅, 유통',
       '서로 기대하는 것': '제공하는 것과 원하는 것',
-      '이름 또는 팀': '활동명이나 팀 이름',
-      '함께 하고 싶은 작업': '만들고 싶은 것과 맡을 역할',
+      '이름 또는 팀': '예: 홍길동, ○○팀',
+      '함께 하고 싶은 작업': '만들고 싶은 것과 본인이 맡을 부분',
       '이전 작업물': '포트폴리오 링크',
       '플랫폼과 담당 업무': '예: ○○스토어 심사팀',
       '해당 제품': '예: Ezer, ToolDeck',
@@ -175,6 +183,35 @@
       '삭제를 원하는 정보': '예: 계정 정보, 이용 기록'
     }
   };
+
+  // 항목마다 보낼 수 있는 글자 수. 이름·번호는 짧게, 설명을 적는 칸은 길게 둔다.
+  // 넘겨 적은 것은 자르지 않고(붙여넣은 글의 뒷부분이 말없이 사라지지 않게) 보낼 때 막는다.
+  // 한 주제의 합은 Worker 의 본문 한도(20000)보다 작아야 한다.
+  var LIMIT_GROUPS = {
+    100: ['Product and version', 'Product', 'Your name or team', 'Name or company', 'Store where you bought it', 'Store or payment service',
+      'Order number', 'Order or subscription number', 'Purchase date', 'Reference or case number', 'Product concerned',
+      '제품과 버전', '제품', '이름 또는 팀', '이름 또는 회사명', '구입한 곳(스토어)', '스토어 또는 결제 서비스',
+      '주문 번호', '주문 번호 또는 구독 번호', '결제일', '참조 번호(사례 번호)', '해당 제품'],
+    200: ['Operating system', 'Name and organization', 'Company and contact person', 'Platform and your role', 'Billing date and amount',
+      'Kind of partnership', 'What it is about', 'Timeline', 'Account or identifier you used',
+      '사용 환경(운영체제 등)', '이름과 소속', '회사명과 담당자', '플랫폼과 담당 업무', '청구일과 금액',
+      '제휴 형태', '어떤 일인가요', '희망 일정', '사용하신 계정 또는 식별 정보'],
+    500: ['Product or address affected', '해당 제품 또는 주소'],
+    1000: ['References', 'Previous work', 'What you want to do', 'Where you got stuck', 'What you expected', 'When you would use it',
+      'Reason for the refund', 'Your request', 'What you would like us to do', 'Possible impact', 'What you want to see or correct', 'What you want deleted',
+      '참고 자료', '이전 작업물', '하고 싶은 작업', '막힌 부분', '기대한 동작', '필요한 상황',
+      '환불 사유', '요청 사항', '원하시는 조치', '예상되는 영향', '확인하거나 고칠 내용', '삭제를 원하는 정보'],
+    2000: ['The problem', 'What you have tried', 'What happened', 'The feature you would like', 'What each side brings',
+      'What you would like to make together', 'What happened and when', 'Request and deadline',
+      '겪고 있는 문제', '시도해 본 방법', '일어난 일', '원하는 기능', '서로 기대하는 것',
+      '함께 하고 싶은 작업', '일어난 일과 시점', '요청 사항과 기한'],
+    3000: ['Your question', 'Details', 'Proposal', 'What the vulnerability is', 'Steps to reproduce',
+      '문의 내용', '자세한 내용', '제안 내용', '취약점 설명', '다시 나타나게 하는 순서', '재현 순서']
+  };
+  var LIMITS = Object.create(null);
+  Object.keys(LIMIT_GROUPS).forEach(function (max) {
+    LIMIT_GROUPS[max].forEach(function (name) { LIMITS[name] = Number(max); });
+  });
 
   // 한 유형의 항목 이름들. 메일에는 '■ 이름' 아래에 적은 내용이 들어간다.
   function fields() { return Array.prototype.slice.call(arguments); }
@@ -361,6 +398,10 @@
     })).join('\n\n');
   }
 
+  function phrase(text, values) {
+    return text.replace(/\{(\w+)\}/g, function (all, key) { return values[key].toLocaleString('en-US'); });
+  }
+
   function grow(area) {
     area.style.height = 'auto';
     area.style.height = (area.scrollHeight + 2) + 'px';
@@ -372,7 +413,9 @@
     var shown = topic().fields;
     tag.textContent = '[' + topic().label + ']';
     answersBox.textContent = '';
-    shown.forEach(function (name) {
+    shown.forEach(function (name, index) {
+      var max = LIMITS[name];
+      var count = document.createElement('small');
       var label = document.createElement('label');
       var text = document.createElement('span');
       var area = document.createElement('textarea');
@@ -383,9 +426,26 @@
       area.spellcheck = false;
       area.value = answers[name] || '';
       area.placeholder = HINTS[lang][name] || '';
-      area.addEventListener('input', function () { answers[name] = area.value; saveDraft(); grow(area); });
+      // 글자 수가 항목 이름에 섞여 읽히지 않게 이름과 설명을 따로 잇는다.
+      text.id = 'answer-name-' + index;
+      count.id = 'answer-count-' + index;
+      count.className = 'count';
+      area.setAttribute('aria-labelledby', text.id);
+      area.setAttribute('aria-describedby', count.id);
+      // 글자 수는 한도의 80%를 넘겼을 때만 보인다.
+      function measure() {
+        var used = area.value.length;
+        var over = used - max;
+        count.hidden = used < max * 0.8;
+        count.textContent = count.hidden ? '' : phrase(over > 0 ? ui.countOver : ui.count, { used: used, max: max, over: over });
+        label.classList.toggle('over', over > 0);
+        area.setAttribute('aria-invalid', over > 0);
+      }
+      area.addEventListener('input', function () { answers[name] = area.value; saveDraft(); measure(); grow(area); });
+      measure();
       label.appendChild(text);
       label.appendChild(area);
+      label.appendChild(count);
       answersBox.appendChild(label);
     });
     growAll();
@@ -451,7 +511,21 @@
     return 'mailto:' + to + '?subject=' + s + '&body=' + b;
   }
 
+  // 한도를 넘긴 칸이 있으면 그 칸에 알리고 true.
+  function overLimit() {
+    var areas = answersBox.querySelectorAll('textarea');
+    return topic().fields.some(function (name, index) {
+      var max = LIMITS[name];
+      var over = areas[index].value.length - max;
+      if (over <= 0) return false;
+      // 긴 설명 칸만, 첨부할 수 있을 때 파일을 권한다.
+      warn(phrase(ui.tooMany, { max: max, over: over }) + (direct && max >= 1000 ? ui.attachLong : ''), areas[index]);
+      return true;
+    });
+  }
+
   function send(via) {
+    if (overLimit()) return;
     var to = recipient();
     var text = message();
     var url = composeUrl(via, to, title(), text);
@@ -588,6 +662,7 @@
     var address = reply.value.trim();
     if (!address || !reply.checkValidity()) { warn(ui.needReply, reply); return; }
     if (!written()) { warn(ui.needText, answersBox.querySelector('textarea')); return; }
+    if (overLimit()) return;
     var token = widget !== undefined && window.turnstile.getResponse(widget);
     if (!token) { say(checkFailed ? ui.sendFailed : checkShown ? ui.needCheck : ui.checking); return; }
     setBusy(true);

@@ -21,6 +21,10 @@
 .answer span:before{content:"■ ";color:var(--gold)}
 .answer textarea{display:block;min-height:84px;padding:12px 14px;background:var(--deep);line-height:1.75;resize:vertical;overflow:hidden}
 .answer:only-child textarea{min-height:200px}
+.count{display:block;margin-top:6px;color:var(--muted);font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.answer.over .count{color:#f28b82}
+.answer.over textarea{border-color:#f28b82}
+.answer.over textarea:focus{box-shadow:0 0 0 1px #f28b82}
 input.control{height:52px;padding:0 16px}
 .subject-box input::placeholder,.answer textarea::placeholder{color:#6f7278}
 .file-list{margin:0;padding:0;list-style:none}
