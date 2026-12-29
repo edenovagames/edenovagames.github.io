@@ -38,11 +38,38 @@ export function quotedPrintable(text) {
   }).join('\r\n');
 }
 
-// 글만 있는 본문과 HTML 본문을 함께 담는다(multipart/alternative).
-export function buildMessage({ from, fromName, to, replyTo, subject, text, html, headers = {}, date, id }) {
+// 파일 이름의 한글은 RFC 2231 로 바꾼다.
+const encodeParameter = text => encodeURIComponent(text).replace(/['()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+
+// 글만 있는 본문과 HTML 본문을 함께 담는다(multipart/alternative). 첨부 파일이 있으면 multipart/mixed 로 감싼다.
+// attachments 는 { name, type, data } 이고 data 는 76자 안으로 줄을 나눈 base64 다.
+export function buildMessage({ from, fromName, to, replyTo, subject, text, html, headers = {}, attachments = [], date, id }) {
   // quoted-printable 안에서는 나올 수 없는 '=_' 로 경계를 시작한다.
   const boundary = `=_${id}`;
   const part = (type, content) => [`--${boundary}`, `Content-Type: ${type}; charset=UTF-8`, 'Content-Transfer-Encoding: quoted-printable', '', quotedPrintable(content)];
+  const alternative = [
+    `Content-Type: multipart/alternative; boundary="${boundary}"`,
+    '',
+    ...part('text/plain', text),
+    ...part('text/html', html),
+    `--${boundary}--`,
+  ];
+  const mixed = `=_mixed_${id}`;
+  const content = !attachments.length ? alternative : [
+    `Content-Type: multipart/mixed; boundary="${mixed}"`,
+    '',
+    `--${mixed}`,
+    ...alternative,
+    ...attachments.flatMap(({ name, type, data }) => [
+      `--${mixed}`,
+      `Content-Type: ${type}; name="${encodeHeader(name)}"`,
+      `Content-Disposition: attachment; filename*=UTF-8''${encodeParameter(name)}`,
+      'Content-Transfer-Encoding: base64',
+      '',
+      data,
+    ]),
+    `--${mixed}--`,
+  ];
   return [
     `From: ${fromName} <${from}>`,
     `To: <${to}>`,
@@ -52,11 +79,7 @@ export function buildMessage({ from, fromName, to, replyTo, subject, text, html,
     `Message-ID: <${id}@edenovagames.com>`,
     ...Object.entries(headers).map(([name, value]) => `${name}: ${value}`),
     'MIME-Version: 1.0',
-    `Content-Type: multipart/alternative; boundary="${boundary}"`,
-    '',
-    ...part('text/plain', text),
-    ...part('text/html', html),
-    `--${boundary}--`,
+    ...content,
   ].join('\r\n');
 }
 

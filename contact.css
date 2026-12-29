@@ -23,6 +23,13 @@
 .answer:only-child textarea{min-height:200px}
 input.control{height:52px;padding:0 16px}
 .subject-box input::placeholder,.answer textarea::placeholder{color:#6f7278}
+.file-list{margin:0;padding:0;list-style:none}
+.file-list li{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:6px 8px 6px 14px;border:1px solid var(--line);border-radius:3px;background:var(--surface);font:14px var(--write)}
+.file-list span{flex:1;min-width:0;overflow-wrap:anywhere}
+.file-list small{color:var(--muted);font-size:12px;white-space:nowrap}
+.file-list button{min-height:36px;padding:0 10px;border:0;background:none;color:#c9c9c7;font:600 12px var(--write);cursor:pointer}
+.file-list button:hover{color:var(--gold-soft)}
+.file-add{min-height:44px;padding:0 18px;border-radius:3px;font:700 13px var(--write);cursor:pointer}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #turnstile{margin-top:12px}
 .send-row button:disabled{opacity:.6;cursor:default;transform:none}

@@ -1,6 +1,6 @@
 // 문의 작성 페이지(compose): 주소의 ?type= 에 따라 별칭 주소와 양식이 정해지고, 방문자의 메일 앱이나 웹메일 쓰기 화면으로 넘긴다.
 // 양식의 머리말과 항목 이름은 고칠 수 없는 글자이고, 방문자는 항목 아래 칸에만 적는다.
-// '문의 보내기' 한 번으로 Worker(_mailer/)가 보낸다. SEND 를 비우면 방문자의 메일 쓰기 화면을 여는 방식으로 돌아간다.
+// '문의 보내기' 한 번으로 Worker(_mailer/)가 첨부 파일과 함께 보낸다. SEND 를 비우면 방문자의 메일 쓰기 화면을 여는 방식으로 돌아간다.
 // 적던 글은 그 탭의 sessionStorage 에 남긴다.
 // 주제는 contact 페이지에서 고른다. 영어·한국어 페이지가 함께 쓴다(<html lang>).
 (function () {
@@ -11,6 +11,10 @@
   // mailto: 의 2000자 남짓한 제한은 Windows 것이라 휴대폰 등에서는 넉넉히 넘긴다.
   var MAX_MAILTO = /Windows/.test(navigator.userAgent) ? 1900 : 30000;
   var MAX_WEB = 7000;
+  // 첨부할 수 있는 이미지·문서 형식과 한도. Worker(_mailer/worker.js)도 같은 값으로 다시 확인한다.
+  var FILE_NAME = /\.(png|jpe?g|gif|webp|bmp|heic|heif|pdf|txt|log|md|csv|rtf|docx?|xlsx?|pptx?|odt|ods|odp|hwpx?)$/i;
+  var MAX_FILES = 5;
+  var MAX_FILE_BYTES = 10 * 1024 * 1024;
 
   var UI = {
     en: {
@@ -35,7 +39,11 @@
       needText: 'Write your message first.',
       needCheck: 'Complete the spam check above, then press Send again.',
       checking: 'Still running the spam check. Press Send again in a moment.',
-      sendFailed: 'Could not send. Press Copy all and email it yourself.'
+      sendFailed: 'Could not send. Press Copy all and email it yourself.',
+      removeFile: 'Remove',
+      fileType: 'Only image and document files can be attached.',
+      fileLimit: 'You can attach up to 5 files, 10 MB in total.',
+      fileRead: 'Could not read a file. Remove it and add it again.'
     },
     ko: {
       greeting: '안녕하세요, Edenova Games 팀.',
@@ -59,7 +67,11 @@
       needText: '내용을 적어 주세요.',
       needCheck: '위의 스팸 확인을 마친 뒤 다시 눌러 주세요.',
       checking: '스팸 확인 중입니다. 잠시 후 다시 눌러 주세요.',
-      sendFailed: '보내지 못했습니다. 전체 복사를 눌러 메일로 직접 보내 주세요.'
+      sendFailed: '보내지 못했습니다. 전체 복사를 눌러 메일로 직접 보내 주세요.',
+      removeFile: '삭제',
+      fileType: '이미지와 문서 파일만 첨부할 수 있습니다.',
+      fileLimit: '첨부 파일은 5개, 합계 10MB까지입니다.',
+      fileRead: '파일을 읽지 못했습니다. 삭제한 뒤 다시 추가해 주세요.'
     }
   };
 
@@ -310,6 +322,11 @@
   var reply = document.getElementById('reply');
   var trap = document.getElementById('website');
   var sendButton = form.querySelector('[type=submit]');
+  var picker = document.getElementById('files');
+  var fileList = document.getElementById('file-list');
+  var fileError = document.getElementById('file-error');
+  // 고른 첨부 파일. 글과 달리 새로고침하면 남지 않는다.
+  var attached = [];
   var widget, busy = false, checkFailed = false, checkShown = false;
   var langLink = document.querySelector('.site-header nav a[hreflang]');
   var langHref = langLink.getAttribute('href');
@@ -473,6 +490,64 @@
     sendButton.textContent = on ? ui.sending : ui.send;
   }
 
+  function fileSize(bytes) {
+    return bytes < 1024 * 1024 ? Math.max(1, Math.round(bytes / 1024)) + ' KB' : (bytes / 1024 / 1024).toFixed(1) + ' MB';
+  }
+
+  function showFiles() {
+    fileList.textContent = '';
+    attached.forEach(function (file) {
+      var item = document.createElement('li');
+      var name = document.createElement('span');
+      var size = document.createElement('small');
+      var remove = document.createElement('button');
+      name.textContent = file.name;
+      size.textContent = fileSize(file.size);
+      remove.type = 'button';
+      remove.textContent = ui.removeFile;
+      remove.setAttribute('aria-label', ui.removeFile + ': ' + file.name);
+      remove.addEventListener('click', function () {
+        attached.splice(attached.indexOf(file), 1);
+        fileError.textContent = '';
+        showFiles();
+        document.getElementById('file-add').focus();
+      });
+      item.appendChild(name);
+      item.appendChild(size);
+      item.appendChild(remove);
+      fileList.appendChild(item);
+    });
+  }
+
+  function addFiles(files) {
+    var total = attached.reduce(function (sum, file) { return sum + file.size; }, 0);
+    fileError.textContent = '';
+    Array.prototype.forEach.call(files, function (file) {
+      var same = attached.some(function (other) {
+        return other.name === file.name && other.size === file.size && other.lastModified === file.lastModified;
+      });
+      if (same) return;
+      if (!FILE_NAME.test(file.name)) fileError.textContent = ui.fileType;
+      else if (!file.size) fileError.textContent = ui.fileRead;
+      else if (attached.length >= MAX_FILES || total + file.size > MAX_FILE_BYTES) fileError.textContent = ui.fileLimit;
+      else { attached.push(file); total += file.size; }
+    });
+    showFiles();
+  }
+
+  // 파일 내용은 메일에 그대로 넣을 수 있게 76자마다 줄을 나눈 base64 로 보낸다.
+  function encodeFile(file) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onload = function () {
+        var data = reader.result.slice(reader.result.indexOf(',') + 1);
+        resolve({ name: file.name, data: data.replace(/.{76}/g, '$&\r\n') });
+      };
+      reader.onerror = function () { reject(new Error('file')); };
+      reader.readAsDataURL(file);
+    });
+  }
+
   // 보낸 뒤에는 양식 대신 접수 결과를 보인다.
   function showDone(ticket, address) {
     function add(parent, tag, className, text) {
@@ -518,12 +593,18 @@
     setBusy(true);
     say('');
     var sentFields = topic().fields;
-    fetch(SEND.url, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ type: typeId, lang: lang, replyTo: address, subject: title(), body: message(), token: token, website: trap.value }),
-      // 응답이 없으면 '보내는 중'에 머물지 않고 실패를 알린다.
-      signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(40000) : undefined
+    var sentFiles = attached.slice();
+    // 파일을 읽는 사이에 주제를 바꿔도 누를 때의 내용을 보낸다.
+    var data = { type: typeId, lang: lang, replyTo: address, subject: title(), body: message(), token: token, website: trap.value };
+    Promise.all(sentFiles.map(encodeFile)).then(function (files) {
+      if (files.length) data.files = files;
+      return fetch(SEND.url, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(data),
+        // 응답이 없으면 '보내는 중'에 머물지 않고 실패를 알린다. 파일은 올리는 데 오래 걸릴 수 있다.
+        signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(files.length ? 180000 : 40000) : undefined
+      });
     }).then(function (response) {
       if (!response.ok) throw new Error(response.status);
       return response.json();
@@ -531,11 +612,14 @@
       // 보낸 글은 지워 같은 문의를 두 번 보내지 않게 한다.
       sentFields.forEach(function (name) { delete answers[name]; });
       subject.value = '';
+      attached = attached.filter(function (file) { return sentFiles.indexOf(file) < 0; });
+      fileError.textContent = '';
+      showFiles();
       saveDraft();
       fill();
       showDone(result.ticket, address);
-    }).catch(function () {
-      say(ui.sendFailed);
+    }).catch(function (error) {
+      say(error.message === 'file' ? ui.fileRead : ui.sendFailed);
     }).then(function () {
       setBusy(false);
       // 확인 값은 한 번만 쓸 수 있다.
@@ -546,6 +630,13 @@
   // 원클릭 전송이 켜지면 답장 주소 칸을 보이고 메일 화면 버튼들은 없앤다.
   function useDirect() {
     document.getElementById('reply-field').hidden = false;
+    document.getElementById('file-field').hidden = false;
+    document.getElementById('file-add').addEventListener('click', function () { picker.click(); });
+    picker.addEventListener('change', function () {
+      addFiles(picker.files);
+      // 지운 파일을 다시 고를 수 있게 비운다.
+      picker.value = '';
+    });
     document.getElementById('send-gmail').remove();
     document.getElementById('send-outlook').remove();
     sendButton.textContent = ui.send;
