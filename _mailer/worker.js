@@ -19,6 +19,8 @@ import { autoReply, inquiryMail, ticketId } from './templates.js';
 const ORIGIN = 'https://edenovagames.com';
 const TYPES = ['support', 'contact', 'business', 'billing', 'security', 'privacy'];
 const NO_REPLY = /^(no-?reply|mailer-daemon|postmaster|bounces?)@/i;
+// 우리 이름이 들어간 도메인은 답장받을 주소로 받지 않는다(TLD·하위 도메인·대소문자 무관). contact.js 도 같은 규칙으로 미리 알린다.
+const OWN_DOMAIN = /@.*edenovagames/i;
 const EMAIL = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+$/;
 
 // 첨부할 수 있는 이미지·문서 형식. 메일에 적는 형식은 방문자의 말이 아니라 확장자로 정한다.
@@ -146,7 +148,7 @@ export class Mailer extends DurableObject {
     const { type, topic, replyTo, subject, body, token, website } = data || {};
     const lang = data?.lang === 'ko' ? 'ko' : 'en';
     if (![type, replyTo, subject, body, token].every(v => typeof v === 'string')
-      || !TYPES.includes(type) || replyTo.length > 254 || !EMAIL.test(replyTo)
+      || !TYPES.includes(type) || replyTo.length > 254 || !EMAIL.test(replyTo) || OWN_DOMAIN.test(replyTo)
       || !subject.trim() || subject.length > 250 || !body.trim() || body.length > 20000) {
       return reply(400, { error: 'invalid' });
     }

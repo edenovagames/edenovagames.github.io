@@ -10,6 +10,8 @@
 .control{width:100%;border:1px solid rgba(255,255,255,.16);border-radius:3px;background:var(--surface);color:var(--text);font-family:var(--write);font-size:16px;transition:border-color .2s}
 .control:hover{border-color:rgba(255,255,255,.3)}
 .control:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.control[aria-invalid=true]{border-color:#f28b82}
+.control[aria-invalid=true]:focus{box-shadow:0 0 0 1px #f28b82}
 .subject-box{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;min-height:52px;padding:4px 16px}
 .subject-box:focus-within{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
 .subject-box span{color:var(--gold-soft);font-weight:600}
@@ -35,7 +37,7 @@ input.control{height:52px;padding:0 16px}
 .file-formats{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;width:100%;margin:6px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.6;text-align:left}
 .file-formats dt{color:#c9c9c7;font-weight:600}
 .file-formats dd{margin:0}
-#file-error{color:#f28b82;white-space:pre-line;overflow-wrap:anywhere}
+#file-error,#reply-error{color:#f28b82;white-space:pre-line;overflow-wrap:anywhere}
 /* 파일을 끌고 있는 동안: 상자와 화면 테두리를 밝히고, 상자가 화면 밖이어도 보이게 아래에 안내를 띄운다. */
 .file-drag .dropzone{border-color:var(--gold);background:rgba(230,182,82,.12)}
 .file-drag .drop-icon{transform:translateY(-3px)}

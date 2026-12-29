@@ -19,6 +19,8 @@
   var EXTENSIONS = FORMATS.image.concat(FORMATS.document);
   var FILE_NAME = new RegExp('\\.(' + EXTENSIONS.join('|') + ')$', 'i');
   var MAX_FILES = 5;
+  // @ 뒤에 이 이름이 들어간 주소는 답장받을 주소로 받지 않는다(TLD·하위 도메인·대소문자 무관). Worker 도 같은 규칙으로 막는다.
+  var OWN_DOMAIN = /@.*edenovagames/i;
   var MAX_FILE_MB = 30;
   var MAX_FILE_BYTES = MAX_FILE_MB * 1024 * 1024;
 
@@ -42,6 +44,7 @@
       again: 'Write another message',
       home: 'Back to home',
       needReply: 'Enter the email address we should reply to.',
+      ownReply: 'We cannot reply to an address with “edenovagames” after the @. Please enter a different email address.',
       needText: 'Write your message first.',
       count: '{used} / {max}',
       countOver: '{used} / {max} · {over} over',
@@ -81,6 +84,7 @@
       again: '새 문의 작성',
       home: '홈으로',
       needReply: '답장받으실 이메일 주소를 적어 주세요.',
+      ownReply: '@ 뒤에 edenovagames가 들어간 주소로는 답장을 받으실 수 없습니다. 다른 이메일 주소를 적어 주세요.',
       needText: '내용을 적어 주세요.',
       count: '{used} / {max}자',
       countOver: '{used} / {max}자 · {over}자 초과',
@@ -377,6 +381,7 @@
   var status = document.getElementById('status');
   var direct = !!(SEND.url && SEND.siteKey);
   var reply = document.getElementById('reply');
+  var replyError = document.getElementById('reply-error');
   var trap = document.getElementById('website');
   var sendButton = form.querySelector('[type=submit]');
   var picker = document.getElementById('files');
@@ -582,6 +587,16 @@
     field.reportValidity();
   }
 
+  // 받을 수 없는 주소는 다 적기를 기다리지 않고 칸 바로 아래에 알린다. 이미 들어간 이름은 더 적는다고 없어지지 않는다.
+  function replyAllowed() {
+    var blocked = OWN_DOMAIN.test(reply.value);
+    var text = blocked ? ui.ownReply : '';
+    // 같은 글을 다시 넣으면 화면 읽기 프로그램이 글자마다 되풀이해 읽는다.
+    if (replyError.textContent !== text) replyError.textContent = text;
+    reply.setAttribute('aria-invalid', blocked);
+    return !blocked;
+  }
+
   function setBusy(on) {
     busy = sendButton.disabled = fileAdd.disabled = on;
     sendButton.setAttribute('aria-busy', on);
@@ -751,6 +766,7 @@
   function sendDirect() {
     if (busy) return;
     var address = reply.value.trim();
+    if (!replyAllowed()) { say(''); reply.focus(); return; }
     if (!address || !reply.checkValidity()) { warn(ui.needReply, reply); return; }
     if (!written()) { warn(ui.needText, answersBox.querySelector('textarea')); return; }
     if (overLimit()) return;
@@ -799,6 +815,7 @@
   // 원클릭 전송이 켜지면 답장 주소 칸을 보이고 메일 화면 버튼들은 없앤다.
   function useDirect() {
     document.getElementById('reply-field').hidden = false;
+    reply.addEventListener('input', replyAllowed);
     document.getElementById('file-field').hidden = false;
     document.getElementById('file-rule').textContent = phrase(ui.fileRule, { count: MAX_FILES, size: MAX_FILE_MB });
     Object.keys(FORMATS).forEach(function (kind) {
