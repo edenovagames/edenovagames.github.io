@@ -4,6 +4,9 @@
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  // 메일을 만들고 보내는 일은 CPU 한도가 넉넉한 Durable Object 가 한다(무료 플랜에 포함). 저장소는 쓰지 않는다.
+  "durable_objects": { "bindings": [{ "name": "MAILER", "class_name": "Mailer" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Mailer"] }],
   // 같은 주소로 보내는 접수 확인은 1분에 2통까지.
   "ratelimits": [{ "name": "REPLY_LIMIT", "namespace_id": "1001", "simple": { "limit": 2, "period": 60 } }]
 }

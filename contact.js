@@ -14,7 +14,7 @@
   // 첨부할 수 있는 이미지·문서 형식과 한도. Worker(_mailer/worker.js)도 같은 값으로 다시 확인한다.
   var FILE_NAME = /\.(png|jpe?g|gif|webp|bmp|heic|heif|pdf|txt|log|md|csv|rtf|docx?|xlsx?|pptx?|odt|ods|odp|hwpx?)$/i;
   var MAX_FILES = 5;
-  var MAX_FILE_BYTES = 10 * 1024 * 1024;
+  var MAX_FILE_BYTES = 30 * 1024 * 1024;
 
   var UI = {
     en: {
@@ -46,7 +46,7 @@
       sendFailed: 'Could not send. Press Copy all and email it yourself.',
       removeFile: 'Remove',
       fileType: 'Only image and document files can be attached.',
-      fileLimit: 'You can attach up to 5 files, 10 MB in total.',
+      fileLimit: 'You can attach up to 5 files, 30 MB in total.',
       fileRead: 'Could not read a file. Remove it and add it again.'
     },
     ko: {
@@ -78,7 +78,7 @@
       sendFailed: '보내지 못했습니다. 전체 복사를 눌러 메일로 직접 보내 주세요.',
       removeFile: '삭제',
       fileType: '이미지와 문서 파일만 첨부할 수 있습니다.',
-      fileLimit: '첨부 파일은 5개, 합계 10MB까지입니다.',
+      fileLimit: '첨부 파일은 5개, 합계 30MB까지입니다.',
       fileRead: '파일을 읽지 못했습니다. 삭제한 뒤 다시 추가해 주세요.'
     }
   };
@@ -364,6 +364,7 @@
   var fileError = document.getElementById('file-error');
   // 고른 첨부 파일. 글과 달리 새로고침하면 남지 않는다.
   var attached = [];
+  var tokenAt = 0, gotToken = null;
   var widget, busy = false, checkFailed = false, checkShown = false;
   var langLink = document.querySelector('.site-header nav a[hreflang]');
   var langHref = langLink.getAttribute('href');
@@ -609,13 +610,13 @@
     showFiles();
   }
 
-  // 파일 내용은 메일에 그대로 넣을 수 있게 76자마다 줄을 나눈 base64 로 보낸다.
+  // 파일 내용은 메일에 그대로 넣을 수 있게 76자마다 줄을 나눈 base64 로 보낸다. Worker 는 이것을 바꾸지 않고 흘려보내기만 한다.
   function encodeFile(file) {
     return new Promise(function (resolve, reject) {
       var reader = new FileReader();
       reader.onload = function () {
         var data = reader.result.slice(reader.result.indexOf(',') + 1);
-        resolve({ name: file.name, data: data.replace(/.{76}/g, '$&\r\n') });
+        resolve({ name: file.name, data: new Blob([data.replace(/.{76}/g, '$&\r\n')]) });
       };
       reader.onerror = function () { reject(new Error('file')); };
       reader.readAsDataURL(file);
@@ -657,6 +658,16 @@
     done.scrollIntoView({ block: 'center' });
   }
 
+  // 스팸 확인 값은 5분만 유효하고, 서버는 파일이 다 올라온 뒤에야 확인한다. 올리는 동안 만료되지 않게 오래된 값은 먼저 새로 받는다.
+  function freshToken(token) {
+    if (Date.now() - tokenAt < 60000) return token;
+    return new Promise(function (resolve, reject) {
+      var timer = setTimeout(function () { gotToken = null; reject(new Error('check')); }, 60000);
+      gotToken = function (value) { gotToken = null; clearTimeout(timer); say(''); resolve(value); };
+      window.turnstile.reset(widget);
+    });
+  }
+
   function sendDirect() {
     if (busy) return;
     var address = reply.value.trim();
@@ -671,12 +682,15 @@
     var sentFiles = attached.slice();
     // 파일을 읽는 사이에 주제를 바꿔도 누를 때의 내용을 보낸다.
     var data = { type: typeId, topic: topicId, lang: lang, replyTo: address, subject: title(), body: message(), token: token, website: trap.value };
-    Promise.all(sentFiles.map(encodeFile)).then(function (files) {
-      if (files.length) data.files = files;
-      return fetch(SEND.url, {
+    Promise.all([sentFiles.length ? freshToken(token) : token].concat(sentFiles.map(encodeFile))).then(function (files) {
+      data.token = files.shift();
+      // 글 JSON 뒤에 파일 내용을 그대로 잇는다. ?head= 는 JSON 의 바이트 수다.
+      if (files.length) data.files = files.map(function (file) { return { name: file.name, size: file.data.size }; });
+      var head = new Blob([JSON.stringify(data)]);
+      return fetch(SEND.url + '?head=' + head.size, {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify(data),
+        headers: { 'content-type': 'application/octet-stream' },
+        body: new Blob([head].concat(files.map(function (file) { return file.data; }))),
         // 응답이 없으면 '보내는 중'에 머물지 않고 실패를 알린다. 파일은 올리는 데 오래 걸릴 수 있다.
         signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(files.length ? 180000 : 40000) : undefined
       });
@@ -724,10 +738,10 @@
       widget = window.turnstile.render('#turnstile', {
         sitekey: SEND.siteKey, theme: 'dark', language: lang, appearance: 'interaction-only',
         // 확인에 실패해도 상자가 안 보일 수 있어, 기억해 두고 보내기를 누를 때 알린다. 다시 통과하면 지운다.
-        callback: function () { checkFailed = false; },
+        callback: function (value) { checkFailed = false; tokenAt = Date.now(); if (gotToken) gotToken(value); },
         'error-callback': function () { checkFailed = true; return true; },
         'unsupported-callback': function () { checkFailed = true; },
-        'before-interactive-callback': function () { checkShown = true; },
+        'before-interactive-callback': function () { checkShown = true; if (gotToken) say(ui.needCheck); },
         'after-interactive-callback': function () { checkShown = false; }
       });
     };
