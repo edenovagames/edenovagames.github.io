@@ -16,7 +16,7 @@ CHAPTERS = ["start", "screens", "session", "time", "create", "settings", "privac
 UI = {
     "en": dict(
         lang="en", html_lang="en", name="English", other="ko", other_name="한국어",
-        skip="Skip to content", nav_home="Overview", nav_guide="Guide", nav_hl="Highlights", nav_ft="Features", nav_pv="Privacy", read_guide="Read the guide", portfolio="Portfolio", studio_alt="Edenova Games home",
+        skip="Skip to content", nav_home="Overview", nav_guide="Guide", nav_hl="Highlights", nav_ft="Features", nav_pv="Privacy", read_guide="Read the guide", products="Products", studio_alt="Edenova Games home",
         guide_title="User guide", guide_label="Guide", contents="Contents", search_ph="Search the guide", search_label="Search the guide",
         search_none="No matches. Try a shorter word.", on_page="On this page", prev="Previous", next="Next", guide_home="Guide home",
         tag_note="Note", tag_tip="Tip", tag_warn="Heads-up", tag_limit="Limits", table_label="Table (scrolls sideways on small screens)",
@@ -26,13 +26,13 @@ UI = {
         guide_desc="The Ezer user guide: getting started, reading the screens, working in a session, usage and cache, new sessions, settings, privacy and troubleshooting.",
         footer_about="Ezer is made by Edenova Games.",
         footer_disclaimer="Ezer is an unofficial tool and is not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.",
-        f_guide="Guide", f_contact="Contact", f_studio="Edenova Games", f_discord="Discord community", f_email="E-mail", f_studio_home="Studio home", f_portfolio="Portfolio",
+        f_guide="Guide", f_contact="Contact", f_studio="Edenova Games", f_discord="Discord community", f_email="E-mail", f_studio_home="Studio home", f_products="Products",
         copy="© 2026 Edenova Games", top="Back to top ↑", updated="Screens show sample data.",
         home_title="Ezer: every session, at a glance", guide_page_title="Ezer user guide",
     ),
     "ko": dict(
         lang="ko", html_lang="ko", name="한국어", other="en", other_name="EN",
-        skip="본문으로 건너뛰기", nav_home="개요", nav_guide="가이드", nav_hl="하이라이트", nav_ft="기능", nav_pv="개인정보", read_guide="가이드 보기", portfolio="포트폴리오", studio_alt="Edenova Games 홈",
+        skip="본문으로 건너뛰기", nav_home="개요", nav_guide="가이드", nav_hl="하이라이트", nav_ft="기능", nav_pv="개인정보", read_guide="가이드 보기", products="제품", studio_alt="Edenova Games 홈",
         guide_title="사용 가이드", guide_label="가이드", contents="목차", search_ph="가이드 검색", search_label="가이드 검색",
         search_none="찾은 내용이 없습니다. 더 짧은 낱말로 검색합니다.", on_page="이 페이지에서", prev="이전", next="다음", guide_home="가이드 첫 화면",
         tag_note="참고", tag_tip="팁", tag_warn="주의", tag_limit="한계", table_label="표(좁은 화면에서는 옆으로 밀어 봅니다)",
@@ -42,7 +42,7 @@ UI = {
         guide_desc="Ezer 사용 가이드: 시작하기, 화면 읽기, 세션 다루기, 사용량·캐시, 새 세션, 설정, 개인정보, 문제 해결.",
         footer_about="Ezer는 Edenova Games가 만듭니다.",
         footer_disclaimer="Ezer는 Anthropic과 관계없는 비공식 도구입니다. Claude와 Claude Code는 Anthropic, PBC의 상표입니다.",
-        f_guide="가이드", f_contact="문의", f_studio="Edenova Games", f_discord="Discord 커뮤니티", f_email="이메일", f_studio_home="스튜디오 홈", f_portfolio="포트폴리오",
+        f_guide="가이드", f_contact="문의", f_studio="Edenova Games", f_discord="Discord 커뮤니티", f_email="이메일", f_studio_home="스튜디오 홈", f_products="제품",
         copy="© 2026 Edenova Games", top="맨 위로 ↑", updated="화면의 내용은 예시 데이터입니다.",
         home_title="Ezer: 모든 세션을 한눈에", guide_page_title="Ezer 사용 가이드",
     ),
@@ -271,7 +271,7 @@ def site_header(lang, ui, path, current):
     other_path = page_path_alt(path)[1] if lang == "en" else page_path_alt(path)[0]
     other = rel(path, other_path) + f"?lang={ui['other']}"
     studio = S + ("" if lang == "en" else "ko/")
-    portfolio = S + ("portfolio" if lang == "en" else "ko/portfolio")
+    products = S + ("products" if lang == "en" else "ko/products")
     on_home = current == "home"
     pre = "" if on_home else home
     def sec(i, label):
@@ -293,7 +293,7 @@ def site_footer(lang, ui, path):
     S = "../" * (depth(path) + 1)
     guide = rel(path, page_path(lang, guide=True))
     studio = S + ("" if lang == "en" else "ko/")
-    portfolio = S + ("portfolio" if lang == "en" else "ko/portfolio")
+    products = S + ("products" if lang == "en" else "ko/products")
     links = "".join(
         f'<li><a href="{rel(path, page_path(lang, s, True))}">{CHAPTER_TITLES[lang][s]}</a></li>' for s in CHAPTERS)
     return f'''<footer class="site-footer">
@@ -313,7 +313,7 @@ def site_footer(lang, ui, path):
         <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
         <li><a href="{DISCORD}" target="_blank" rel="noopener noreferrer">{ui["f_discord"]}</a></li>
         <li><a href="{studio}">{ui["f_studio_home"]}</a></li>
-        <li><a href="{portfolio}">{ui["f_portfolio"]}</a></li>
+        <li><a href="{products}">{ui["f_products"]}</a></li>
       </ul>
     </div>
   </div>

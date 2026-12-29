@@ -1,4 +1,4 @@
-"""포트폴리오에 올리는 Ezer 홍보 그림(ToolDeck 그림과 같은 구성)을 만든다.
+"""제품 페이지에 올리는 Ezer 홍보 그림(ToolDeck 그림과 같은 구성)을 만든다.
 `python -I _src/promo.py` → ezer/assets/img/promo-{en,ko}[-1280|-1920].webp
 ezer/assets/img 의 g-sessions, hero 화면을 쓴다. Microsoft Edge(headless, 창 없음)와 Pillow 가 필요하다."""
 import os
