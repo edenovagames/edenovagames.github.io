@@ -27,7 +27,6 @@
       send: 'Send',
       sending: 'Sending…',
       doneTitle: 'Your message was sent.',
-      doneText: 'We will reply to the address below and have sent a confirmation there. If you do not see it, check your spam folder.',
       replyAt: 'Reply address',
       ticket: 'Reference',
       again: 'Write another message',
@@ -36,8 +35,7 @@
       needText: 'Write your message first.',
       needCheck: 'Complete the spam check above, then press Send again.',
       checking: 'Still running the spam check. Press Send again in a moment.',
-      sendFailed: 'Could not send. Press Copy all and email it yourself.',
-      privacy: 'Your email address and message are used only to answer you. They are delivered through Cloudflare to our mailbox.'
+      sendFailed: 'Could not send. Press Copy all and email it yourself.'
     },
     ko: {
       greeting: '안녕하세요, Edenova Games 팀.',
@@ -53,7 +51,6 @@
       send: '문의 보내기',
       sending: '보내는 중…',
       doneTitle: '문의를 보냈습니다.',
-      doneText: '아래 주소로 답변드립니다. 접수 확인 메일도 보내 드렸으니 보이지 않으면 스팸함을 확인해 주세요.',
       replyAt: '답장받을 주소',
       ticket: '접수 번호',
       again: '새 문의 작성',
@@ -62,8 +59,7 @@
       needText: '내용을 적어 주세요.',
       needCheck: '위의 스팸 확인을 마친 뒤 다시 눌러 주세요.',
       checking: '스팸 확인 중입니다. 잠시 후 다시 눌러 주세요.',
-      sendFailed: '보내지 못했습니다. 전체 복사를 눌러 메일로 직접 보내 주세요.',
-      privacy: '적어 주신 이메일과 내용은 답변에만 씁니다. Cloudflare를 거쳐 저희 메일함으로 전달됩니다.'
+      sendFailed: '보내지 못했습니다. 전체 복사를 눌러 메일로 직접 보내 주세요.'
     }
   };
 
@@ -73,8 +69,8 @@
   var TYPES = {
     support: {
       mailbox: 'support',
-      en: { name: 'Support', hint: 'Please do not include passwords, tokens, keys or private conversation contents. Attach screenshots in your mail window.' },
-      ko: { name: '지원', hint: '비밀번호, 토큰, 키, 대화 내용은 적지 마세요. 화면 사진은 열리는 메일 창에서 첨부할 수 있습니다.' },
+      en: { name: 'Support', hint: 'Please do not include passwords, tokens, keys or private conversation contents.' },
+      ko: { name: '지원', hint: '비밀번호, 토큰, 키, 대화 내용은 적지 마세요.' },
       topics: {
         tech: {
           en: { label: 'Technical support', fields: fields('Product and version', 'Operating system', 'The problem', 'What you have tried') },
@@ -96,8 +92,8 @@
     },
     contact: {
       mailbox: 'contact',
-      en: { name: 'General', hint: 'Not sure where it belongs? Send it here and we will pass it to the right person.' },
-      ko: { name: '일반 문의', hint: '어디로 보낼지 애매하면 여기로 보내 주세요. 담당자에게 전달합니다.' },
+      en: { name: 'General' },
+      ko: { name: '일반 문의' },
       topics: {
         general: {
           en: { label: 'General', fields: fields('Your question') },
@@ -115,8 +111,8 @@
     },
     business: {
       mailbox: 'business',
-      en: { name: 'Business', hint: 'Links to decks or references help. Attach files in your mail window.' },
-      ko: { name: '비즈니스', hint: '소개 자료나 참고 링크가 있으면 함께 적어 주세요. 파일은 열리는 메일 창에서 첨부할 수 있습니다.' },
+      en: { name: 'Business' },
+      ko: { name: '비즈니스' },
       topics: {
         proposal: {
           en: { label: 'Business proposal', fields: fields('Company and contact person', 'Proposal', 'Timeline', 'References') },
@@ -161,7 +157,7 @@
     },
     security: {
       mailbox: 'security',
-      en: { name: 'Security', hint: 'Please report privately and hold off publishing until we reply. Do not include other people’s data or real passwords.' },
+      en: { name: 'Security', hint: 'Please do not publish the issue until we reply. Do not include other people’s data or real passwords.' },
       ko: { name: '보안', hint: '답변을 받기 전에는 공개하지 말아 주세요. 다른 사람의 정보나 실제 비밀번호는 적지 마세요.' },
       topics: {
         vulnerability: {
@@ -300,7 +296,9 @@
       label.appendChild(text);
       topicBox.appendChild(label);
     });
-    hint.textContent = TYPES[typeId][lang].hint;
+    // 안내는 적거나 하면 안 되는 것이 있는 유형에만 둔다.
+    hint.textContent = TYPES[typeId][lang].hint || '';
+    hint.hidden = !hint.textContent;
     fill();
   }
 
@@ -387,7 +385,6 @@
     add(done, 'div', 'done-mark').setAttribute('aria-hidden', 'true');
     var doneTitle = add(done, 'h2', '', ui.doneTitle);
     doneTitle.tabIndex = -1;
-    add(done, 'p', 'done-text', ui.doneText);
     var facts = add(done, 'dl', 'done-facts');
     if (ticket) { add(facts, 'dt', '', ui.ticket); add(facts, 'dd', 'done-ticket', ticket); }
     add(facts, 'dt', '', ui.replyAt);
@@ -450,7 +447,7 @@
     document.getElementById('send-gmail').remove();
     document.getElementById('send-outlook').remove();
     sendButton.textContent = ui.send;
-    document.getElementById('send-note').textContent = ui.privacy;
+    document.getElementById('send-note').remove();
     var script = document.createElement('script');
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
     // 이렇게 넣은 스크립트는 async 라서 turnstile.ready() 를 부르면 오류가 난다. onload 에서 바로 그린다.
