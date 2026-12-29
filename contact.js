@@ -11,10 +11,16 @@
   // mailto: 의 2000자 남짓한 제한은 Windows 것이라 휴대폰 등에서는 넉넉히 넘긴다.
   var MAX_MAILTO = /Windows/.test(navigator.userAgent) ? 1900 : 30000;
   var MAX_WEB = 7000;
-  // 첨부할 수 있는 이미지·문서 형식과 한도. Worker(_mailer/worker.js)도 같은 값으로 다시 확인한다.
-  var FILE_NAME = /\.(png|jpe?g|gif|webp|bmp|heic|heif|pdf|txt|log|md|csv|rtf|docx?|xlsx?|pptx?|odt|ods|odp|hwpx?)$/i;
+  // 첨부할 수 있는 형식과 한도. 화면의 안내와 고르는 창의 거르기도 이 값에서 나온다. Worker(_mailer/worker.js)도 같은 값으로 다시 확인한다.
+  var FORMATS = {
+    image: ['png', 'jpg', 'jpeg', 'gif', 'webp', 'bmp', 'heic', 'heif'],
+    document: ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'hwp', 'hwpx', 'odt', 'ods', 'odp', 'rtf', 'txt', 'md', 'csv', 'log']
+  };
+  var EXTENSIONS = FORMATS.image.concat(FORMATS.document);
+  var FILE_NAME = new RegExp('\\.(' + EXTENSIONS.join('|') + ')$', 'i');
   var MAX_FILES = 5;
-  var MAX_FILE_BYTES = 30 * 1024 * 1024;
+  var MAX_FILE_MB = 30;
+  var MAX_FILE_BYTES = MAX_FILE_MB * 1024 * 1024;
 
   var UI = {
     en: {
@@ -45,8 +51,15 @@
       checking: 'Still running the spam check. Press Send again in a moment.',
       sendFailed: 'Could not send. Press Copy all and email it yourself.',
       removeFile: 'Remove',
-      fileType: 'Only image and document files can be attached.',
-      fileLimit: 'You can attach up to 5 files, 30 MB in total.',
+      fileRule: 'Up to {count} files · {size} MB in total',
+      formats: { image: 'Images', document: 'Documents' },
+      fileDrop: 'Drop to attach · {size} MB in total',
+      fileUsage: '{count} of {maxCount} files',
+      fileType: 'Not added. This format is not supported: ',
+      fileCount: 'Not added. You can attach up to {count} files: ',
+      fileTotal: 'Not added. The total cannot exceed {size} MB: ',
+      fileEmpty: 'Not added. The file is empty: ',
+      fileMore: ' and {more} more',
       fileRead: 'Could not read a file. Remove it and add it again.'
     },
     ko: {
@@ -77,8 +90,15 @@
       checking: '스팸 확인 중입니다. 잠시 후 다시 눌러 주세요.',
       sendFailed: '보내지 못했습니다. 전체 복사를 눌러 메일로 직접 보내 주세요.',
       removeFile: '삭제',
-      fileType: '이미지와 문서 파일만 첨부할 수 있습니다.',
-      fileLimit: '첨부 파일은 5개, 합계 30MB까지입니다.',
+      fileRule: '최대 {count}개 · 합계 {size}MB까지',
+      formats: { image: '이미지', document: '문서' },
+      fileDrop: '놓으면 첨부됩니다 · 합계 {size}MB까지',
+      fileUsage: '{count} / {maxCount}개',
+      fileType: '지원하지 않는 형식이라 추가하지 않았습니다: ',
+      fileCount: '{count}개까지만 첨부할 수 있어 추가하지 않았습니다: ',
+      fileTotal: '합계 {size}MB를 넘어 추가하지 않았습니다: ',
+      fileEmpty: '내용이 없는 파일이라 추가하지 않았습니다: ',
+      fileMore: ' 외 {more}개',
       fileRead: '파일을 읽지 못했습니다. 삭제한 뒤 다시 추가해 주세요.'
     }
   };
@@ -362,6 +382,9 @@
   var picker = document.getElementById('files');
   var fileList = document.getElementById('file-list');
   var fileError = document.getElementById('file-error');
+  var fileAdd = document.getElementById('file-add');
+  var fileUsage = document.getElementById('file-usage');
+  var dropzone = document.getElementById('dropzone');
   // 고른 첨부 파일. 글과 달리 새로고침하면 남지 않는다.
   var attached = [];
   var tokenAt = 0, gotToken = null;
@@ -560,7 +583,7 @@
   }
 
   function setBusy(on) {
-    busy = sendButton.disabled = on;
+    busy = sendButton.disabled = fileAdd.disabled = on;
     sendButton.setAttribute('aria-busy', on);
     sendButton.textContent = on ? ui.sending : ui.send;
   }
@@ -585,29 +608,86 @@
         attached.splice(attached.indexOf(file), 1);
         fileError.textContent = '';
         showFiles();
-        document.getElementById('file-add').focus();
+        fileAdd.focus();
       });
       item.appendChild(name);
       item.appendChild(size);
       item.appendChild(remove);
       fileList.appendChild(item);
     });
+    var total = attachedBytes();
+    fileUsage.hidden = !attached.length;
+    fileUsage.querySelector('.usage-count').textContent = phrase(ui.fileUsage, { count: attached.length, maxCount: MAX_FILES });
+    fileUsage.querySelector('.usage-size').textContent = fileSize(total) + ' / ' + MAX_FILE_MB + ' MB';
+    fileUsage.querySelector('.usage-bar span').style.width = total / MAX_FILE_BYTES * 100 + '%';
+  }
+
+  function attachedBytes() {
+    return attached.reduce(function (sum, file) { return sum + file.size; }, 0);
+  }
+
+  // 추가하지 못한 파일을 이유별로 한 줄씩 이름과 함께 알린다.
+  function showRejected(rejected) {
+    fileError.textContent = Object.keys(rejected).map(function (reason) {
+      var names = rejected[reason];
+      return phrase(ui[reason], { count: MAX_FILES, size: MAX_FILE_MB }) + names.slice(0, 3).join(', ')
+        + (names.length > 3 ? phrase(ui.fileMore, { more: names.length - 3 }) : '');
+    }).join('\n');
   }
 
   function addFiles(files) {
-    var total = attached.reduce(function (sum, file) { return sum + file.size; }, 0);
-    fileError.textContent = '';
+    var total = attachedBytes();
+    var rejected = {};
+    function reject(reason, file) { (rejected[reason] = rejected[reason] || []).push(file.name); }
     Array.prototype.forEach.call(files, function (file) {
       var same = attached.some(function (other) {
         return other.name === file.name && other.size === file.size && other.lastModified === file.lastModified;
       });
       if (same) return;
-      if (!FILE_NAME.test(file.name)) fileError.textContent = ui.fileType;
-      else if (!file.size) fileError.textContent = ui.fileRead;
-      else if (attached.length >= MAX_FILES || total + file.size > MAX_FILE_BYTES) fileError.textContent = ui.fileLimit;
+      if (!FILE_NAME.test(file.name)) reject('fileType', file);
+      else if (!file.size) reject('fileEmpty', file);
+      else if (attached.length >= MAX_FILES) reject('fileCount', file);
+      else if (total + file.size > MAX_FILE_BYTES) reject('fileTotal', file);
       else { attached.push(file); total += file.size; }
     });
+    showRejected(rejected);
     showFiles();
+  }
+
+  // 파일은 화면 어디에 놓아도 첨부한다. 상자를 빗나갔다고 브라우저가 그 파일을 열어 작성 화면을 떠나는 일도 막는다.
+  function acceptDrops() {
+    var timer;
+    function hasFiles(event) { return Array.prototype.indexOf.call(event.dataTransfer.types, 'Files') >= 0; }
+    function ready() { return !busy && !form.hidden; }
+    // 끄는 동안에는 dragover 가 계속 온다. 나갔다는 신호를 놓쳐도 dragover 가 끊기면 표시를 지운다.
+    function mark(on) {
+      clearTimeout(timer);
+      document.body.classList.toggle('file-drag', on);
+      if (on) timer = setTimeout(mark, 1000, false);
+    }
+    document.body.setAttribute('data-drop', phrase(ui.fileDrop, { size: MAX_FILE_MB }));
+    ['dragenter', 'dragover'].forEach(function (type) {
+      window.addEventListener(type, function (event) {
+        if (!hasFiles(event)) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = ready() ? 'copy' : 'none';
+        mark(ready());
+      });
+    });
+    // 다음 요소(relatedTarget)가 없으면 창을 벗어났거나 취소한 것이다. 늘 비워 보내는 브라우저도 있어, 곧 dragover 가 이어지면 지우지 않는다.
+    window.addEventListener('dragleave', function (event) {
+      if (event.relatedTarget) return;
+      clearTimeout(timer);
+      timer = setTimeout(mark, 100, false);
+    });
+    window.addEventListener('drop', function (event) {
+      if (!hasFiles(event)) return;
+      event.preventDefault();
+      mark(false);
+      if (!ready()) return;
+      addFiles(event.dataTransfer.files);
+      document.getElementById('file-field').scrollIntoView({ block: 'nearest' });
+    });
   }
 
   // 파일 내용은 메일에 그대로 넣을 수 있게 76자마다 줄을 나눈 base64 로 보낸다. Worker 는 이것을 바꾸지 않고 흘려보내기만 한다.
@@ -720,7 +800,18 @@
   function useDirect() {
     document.getElementById('reply-field').hidden = false;
     document.getElementById('file-field').hidden = false;
-    document.getElementById('file-add').addEventListener('click', function () { picker.click(); });
+    document.getElementById('file-rule').textContent = phrase(ui.fileRule, { count: MAX_FILES, size: MAX_FILE_MB });
+    Object.keys(FORMATS).forEach(function (kind) {
+      var name = document.createElement('dt');
+      var list = document.createElement('dd');
+      name.textContent = ui.formats[kind];
+      list.textContent = FORMATS[kind].join(', ').toUpperCase();
+      document.getElementById('file-formats').append(name, list);
+    });
+    picker.accept = '.' + EXTENSIONS.join(',.');
+    // 상자 어디를 눌러도 고르는 창을 연다. 버튼을 누른 것도 여기로 올라온다.
+    dropzone.addEventListener('click', function (event) { if (!busy && event.target !== picker) picker.click(); });
+    acceptDrops();
     picker.addEventListener('change', function () {
       addFiles(picker.files);
       // 지운 파일을 다시 고를 수 있게 비운다.
