@@ -253,7 +253,7 @@ def head(lang, ui, path, title, desc, og_image, extra_alt=True, extra=""):
   {'<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>' if lang == "ko" else ''}
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   {f'<link rel="stylesheet" href="{PRETENDARD}">' if lang == "ko" else ''}
-  <link rel="stylesheet" href="{A}ezer.css?v=10">{extra}
+  <link rel="stylesheet" href="{A}ezer.css?v=11">{extra}
 </head>
 '''
 
@@ -289,24 +289,26 @@ def site_header(lang, ui, path, current):
 </header>
 '''
 
-def site_footer(lang, ui, path):
+def site_footer(lang, ui, path, chapters=True):
+    """chapters=False: 옆에 목차가 있는 가이드 쪽. 바닥글에서 가이드 장 목록을 뺀다."""
     S = "../" * (depth(path) + 1)
     guide = rel(path, page_path(lang, guide=True))
     studio = S + ("" if lang == "en" else "ko/")
     products = S + ("products" if lang == "en" else "ko/products")
     links = "".join(
         f'<li><a href="{rel(path, page_path(lang, s, True))}">{CHAPTER_TITLES[lang][s]}</a></li>' for s in CHAPTERS)
+    column = f'''
+    <div>
+      <h2>{ui["f_guide"]}</h2>
+      <ul><li><a href="{guide}">{ui["guide_home"]}</a></li>{links}</ul>
+    </div>''' if chapters else ""
     return f'''<footer class="site-footer">
-  <div class="footer-grid">
+  <div class="footer-grid{"" if chapters else " no-guide"}">
     <div>
       <h2>Ezer</h2>
       <p>{ui["footer_about"]}</p>
       <p>{ui["footer_disclaimer"]}</p>
-    </div>
-    <div>
-      <h2>{ui["f_guide"]}</h2>
-      <ul><li><a href="{guide}">{ui["guide_home"]}</a></li>{links}</ul>
-    </div>
+    </div>{column}
     <div>
       <h2>{ui["f_contact"]}</h2>
       <ul>
@@ -423,7 +425,7 @@ def build_guide_page(lang, slug):
   {toc}
 </div>
 '''
-    out += site_footer(lang, ui, path)
+    out += site_footer(lang, ui, path, chapters=False)
     out += f'<script src="{A}search-{lang}.js?v=6"></script>\n<script src="{A}ezer.js?v=3" defer></script>\n</body>\n</html>\n'
     write(path, out)
     SEARCH[lang].extend(search_sections(body, title_h1 if slug else ui["guide_label"], rel(path, path)))
