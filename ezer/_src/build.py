@@ -253,7 +253,7 @@ def head(lang, ui, path, title, desc, og_image, extra_alt=True, extra=""):
   {'<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>' if lang == "ko" else ''}
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   {f'<link rel="stylesheet" href="{PRETENDARD}">' if lang == "ko" else ''}
-  <link rel="stylesheet" href="{A}ezer.css?v=9">{extra}
+  <link rel="stylesheet" href="{A}ezer.css?v=10">{extra}
 </head>
 '''
 
