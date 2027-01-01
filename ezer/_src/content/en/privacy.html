@@ -1,13 +1,16 @@
 <!--title: Privacy and tokens-->
 <!--summary: What Ezer reads, where tokens can be used, where the internet is used and what is stored.-->
-<!--intro: Ezer mainly reads files that Claude Code already saved on your PC. It does not call a model by itself.-->
+<!--intro: Ezer mainly reads files that Claude Code already saved on your PC. Watching your sessions calls no model.-->
 
 <h2 id="reads">What Ezer reads</h2>
 
 <ul>
   <li><strong>Claude Code's data folder</strong> (usually <code>.claude</code>): session files, background task files, conversation records, settings, and your lists of commands and skills. Most of what you see on screen comes from these. Ezer only reads this folder.</li>
-  <li><strong><code>.claude.json</code></strong>: read for the usage limits and the list of model names. Ezer takes only those entries and does not show, save or send the rest.</li>
-  <li><strong>Codex records</strong> (<code>.codex\sessions</code>): only the limit numbers in recent records. Ezer does not read them if you turn Codex off in Settings.</li>
+  <li><strong><code>.claude.json</code></strong>: read for the usage limits, the list of model names and your plan type. Ezer takes only those entries and does not show, save or send the rest.</li>
+  <li><strong>Codex records</strong> (<code>.codex\sessions</code>): only the limit numbers and plan type in recent records. Ezer does not read them if you turn Codex off in Settings.</li>
+  <li><strong>The Antigravity plan name</strong>: now and then Ezer starts <code>agy</code> without a window for it. The sign-in email that comes with it is not used and is deleted at once.</li>
+  <li><strong>Git repositories and files you open</strong>: the <a href="work.html">changes view</a> reads the repository, and opening a document reads that file.</li>
+  <li><strong>Windows system usage</strong>: only when you turn the display on. The numbers are not saved or sent.</li>
   <li><strong>The screen of terminals that run Claude Code</strong>: read to show the reply, question, input line and suggestion of the session you have open, and checked before a request is typed in.</li>
   <li>The sign-in token file (<code>.credentials.json</code>) and any <code>*.key</code> file are never opened.</li>
   <li>The install folders of IDEs (to read a version) and the process list (to find where a session runs).</li>
@@ -21,17 +24,22 @@
 <tr><td>Watching and showing sessions, usage screens</td><td><strong>No.</strong> Files are only read.</td></tr>
 <tr><td>Refreshing the limits</td><td><strong>No model call.</strong> Ezer runs Claude Code's <code>/usage</code> and <code>agy usage</code>, and asks your installed Codex for its limits. If <code>/usage</code> or <code>agy usage</code> ever reports token use, Ezer turns that refresh off.</td></tr>
 <tr><td>Requests you send from Ezer, a handoff summary, a request to many sessions</td><td><strong>Yes.</strong> Claude Code handles them as if you had typed them. They run only when you press the button.</td></tr>
-<tr><td>Cache keep-alive</td><td><strong>Yes.</strong> Off by default, and it asks for your consent first.</td></tr>
+<tr><td>Warming the cache</td><td><strong>Yes.</strong> When you press it, or by auto warming that you turn on per session (off by default, with your consent).</td></tr>
+<tr><td>Compacting large conversations before they expire</td><td><strong>Yes.</strong> On by default, and it works only when Claude Code's Idle compaction is off. Turn it off in Settings.</td></tr>
+<tr><td>Writing commit messages or PR descriptions, reviews, Codex sessions</td><td><strong>Yes.</strong> Only when you press the button or send a request, from the account signed in to the chosen CLI.</td></tr>
 </tbody>
 {{/table}}
 
 <h2 id="internet">Where the internet is used</h2>
 
-<p>Ezer does not send the content of your sessions off your PC. The internet is used in cases such as the following; the privacy policy under <strong>Settings → About</strong> has the details.</p>
+<p>Ezer does not collect the content of your sessions or send it to any server of its maker. Features you press, such as writing, reviewing, pushing to GitHub and Codex sessions, pass content to the company behind the installed CLI or git. The internet is used in cases such as the following; the privacy policy under <strong>Settings → About</strong> has the details.</p>
 
 <ul>
-  <li><strong>Claude Code</strong>, which contacts Anthropic whenever it runs, including the usage refresh and the cache keep-alive.</li>
-  <li><strong>Codex and Antigravity</strong>, if installed, which contact OpenAI and Google when Ezer asks for their limits. You can turn each one off in Settings.</li>
+  <li><strong>Claude Code</strong>, which contacts Anthropic whenever it runs, including the usage refresh, cache warming, writing and reviews.</li>
+  <li><strong>Codex and Antigravity</strong>, if installed, which contact OpenAI and Google when Ezer asks for their limits, when you open a Codex session or choose one to write. You can turn the limit checks off per agent in Settings.</li>
+  <li><strong>git and the GitHub CLI</strong>, which contact GitHub only when you press push, draft PR or the PR panel. Anything pushed to a public repository is visible to everyone.</li>
+  <li><strong>The in-app browser</strong>, which visits the page when you click an address in a conversation.</li>
+  <li><strong>The license</strong>: when you activate or deactivate it, and once every few days, the license key and a short mark that tells your PC apart are sent to the licensing provider.</li>
   <li><strong>Windows Package Manager (winget)</strong>, only when you open the IDE tab in Settings, which checks the latest versions, or install or update an IDE.</li>
   <li><strong>An update check</strong>, at most once a day, which sends nothing that identifies you or your PC. It installs only when you press the button, after checking the signature and hash. You can switch it off in <strong>Settings → About</strong>.</li>
 </ul>
@@ -40,11 +48,11 @@
 
 <h2 id="stores">What Ezer stores</h2>
 
-<p>Everything stays on your PC, in <code>%APPDATA%\Ezer</code>: settings, your reply confirmations, computed usage, recent folders, the map layout, request styles, the session history list (title, first request, folder and dates), the lists of sessions to reopen and of sessions in IDE terminals, cache keep-alive records, an error log, picture attachments (deleted after 3 days) and handoff notes (30 days). The text of terminal screens is not stored. Deleting the folder resets Ezer and does not touch Claude Code.</p>
+<p>Everything stays on your PC, in <code>%APPDATA%\Ezer</code>: settings, your reply confirmations, computed usage, recent folders, the map layout, request styles, the session history list (title, first request, folder and dates), the lists of sessions to reopen and of sessions in IDE terminals, cache warming records, titles you edited, change notes, commit drafts, review notes and check results, the in-app browser's cookies and cache, an error log, picture attachments (deleted after 3 days) and handoff notes (30 days). The terminal contents of in-app sessions are saved, encrypted with your Windows account, to restore them when reopened. They can contain secrets that commands printed, and are deleted after 14 days. Deleting the folder resets Ezer and does not touch Claude Code.</p>
 
 <h2 id="does">What Ezer does on your PC</h2>
 
-<p>You send requests and open files and addresses yourself. Notifications, usage refreshes, reopening in-app sessions and the cache keep-alive (if you turn it on) run automatically according to your settings. If <strong>Keep sessions running when the app is gone</strong> is on, an Ezer process without a window looks after the in-app sessions after you quit, for as long as any remain.</p>
+<p>You send requests, open files and addresses, and commit and push yourself. Notifications, usage refreshes, reopening in-app sessions, auto warming (if you turn it on) and compacting large conversations run automatically according to your settings. If <strong>Keep sessions running when the app is gone</strong> is on, an Ezer process without a window looks after the in-app sessions after you quit, for as long as any remain.</p>
 
 <p>Ezer does not approve permissions for you, does not answer a question without you pressing a button, and does not stop or kill your terminals.</p>
 

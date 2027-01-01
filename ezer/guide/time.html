@@ -51,62 +51,97 @@
       </div>
       <h2>Guide</h2>
       <a class="nav-home" href="./">Guide home</a>
-      <ol><li><a href="start">Getting started</a></li><li><a href="screens">Reading the screens</a></li><li><a href="session">Working in a session</a></li><li><a href="time" aria-current="page">Usage, context and cache</a></li><li><a href="create">New sessions, map and history</a></li><li><a href="settings">Settings, IDE and themes</a></li><li><a href="privacy">Privacy and tokens</a></li><li><a href="help">Troubleshooting and FAQ</a></li></ol>
+      <ol><li><a href="start">Getting started</a></li><li><a href="screens">Reading the screens</a></li><li><a href="session">Working in a session</a></li><li><a href="work">Work beside a session</a></li><li><a href="time" aria-current="page">Usage, context and cache</a></li><li><a href="create">New sessions, map and history</a></li><li><a href="settings">Settings, IDE and themes</a></li><li><a href="privacy">Privacy and tokens</a></li><li><a href="help">Troubleshooting and FAQ</a></li></ol>
     </nav>
   </div>
   <main class="article" id="main">
-    <nav class="crumbs" aria-label="breadcrumb"><a href="../">Ezer</a> / <a href="./">Guide</a> / Chapter 4</nav>
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../">Ezer</a> / <a href="./">Guide</a> / Chapter 5</nav>
     <h1>Usage, context and cache</h1>
     <p class="intro">How to read the numbers on a card, and how to avoid reading the same context again.</p>
-    <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#usage">Weekly usage</a></li><li class="l2"><a href="#context">Context bar</a></li><li class="l2"><a href="#cache">Prompt cache</a></li><li class="l3"><a href="#keepalive">Keep the cache warm</a></li></ul></details>
+    <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#usage">Weekly usage</a></li><li class="l2"><a href="#context">Context bar</a></li><li class="l2"><a href="#context-screen">Context screen</a></li><li class="l2"><a href="#cache">Prompt cache</a></li><li class="l3"><a href="#warm">Warm the cache</a></li><li class="l3"><a href="#keepalive">Warm automatically</a></li><li class="l3"><a href="#compaction">Compact large conversations before they expire</a></li><li class="l3"><a href="#advice">New session advice</a></li></ul></details>
     <div class="article-body">
 <h2 id="usage">Weekly usage<a class="anchor" href="#usage" aria-label="Link to this section">#</a></h2>
 
-<p>Open <strong>Usage</strong> in the sidebar. At the top, each agent (Claude, Codex, Antigravity) has a card that shows how much of its weekly, 5-hour and per-model limits is used, and whether you will reach one at this pace. The line on a bar marks how much of the time has passed. The <a href="screens#status-bar">status bar</a> also shows weekly usage for each agent.</p>
+<p>Open <strong>Usage</strong> at the bottom of the sidebar. At the top, each agent (Claude, Codex, Antigravity) has a card with its plan and how much of its weekly, 5-hour and per-model limits is used, and whether you will reach one at this pace. The line on a bar marks how much of the time has passed. The <a href="screens#status-bar">status bar</a> also shows weekly usage for each agent.</p>
 
-<figure class="shot "><a href="../assets/img/g-usage-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-usage-en.webp" srcset="../assets/img/g-usage-en-800.webp 800w, ../assets/img/g-usage-en-1600.webp 1600w, ../assets/img/g-usage-en-3200.webp 3200w, ../assets/img/g-usage-en.webp 3760w" sizes="(min-width:1100px) 820px, 94vw" width="3760" height="4440" alt="The Usage screen: weekly usage cards for Claude at 48, Codex at 58 and Antigravity at 12 percent, this week&#x27;s forecast, a chart of the last 30 days and a breakdown by session." loading="lazy" decoding="async"></a><figcaption>The Usage screen with sample numbers.</figcaption></figure>
+<figure class="shot "><a href="../assets/img/g-usage-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-usage-en.webp" srcset="../assets/img/g-usage-en-800.webp 800w, ../assets/img/g-usage-en-1600.webp 1600w, ../assets/img/g-usage-en-3200.webp 3200w, ../assets/img/g-usage-en.webp 3760w" sizes="(min-width:1100px) 820px, 94vw" width="3760" height="5195" alt="The Usage screen: weekly usage cards for Claude at 49, Codex at 58 and Antigravity at 13 percent with their plans, this week&#x27;s forecast chart, a chart of the last 30 days and a breakdown by session." loading="lazy" decoding="async"></a><figcaption>The Usage screen with sample numbers.</figcaption></figure>
 
 <ul>
   <li>The Claude percentage is the number Claude Code keeps for your account. Ezer reads it and does not calculate it.</li>
   <li>Codex values come from its records on this PC and your installed Codex, and Antigravity values from your installed <code>agy</code>. Agents that are not installed are not shown.</li>
-  <li>Below, made from your Claude records, are this week's forecast, the last 30 days, one bar per day, and a breakdown by <strong>Sessions</strong>, <strong>Projects</strong>, <strong>Models</strong> or <strong>Token kind</strong>, for this week or the last 30 days.</li>
+  <li><strong>This week's forecast</strong> is a chart. It continues what you have used so far with dashed lines at the weekly average, last 3 days and last 24 hours pace, and marks when you would reach the limit.</li>
+  <li>Below are the last 30 days, one bar per day, and a breakdown by <strong>Sessions</strong>, <strong>Projects</strong>, <strong>Models</strong> or <strong>Token kind</strong>, for this week or the last 30 days.</li>
   <li>Dollar amounts are costs converted at API prices. They let you compare items and are not a bill.</li>
+  <li>Drag the agent cards to reorder them. <strong>Show decimals</strong> shows the limit percentages with decimals.</li>
   <li>Ezer notifies you when Claude's weekly usage passes 80% and 90%.</li>
 </ul>
 
-<p>To keep the numbers current, Ezer asks each installed agent for its limits while the window is visible: Claude Code (<code>/usage</code>) and Codex every 5 minutes, Antigravity (<code>agy usage</code>) every 10 minutes, and also when you press refresh or open the limits panel. This makes no model call and uses no tokens. In <strong>Settings → Usage &amp; cache</strong> you can change the interval for Claude or turn agents off.</p>
+<p>To keep the numbers current, Ezer asks each installed agent for its limits while the window is visible: Claude Code (<code>/usage</code>) and Codex every 5 minutes, Antigravity (<code>agy usage</code>) every 10 minutes, and also when you open the Usage screen or press refresh. This makes no model call and uses no tokens. In <strong>Settings → Usage &amp; cache</strong> you can change the interval or turn it off for each agent.</p>
 
-<div class="callout limit"><span class="c-label">Limits</span>The breakdown is made only from Claude Code's records on this PC. Usage on another computer or on claude.ai counts toward the weekly limit but is not in the breakdown.</div>
+<div class="callout limit"><span class="c-label">Limits</span>The breakdown and the forecast are made from Claude Code's records on this PC. Usage on another computer or on claude.ai counts toward the weekly limit but is not in the breakdown.</div>
 
 <h2 id="context">Context bar<a class="anchor" href="#context" aria-label="Link to this section">#</a></h2>
 
-<p>Each card shows how full the model's context window is, for example <em>~42% · 84k / 200k</em>. From 85% it says <em>May auto-compact soon</em>, because Claude Code then summarizes the conversation to make room. The window size is estimated from the model name, so read the bar as approximate.</p>
+<p>Each card shows how full the context is, for example <em>~42% · 84k / 400k</em>. The total is the size at which Claude Code compacts the conversation by itself: 400k by default for 1-million-token models, or your own setting if you have one. From 85% it says <em>May auto-compact soon</em>. The size is estimated from the model name and settings, so read the bar as approximate.</p>
 
 <p><strong>Request tokens</strong> and <strong>Session tokens</strong> on a card add up new input, cache writes, cache reads and output. The <em>↓ tokens</em> you see in an open, working session count output only, as Claude Code's own screen does, so that number is smaller. <em>week ~0.31%</em> below each card number is its estimated share of the weekly limit.</p>
+
+<h2 id="context-screen">Context screen<a class="anchor" href="#context-screen" aria-label="Link to this section">#</a></h2>
+
+<p><strong>Context</strong> at the bottom of the sidebar lists every session except dormant ones, one line each, with its context size and the time left before its cache cools.</p>
+
+<figure class="shot mid"><a href="../assets/img/g-context-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-context-en.webp" srcset="../assets/img/g-context-en-800.webp 800w, ../assets/img/g-context-en-1600.webp 1600w, ../assets/img/g-context-en-3200.webp 3200w, ../assets/img/g-context-en.webp 3760w" sizes="(min-width:760px) 680px, 94vw" width="3760" height="2479" alt="The Context screen: for each session its context share, cache time left and an Auto switch, with a Warm cache button at the bottom." loading="lazy" decoding="async"></a><figcaption>The Context screen.</figcaption></figure>
+
+<ul>
+  <li>Sort by <strong>Coldest soon first</strong> or <strong>Largest context first</strong>, or show only the sessions that can be warmed or will cool soon.</li>
+  <li>Pick several sessions and press <strong>Warm cache</strong> to warm them one after another. Sessions that are already cold, working or waiting for you cannot be picked, and the reason is shown.</li>
+  <li>The <strong>Auto</strong> switch on each line turns <a href="#keepalive">auto warming</a> on or off for that session.</li>
+  <li><strong>Alert before cold</strong> picks an alert 10, 5 or 3 minutes ahead, or none (off by default).</li>
+</ul>
 
 <h2 id="cache">Prompt cache<a class="anchor" href="#cache" aria-label="Link to this section">#</a></h2>
 
 <p>Claude Code keeps the start of a conversation in a cache so that a follow-up request does not process it again. The cache lasts a limited time: 5 minutes with an API key, and 1 hour, as Ezer assumes, with a subscription sign-in. After a longer rest, the next request must read the whole context again. That is slower and uses noticeably more of your limit.</p>
 
-<p>A resting card shows <em>Cache cold · 12 min ago</em> once the time has passed. <strong>Session ▾ → Prompt cache</strong> shows the state (<em>Cache warm</em>, <em>Cache expiring</em>, <em>Cache cold</em> or <em>Cache not seen yet</em>), when it was last used, the hit rate and the tokens read and written. Before you send a request to a cold session, or change its model, Ezer tells you how large the context is. It never blocks you.</p>
+<p>A resting card shows <em>Cache cold · 12 min ago</em> once the time has passed, or <em>Compacted</em> if Claude Code compacted the conversation while it rested. The <strong>Cache</strong> cell in the session header shows the time left, and <strong>Session ▾ → Prompt cache</strong> shows the state, when it was last used, the hit rate and the tokens read and written. Before you send a request to a cold session, or change its model, Ezer tells you how large the context is. It never blocks you.</p>
 
-<figure class="shot "><a href="../assets/img/g-cache-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-cache-en.webp" srcset="../assets/img/g-cache-en-800.webp 800w, ../assets/img/g-cache-en-1600.webp 1600w, ../assets/img/g-cache-en.webp 3088w" sizes="(min-width:1100px) 820px, 94vw" width="3088" height="2978" alt="The prompt cache panel: Cache warm with 12 minutes left, hit rate 96.9 percent, requests and misses 41 and 1, and the keep-warm section." loading="lazy" decoding="async"></a><figcaption>The prompt cache panel of a session.</figcaption></figure>
+<figure class="shot "><a href="../assets/img/g-cache-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-cache-en.webp" srcset="../assets/img/g-cache-en-800.webp 800w, ../assets/img/g-cache-en-1600.webp 1600w, ../assets/img/g-cache-en.webp 4376w" sizes="(min-width:1100px) 820px, 94vw" width="4376" height="3184" alt="The prompt cache panel: Cache warm with 12 minutes left, hit rate 96.9 percent, requests and misses 41 and 1, and the auto-warm switch and keep-time buttons of this session." loading="lazy" decoding="async"></a><figcaption>The prompt cache panel of a session.</figcaption></figure>
 
-<h3 id="keepalive">Keep the cache warm<a class="anchor" href="#keepalive" aria-label="Link to this section">#</a></h3>
+<h3 id="warm">Warm the cache<a class="anchor" href="#warm" aria-label="Link to this section">#</a></h3>
+
+<div class="callout warn"><span class="c-label">Heads-up</span>Warming the cache uses your usage (tokens). Ezer asks you to confirm the first time.</div>
+
+<p><strong>Warm cache</strong> sends one very short request through your installed Claude Code to read the cache, so its lifetime starts over. It is not left in the conversation. Press it on the Context screen, in the <strong>Cache</strong> cell of the session header or on the alert before cold.</p>
+
+<h3 id="keepalive">Warm automatically<a class="anchor" href="#keepalive" aria-label="Link to this section">#</a></h3>
 
 <div class="callout warn"><span class="c-label">Heads-up</span>This feature uses tokens. It is off by default, and Ezer asks for your consent before you turn it on.</div>
 
-<p>Turn it on in <strong>Settings → Usage &amp; cache → Keep the prompt cache warm</strong>, read the notice and press <strong>I understand, turn on</strong>. Ezer then picks by itself the sessions where renewing is estimated to save more than it costs, and shortly before the cache would cool it runs your installed Claude Code once in the background to renew it. The renewal is not saved, and the original conversation is unchanged. The only per-session setting is <strong>Leave this session out</strong>.</p>
+<p>Auto warming is turned on <strong>for each session</strong>: in the <strong>Cache</strong> panel or <strong>Prompt cache</strong> of a session, the session menu, the new session window, the <strong>Auto</strong> switch on the Context screen, or <strong>Keep warm</strong> on the alert before cold. While such a session rests, Ezer warms it just before its cache cools (5 minutes ahead for a 1-hour cache, 90 seconds for a 5-minute cache).</p>
 
-<p>It stops by itself at limits you can change in Settings: 3 hours after you last used the session, 6 refreshes per rest, $0.5 per rest and 90% of the weekly limit. The first refresh is a test of whether the cache can be read, so it does not start if its worst-case cost is over $2. It also stops when a refresh does not read the earlier context.</p>
+<ul>
+  <li><strong>Keep time</strong>: how long to go on warming after your last own input. The default is 1 hour (one warm-up just before cooling keeps it for about 2 hours). Choose 1, 2, 3, 6, 12 or 24 hours or no limit, and set it per session if you like.</li>
+  <li><strong>Settings → Usage &amp; cache</strong>: warm new sessions automatically (off by default), the default keep time, and the usage level at which to stop (90% by default).</li>
+  <li><strong>It stops by itself</strong> when the warm-ups of one rest cost as much as rebuilding the cache. It also stops past the 5-hour or weekly usage level, after 30 warm-ups in an hour, when the cache cannot be read, and when it has lost more than it saved.</li>
+</ul>
+
+<p>The warm-up conversation is not saved, and the original conversation is unchanged.</p>
 
 <div class="callout limit"><span class="c-label">Limits</span>Whether automated use of a subscription fits Anthropic's terms is for you to check. Savings shown in Ezer are estimates.</div>
 
+<h3 id="compaction">Compact large conversations before they expire<a class="anchor" href="#compaction" aria-label="Link to this section">#</a></h3>
+
+<p>This setting is for people who turned off Claude Code's <em>Idle compaction</em>, and it is <strong>on by default</strong>. For sessions of 200k tokens or more that are not set to warm, or whose keep time is over, Ezer types <code>/compact</code> from 4 minutes before the cache expires. Compaction replaces the conversation with a summary and uses some of your usage. It happens only when the input line is empty and no question is open, and needs <strong>Send requests</strong> on. Turn it off in <strong>Settings → Usage &amp; cache</strong>. With Idle compaction on, Claude Code compacts by itself and Ezer shows <em>Compacted</em>.</p>
+
+<h3 id="advice">New session advice<a class="anchor" href="#advice" aria-label="Link to this section">#</a></h3>
+
+<p>Ezer advises you to <a href="create#continue">continue in a new session</a> in two cases: when auto warming has stopped at break-even, and when work has become steadily worse than usual for that session (failing tools, builds or tests, repeated edits and so on). It judges from the transcript alone and calls no model. The evidence is shown under <strong>Session</strong>, and <strong>Don't advise for this session</strong> turns it off. The app never moves or clears a session.</p>
+
     </div>
-    <nav class="pager" aria-label="User guide"><a class="prev" href="session" rel="prev"><small>Previous</small>← Working in a session</a><a class="next" href="create" rel="next"><small>Next</small>New sessions, map and history →</a></nav>
+    <nav class="pager" aria-label="User guide"><a class="prev" href="work" rel="prev"><small>Previous</small>← Work beside a session</a><a class="next" href="create" rel="next"><small>Next</small>New sessions, map and history →</a></nav>
     <p class="updated">Screens show sample data.</p>
   </main>
-  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#usage">Weekly usage</a></li><li class="l2"><a href="#context">Context bar</a></li><li class="l2"><a href="#cache">Prompt cache</a></li><li class="l3"><a href="#keepalive">Keep the cache warm</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#usage">Weekly usage</a></li><li class="l2"><a href="#context">Context bar</a></li><li class="l2"><a href="#context-screen">Context screen</a></li><li class="l2"><a href="#cache">Prompt cache</a></li><li class="l3"><a href="#warm">Warm the cache</a></li><li class="l3"><a href="#keepalive">Warm automatically</a></li><li class="l3"><a href="#compaction">Compact large conversations before they expire</a></li><li class="l3"><a href="#advice">New session advice</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="footer-grid no-guide">

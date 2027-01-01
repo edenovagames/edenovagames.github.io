@@ -7,19 +7,20 @@
 {{table:cmp}}
 <thead><tr><th>탭</th><th>내용</th></tr></thead>
 <tbody>
-<tr><td><strong>화면</strong></td><td>언어, 화면 테마(<em>Windows 설정 따르기</em>, <em>라이트</em>, <em>다크</em>), 테마 프리셋, 글자 크기, 스크롤 감도, 색맹용 색, 하단 상태 줄, 세션 화면 간단히 보기, 세션 목록 묶기, 대화의 첨부 이미지, 유휴로 넘어가는 기준.</td></tr>
+<tr><td><strong>화면</strong></td><td>언어, 화면 테마(<em>Windows 설정 따르기</em>, <em>라이트</em>, <em>다크</em>), 테마 프리셋, 글자 크기, 스크롤 감도, 색맹용 색, 시스템 사용량 표시, 하단 상태 줄, 에이전트 이름을 글로 표시, 세션 화면 간단히 보기, 세션 목록 묶기, 대화의 첨부 이미지, 유휴로 넘어가는 기준, 유휴 세션 재우기.</td></tr>
 <tr><td><strong>알림</strong></td><td>받을 알림, 알림 효과음, 방해 금지 시간.</td></tr>
-<tr><td><strong>사용량·캐시</strong></td><td>보일 에이전트와 한도, 자동 갱신, <a href="time.html#keepalive">캐시 자동 유지</a>.</td></tr>
-<tr><td><strong>요청 보내기</strong></td><td>앱에서 요청 보내기, <a href="create.html#keep">앱 안 세션 다시 열기와 계속 돌리기</a>, 새 세션의 기본 모델·생각 정도, 모델은 최신 버전만 사용, 여러 요청을 합치는 방식, 인수인계 글.</td></tr>
+<tr><td><strong>사용량·캐시</strong></td><td>보일 에이전트와 한도, 자동 갱신, <a href="time.html#keepalive">자동 데우기</a>, <a href="time.html#compaction">큰 대화 압축</a>.</td></tr>
+<tr><td><strong>요청 보내기</strong></td><td>앱에서 요청 보내기, <a href="create.html#keep">앱 안 세션 다시 열기와 계속 돌리기</a>, 새 세션의 기본 모델·생각 정도, 모델은 최신 버전만 사용, 여러 요청을 합치는 방식, 인수인계 글, <a href="work.html#writer">커밋 메시지·PR 설명을 쓰는 CLI</a>.</td></tr>
 <tr><td><strong>IDE</strong></td><td>IDE 고르기, 설치, 업데이트. 파일 종류별로 여는 곳.</td></tr>
 <tr><td><strong>데이터 경로</strong></td><td>Ezer가 Claude Code의 파일을 읽는 곳. <a href="start.html#data-folder">데이터 경로</a> 참고.</td></tr>
+<tr><td><strong>라이선스</strong></td><td>라이선스 키 활성화와 이 PC 비활성화.</td></tr>
 <tr><td><strong>정보</strong></td><td>버전, 문의, 개인정보 처리방침, 이용약관, 오픈소스 라이선스.</td></tr>
 </tbody>
 {{/table}}
 
 <p>설정은 <kbd>Ctrl</kbd> + <kbd>,</kbd>로도 엽니다. <kbd>Esc</kbd>를 누르면 설정을 열기 전에 보던 화면으로 돌아갑니다.</p>
 
-{{shot:g-settings-general|언어, 글자 크기, 화면 테마, 테마 프리셋, 색맹용 색, 하단 상태 줄, 유휴 기준이 있는 설정의 화면 탭.|설정 → 화면.|mid}}
+{{shot:g-settings-general|언어, 글자 크기, 스크롤 감도, 시스템 사용량, 화면 테마, 테마 프리셋, 색맹용 색, 세션 화면 설정이 있는 설정의 화면 탭.|설정 → 화면.|mid}}
 
 <h3 id="alerts">알림</h3>
 
@@ -32,6 +33,7 @@
 <tr><td><strong>주간 사용량이 많을 때</strong>(80%와 90%)</td><td>켜짐</td></tr>
 <tr><td><strong>오래 멈춘 것 같을 때</strong>(10분 넘게 새 기록 없음)</td><td>꺼짐</td></tr>
 <tr><td><strong>프롬프트 캐시가 곧 식을 때</strong>(컨텍스트가 큰, 쉬는 세션만)</td><td>꺼짐</td></tr>
+<tr><td><strong>새 세션을 권할 때</strong></td><td>켜짐</td></tr>
 </tbody>
 {{/table}}
 
@@ -101,11 +103,14 @@
 <tr><td><kbd>→</kbd></td><td>빈 입력줄에서 제안된 다음 요청 채우기</td></tr>
 <tr><td><kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td><td>이전 / 다음 요청으로</td></tr>
 <tr><td><kbd>End</kbd></td><td>최신 대화로</td></tr>
-<tr><td><kbd>Ctrl</kbd> + 클릭</td><td>파일은 종류에 맞는 곳에서, 주소는 브라우저에서 열기</td></tr>
+<tr><td>클릭</td><td>대화의 웹 주소·마크다운·CSV·엑셀 파일을 세션 옆에 열기</td></tr>
+<tr><td><kbd>Ctrl</kbd> + 클릭</td><td>파일은 종류에 맞는 곳에서, 주소는 기본 브라우저에서 열기</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + 클릭</td><td>파일을 열 프로그램 고르기</td></tr>
-<tr><td><kbd>Ctrl</kbd> + 오른쪽 클릭</td><td>파일·폴더 경로의 <a href="session.html#open-files">상위 폴더 열기</a></td></tr>
+<tr><td><kbd>Alt</kbd> + 클릭</td><td>파일·폴더 경로의 <a href="session.html#open-files">상위 폴더 열기</a></td></tr>
+<tr><td><kbd>Ctrl</kbd>·<kbd>Shift</kbd> + 클릭 (사이드바)</td><td>세션 여러 개 고르기. <kbd>Delete</kbd>로 끝내기</td></tr>
 <tr><td><kbd>Esc</kbd></td><td>패널 닫기, 뒤로 가기</td></tr>
-<tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>세션 히스토리와 지도에서 검색</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>대화, 세션 히스토리, 지도에서 검색</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>세션 옆에서 고친 문서 저장</td></tr>
 </tbody>
 {{/table}}
 

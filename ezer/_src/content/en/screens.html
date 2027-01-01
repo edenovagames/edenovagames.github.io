@@ -1,5 +1,5 @@
 <!--title: Reading the screens-->
-<!--summary: Cards, states, alerts, the sidebar, Go to, the status bar and the mini window.-->
+<!--summary: Cards, states, alerts, the sidebar, Go to, the status bar, system usage and the mini window.-->
 <!--intro: What a card shows, what each state means, and how Ezer tells you that a session needs you.-->
 
 <h2 id="cards">Session cards</h2>
@@ -55,11 +55,13 @@
 
 <p>Pop-ups appear when:</p>
 <ul>
-  <li>a session finishes work,</li>
+  <li>a session finishes work (if background commands are still running, you are told once as <em>Running</em>),</li>
+  <li>a session stops without finishing its reply because of an API error or a usage limit,</li>
   <li>a session needs your answer,</li>
   <li>a working session seems stuck (nothing new for over 10 minutes; off by default),</li>
   <li>weekly usage passes 80% and 90%,</li>
-  <li>an idle session's prompt cache is about to expire (off by default).</li>
+  <li>an idle session's prompt cache is about to expire (off by default). Choose 10, 5 or 3 minutes ahead, and press <strong>Warm cache</strong> or <strong>Keep warm</strong> right on the pop-up,</li>
+  <li>Ezer advises you to continue in a new session (<a href="time.html#advice">New session advice</a>).</li>
 </ul>
 
 <p>A short sound plays with each pop-up. Choose one of ten sounds, or turn it off, in <strong>Settings → Alerts</strong>. During full-screen apps, presentations and the lock screen, pop-ups are held and shown later. Ezer cannot see Windows' Do not disturb setting. Mute one session with <strong>Session → Mute this session</strong>.</p>
@@ -67,17 +69,18 @@
 <h2 id="sidebar">Sidebar</h2>
 
 <ul>
+  <li>One row of categories at the top: <strong>All</strong>, <strong>Busy</strong>, <strong>Reply</strong> (needs you), <strong>Done</strong>, <strong>Idle</strong>, and <strong>Dormant</strong> when there are any. Each shows its session count.</li>
   <li><strong>New session</strong>: <strong>+ New</strong> next to <strong>Sessions</strong>, or <kbd>Ctrl</kbd> + <kbd>N</kbd>.</li>
-  <li>Categories with counts: <strong>All sessions</strong>, <strong>Working</strong>, <strong>Needs you</strong>, <strong>Done</strong>, <strong>Idle</strong>, and <strong>Dormant</strong> when there are any.</li>
-  <li>The session list, grouped by project (you can turn this off in <strong>Settings → Display</strong>). Click to open a session; right-click for the session menu. Hold <kbd>Ctrl</kbd> to see numbers, and press <kbd>Ctrl</kbd> + <kbd>1</kbd>–<kbd>9</kbd> to open one.</li>
-  <li>Pages: <strong>Session map</strong>, <strong>Tasks</strong>, <strong>Usage</strong>, <strong>Session history</strong> and <strong>Settings</strong>. Drag them to change their order.</li>
+  <li>The session list, grouped by project (you can turn this off in <strong>Settings → Display</strong>). Click to open a session; right-click for the session menu. Hold <kbd>Ctrl</kbd> to see numbers, and press <kbd>Ctrl</kbd> + <kbd>1</kbd>–<kbd>9</kbd> to open one. Click while holding <kbd>Ctrl</kbd> or <kbd>Shift</kbd> to <a href="session.html#end-several">pick several sessions and end them</a>.</li>
+  <li>A session pinned with <strong>Pin to the top</strong> in its menu stays at the top, in the order you pinned them. With project grouping, they gather under <strong>Pinned</strong>.</li>
+  <li>The bottom row: <strong>Map</strong>, <strong>Context</strong>, <strong>Tasks</strong>, <strong>Usage</strong> and <strong>History</strong>. Drag them sideways to change their order. Settings is the gear button at the top right of the window (<kbd>Ctrl</kbd> + <kbd>,</kbd>).</li>
 </ul>
 
 <p>To fold the sidebar to icons, press <kbd>Ctrl</kbd> + <kbd>B</kbd> or click the small handle on the line between the sidebar and the content. Ezer remembers your choice. A narrow window folds it by itself. The folded sidebar has no state words, so a small badge sits at the corner of each state mark: an exclamation mark for Needs you, a check for Done, two bars for Idle and three dots for Checking or Running. Working has no badge.</p>
 
 {{shot:g-folded|The main window with the sidebar folded to icons.|The folded sidebar.|mid}}
 
-<p>Working sessions come first, the most recently asked on top. The other sessions follow by the time they last worked. Project groups follow the order of their first session.</p>
+<p>Drag a project name up or down to set the order of the groups; it never changes by itself. Inside a project, sessions that need you come first, then working ones, then resting ones. When the list overflows, resting sessions fold into <em>N idle</em>, starting from the lowest project; click the project name to open them.</p>
 
 <h2 id="find">Go to</h2>
 
@@ -87,7 +90,7 @@
 
 <h2 id="status-bar">Status bar</h2>
 
-<p>The bottom of every screen shows the weekly usage of each agent (Claude, Codex, Antigravity). On the right are the counts of sessions that need you and replies to read, <strong>Go to</strong> and the shortcut list. Click the usage numbers to open one panel that says when each limit resets and whether you will reach it at this pace.</p>
+<p>The bottom of every screen shows the weekly usage of each agent (Claude, Codex, Antigravity) as a logo and a number (turn on <strong>Settings → Display → Show agent names as text</strong> for names). On the right are the counts of sessions that need you and replies to read, <strong>Go to</strong> and the shortcut list. Click the usage numbers to open one panel that says when each limit resets and whether you will reach it at this pace.</p>
 
 {{shot:g-limits|The Agent limits panel opened at the lower left of the main window: 5-hour and weekly limits of Claude, Codex and Antigravity with their reset times, a Used or Left switch, and the See details and Refresh buttons.|The Agent limits panel, opened from the status bar.|mid}}
 
@@ -97,6 +100,10 @@
   <li>Numbers turn amber from 80% and red from 90%. When a 5-hour or per-model limit passes 80%, it is added to the bar.</li>
   <li>Choose the agents in <strong>Settings → Usage &amp; cache → Limits by agent</strong>, or turn the bar off in <strong>Settings → Display</strong>.</li>
 </ul>
+
+<h3 id="system-usage">System usage</h3>
+
+<p>Turn on <strong>Settings → Display → Show system usage at the top</strong> (off by default) to see CPU, RAM, GPU, VRAM and more to the left of the window buttons. You choose the items and the graphics card, and a click opens a panel with details. The numbers are read from Windows on this PC and are not saved or sent.</p>
 
 <h2 id="dormant">Dormant sessions</h2>
 

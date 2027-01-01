@@ -51,11 +51,11 @@
       </div>
       <h2>가이드</h2>
       <a class="nav-home" href="./">가이드 첫 화면</a>
-      <ol><li><a href="start">시작하기</a></li><li><a href="screens">화면 읽기</a></li><li><a href="session">세션 다루기</a></li><li><a href="time">사용량, 컨텍스트, 캐시</a></li><li><a href="create">새 세션, 지도, 히스토리</a></li><li><a href="settings" aria-current="page">설정, IDE, 테마</a></li><li><a href="privacy">개인정보와 토큰</a></li><li><a href="help">문제 해결과 FAQ</a></li></ol>
+      <ol><li><a href="start">시작하기</a></li><li><a href="screens">화면 읽기</a></li><li><a href="session">세션 다루기</a></li><li><a href="work">세션 옆에서 작업하기</a></li><li><a href="time">사용량, 컨텍스트, 캐시</a></li><li><a href="create">새 세션, 지도, 히스토리</a></li><li><a href="settings" aria-current="page">설정, IDE, 테마</a></li><li><a href="privacy">개인정보와 토큰</a></li><li><a href="help">문제 해결과 FAQ</a></li></ol>
     </nav>
   </div>
   <main class="article" id="main">
-    <nav class="crumbs" aria-label="breadcrumb"><a href="../">Ezer</a> / <a href="./">가이드</a> / 장 6</nav>
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../">Ezer</a> / <a href="./">가이드</a> / 장 7</nav>
     <h1>설정, IDE, 테마</h1>
     <p class="intro">화면, 알림, IDE 사용 방식을 바꾸는 곳입니다.</p>
     <details class="inline-toc"><summary>이 페이지에서</summary><ul><li class="l2"><a href="#tabs">설정 탭</a></li><li class="l3"><a href="#alerts">알림</a></li><li class="l2"><a href="#ide">IDE</a></li><li class="l2"><a href="#presets">테마</a></li><li class="l2"><a href="#shortcuts">단축키</a></li><li class="l2"><a href="#tray-menu">트레이 메뉴</a></li></ul></details>
@@ -64,18 +64,19 @@
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="표(좁은 화면에서는 옆으로 밀어 봅니다)"><table class="cmp"><thead><tr><th>탭</th><th>내용</th></tr></thead>
 <tbody>
-<tr><td><strong>화면</strong></td><td>언어, 화면 테마(<em>Windows 설정 따르기</em>, <em>라이트</em>, <em>다크</em>), 테마 프리셋, 글자 크기, 스크롤 감도, 색맹용 색, 하단 상태 줄, 세션 화면 간단히 보기, 세션 목록 묶기, 대화의 첨부 이미지, 유휴로 넘어가는 기준.</td></tr>
+<tr><td><strong>화면</strong></td><td>언어, 화면 테마(<em>Windows 설정 따르기</em>, <em>라이트</em>, <em>다크</em>), 테마 프리셋, 글자 크기, 스크롤 감도, 색맹용 색, 시스템 사용량 표시, 하단 상태 줄, 에이전트 이름을 글로 표시, 세션 화면 간단히 보기, 세션 목록 묶기, 대화의 첨부 이미지, 유휴로 넘어가는 기준, 유휴 세션 재우기.</td></tr>
 <tr><td><strong>알림</strong></td><td>받을 알림, 알림 효과음, 방해 금지 시간.</td></tr>
-<tr><td><strong>사용량·캐시</strong></td><td>보일 에이전트와 한도, 자동 갱신, <a href="time#keepalive">캐시 자동 유지</a>.</td></tr>
-<tr><td><strong>요청 보내기</strong></td><td>앱에서 요청 보내기, <a href="create#keep">앱 안 세션 다시 열기와 계속 돌리기</a>, 새 세션의 기본 모델·생각 정도, 모델은 최신 버전만 사용, 여러 요청을 합치는 방식, 인수인계 글.</td></tr>
+<tr><td><strong>사용량·캐시</strong></td><td>보일 에이전트와 한도, 자동 갱신, <a href="time#keepalive">자동 데우기</a>, <a href="time#compaction">큰 대화 압축</a>.</td></tr>
+<tr><td><strong>요청 보내기</strong></td><td>앱에서 요청 보내기, <a href="create#keep">앱 안 세션 다시 열기와 계속 돌리기</a>, 새 세션의 기본 모델·생각 정도, 모델은 최신 버전만 사용, 여러 요청을 합치는 방식, 인수인계 글, <a href="work#writer">커밋 메시지·PR 설명을 쓰는 CLI</a>.</td></tr>
 <tr><td><strong>IDE</strong></td><td>IDE 고르기, 설치, 업데이트. 파일 종류별로 여는 곳.</td></tr>
 <tr><td><strong>데이터 경로</strong></td><td>Ezer가 Claude Code의 파일을 읽는 곳. <a href="start#data-folder">데이터 경로</a> 참고.</td></tr>
+<tr><td><strong>라이선스</strong></td><td>라이선스 키 활성화와 이 PC 비활성화.</td></tr>
 <tr><td><strong>정보</strong></td><td>버전, 문의, 개인정보 처리방침, 이용약관, 오픈소스 라이선스.</td></tr>
 </tbody></table></div>
 
 <p>설정은 <kbd>Ctrl</kbd> + <kbd>,</kbd>로도 엽니다. <kbd>Esc</kbd>를 누르면 설정을 열기 전에 보던 화면으로 돌아갑니다.</p>
 
-<figure class="shot mid"><a href="../../assets/img/g-settings-general-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-settings-general-ko.webp" srcset="../../assets/img/g-settings-general-ko-800.webp 800w, ../../assets/img/g-settings-general-ko-1600.webp 1600w, ../../assets/img/g-settings-general-ko-3200.webp 3200w, ../../assets/img/g-settings-general-ko.webp 3760w" sizes="(min-width:760px) 680px, 94vw" width="3760" height="5412" alt="언어, 글자 크기, 화면 테마, 테마 프리셋, 색맹용 색, 하단 상태 줄, 유휴 기준이 있는 설정의 화면 탭." loading="lazy" decoding="async"></a><figcaption>설정 → 화면.</figcaption></figure>
+<figure class="shot mid"><a href="../../assets/img/g-settings-general-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-settings-general-ko.webp" srcset="../../assets/img/g-settings-general-ko-800.webp 800w, ../../assets/img/g-settings-general-ko-1600.webp 1600w, ../../assets/img/g-settings-general-ko-3200.webp 3200w, ../../assets/img/g-settings-general-ko.webp 3760w" sizes="(min-width:760px) 680px, 94vw" width="3760" height="6575" alt="언어, 글자 크기, 스크롤 감도, 시스템 사용량, 화면 테마, 테마 프리셋, 색맹용 색, 세션 화면 설정이 있는 설정의 화면 탭." loading="lazy" decoding="async"></a><figcaption>설정 → 화면.</figcaption></figure>
 
 <h3 id="alerts">알림<a class="anchor" href="#alerts" aria-label="이 절로 연결되는 링크">#</a></h3>
 
@@ -87,6 +88,7 @@
 <tr><td><strong>주간 사용량이 많을 때</strong>(80%와 90%)</td><td>켜짐</td></tr>
 <tr><td><strong>오래 멈춘 것 같을 때</strong>(10분 넘게 새 기록 없음)</td><td>꺼짐</td></tr>
 <tr><td><strong>프롬프트 캐시가 곧 식을 때</strong>(컨텍스트가 큰, 쉬는 세션만)</td><td>꺼짐</td></tr>
+<tr><td><strong>새 세션을 권할 때</strong></td><td>켜짐</td></tr>
 </tbody></table></div>
 
 <p><strong>알림 효과음</strong>은 물방울, 여울, 젤리, 나무 건반, 오르골, 로봇, 8비트, 네온, 터미널, 톡의 열 가지이며, 고르면 바로 들려줍니다. 어느 소리든 작업이 끝나면 올라가고, 응답이 필요하면 두 번 울립니다. <strong>방해 금지 시간</strong>은 두 시각 사이의 알림을 건너뜁니다. 자정을 넘겨도 됩니다. 모든 알림창은 트레이 메뉴의 <strong>알림 받기</strong>로 끕니다.</p>
@@ -95,7 +97,7 @@
 
 <p><strong>설정 → IDE</strong>에서 쓰는 IDE를 고릅니다. 고른 IDE는 대화에서 코드나 글 파일 이름을 <kbd>Ctrl</kbd> + 클릭할 때 파일을 여는 데 쓰입니다. 고르지 않았다면 실행 중인 IDE를, 없으면 설치된 IDE를 씁니다.</p>
 
-<figure class="shot mid"><a href="../../assets/img/g-settings-ide-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-settings-ide-ko.webp" srcset="../../assets/img/g-settings-ide-ko-800.webp 800w, ../../assets/img/g-settings-ide-ko-1600.webp 1600w, ../../assets/img/g-settings-ide-ko-3200.webp 3200w, ../../assets/img/g-settings-ide-ko.webp 3760w" sizes="(min-width:760px) 680px, 94vw" width="3760" height="6660" alt="파일 종류별로 여는 곳을 정하는 목록과 Rider, Visual Studio, VS Code 카드가 있는 설정의 IDE 탭. 카드마다 설치된 버전과 사용·설치·업데이트 단추가 보입니다." loading="lazy" decoding="async"></a><figcaption>설정 → IDE.</figcaption></figure>
+<figure class="shot mid"><a href="../../assets/img/g-settings-ide-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-settings-ide-ko.webp" srcset="../../assets/img/g-settings-ide-ko-800.webp 800w, ../../assets/img/g-settings-ide-ko-1600.webp 1600w, ../../assets/img/g-settings-ide-ko-3200.webp 3200w, ../../assets/img/g-settings-ide-ko.webp 3760w" sizes="(min-width:760px) 680px, 94vw" width="3760" height="7061" alt="파일 종류별로 여는 곳을 정하는 목록과 Rider, Visual Studio, VS Code 카드가 있는 설정의 IDE 탭. 카드마다 설치된 버전과 사용·설치·업데이트 단추가 보입니다." loading="lazy" decoding="async"></a><figcaption>설정 → IDE.</figcaption></figure>
 
 <ul>
   <li><strong>이 IDE 사용</strong>으로 고릅니다. 카드에 설치된 버전과 최신 버전이 보입니다.</li>
@@ -120,15 +122,15 @@
 <p>플랫과 여울을 뺀 프리셋은 밝기를 스스로 정합니다. 그동안 라이트·다크 선택은 잠기고, 내가 고른 값은 기억됩니다.</p>
 
 <div class="preset-grid">
-<figure class="shot preset"><a href="../../assets/img/preset-flat-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-flat-ko.webp" srcset="../../assets/img/preset-flat-ko-800.webp 800w, ../../assets/img/preset-flat-ko-1600.webp 1600w, ../../assets/img/preset-flat-ko.webp 3540w" sizes="(min-width:760px) 420px, 94vw" width="3540" height="2760" alt="그림자와 광택 없이 평평한 카드와 단추의 플랫 프리셋. 라이트 테마." loading="lazy" decoding="async"></a><figcaption>플랫</figcaption></figure>
-<figure class="shot preset"><a href="../../assets/img/preset-mono-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-mono-ko.webp" srcset="../../assets/img/preset-mono-ko-800.webp 800w, ../../assets/img/preset-mono-ko-1600.webp 1600w, ../../assets/img/preset-mono-ko.webp 3540w" sizes="(min-width:760px) 420px, 94vw" width="3540" height="2760" alt="검정과 회색 바탕에 상태만 색으로 보이는 모노 프리셋." loading="lazy" decoding="async"></a><figcaption>모노</figcaption></figure>
-<figure class="shot preset"><a href="../../assets/img/preset-ripple-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-ripple-ko.webp" srcset="../../assets/img/preset-ripple-ko-800.webp 800w, ../../assets/img/preset-ripple-ko-1600.webp 1600w, ../../assets/img/preset-ripple-ko.webp 3540w" sizes="(min-width:760px) 420px, 94vw" width="3540" height="2760" alt="물이 담긴 둥근 타일로 상태를 보이는 여울 프리셋. 라이트 테마." loading="lazy" decoding="async"></a><figcaption>여울</figcaption></figure>
-<figure class="shot preset"><a href="../../assets/img/preset-malang-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-malang-ko.webp" srcset="../../assets/img/preset-malang-ko-800.webp 800w, ../../assets/img/preset-malang-ko-1600.webp 1600w, ../../assets/img/preset-malang-ko.webp 3540w" sizes="(min-width:760px) 420px, 94vw" width="3540" height="2760" alt="분홍빛 카드와 젤리 마스코트의 말랑 프리셋." loading="lazy" decoding="async"></a><figcaption>말랑</figcaption></figure>
-<figure class="shot preset"><a href="../../assets/img/preset-acorn-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-acorn-ko.webp" srcset="../../assets/img/preset-acorn-ko-800.webp 800w, ../../assets/img/preset-acorn-ko-1600.webp 1600w, ../../assets/img/preset-acorn-ko.webp 3540w" sizes="(min-width:760px) 420px, 94vw" width="3540" height="2760" alt="손으로 그린 그림책 느낌에 도토리 마스코트가 있는 도토리 프리셋." loading="lazy" decoding="async"></a><figcaption>도토리</figcaption></figure>
-<figure class="shot preset"><a href="../../assets/img/preset-hangar-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-hangar-ko.webp" srcset="../../assets/img/preset-hangar-ko-800.webp 800w, ../../assets/img/preset-hangar-ko-1600.webp 1600w, ../../assets/img/preset-hangar-ko.webp 3540w" sizes="(min-width:760px) 420px, 94vw" width="3540" height="2760" alt="로봇 마스코트가 있는 어두운 정비 격납고 느낌의 격납고 프리셋." loading="lazy" decoding="async"></a><figcaption>격납고</figcaption></figure>
-<figure class="shot preset"><a href="../../assets/img/preset-quest-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-quest-ko.webp" srcset="../../assets/img/preset-quest-ko-800.webp 800w, ../../assets/img/preset-quest-ko-1600.webp 1600w, ../../assets/img/preset-quest-ko.webp 3540w" sizes="(min-width:760px) 420px, 94vw" width="3540" height="2760" alt="스프라이트 마스코트가 있는 게임 메뉴 느낌의 모험 프리셋." loading="lazy" decoding="async"></a><figcaption>모험</figcaption></figure>
-<figure class="shot preset"><a href="../../assets/img/preset-cyber-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-cyber-ko.webp" srcset="../../assets/img/preset-cyber-ko-800.webp 800w, ../../assets/img/preset-cyber-ko-1600.webp 1600w, ../../assets/img/preset-cyber-ko.webp 3540w" sizes="(min-width:760px) 420px, 94vw" width="3540" height="2760" alt="단말 로봇 마스코트가 있는 어두운 네온 느낌의 사이버 프리셋." loading="lazy" decoding="async"></a><figcaption>사이버</figcaption></figure>
-<figure class="shot preset"><a href="../../assets/img/preset-hacker-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-hacker-ko.webp" srcset="../../assets/img/preset-hacker-ko-800.webp 800w, ../../assets/img/preset-hacker-ko-1600.webp 1600w, ../../assets/img/preset-hacker-ko.webp 3540w" sizes="(min-width:760px) 420px, 94vw" width="3540" height="2760" alt="검은 바탕에 초록 형광, 고양이 마스코트가 있는 해커 프리셋." loading="lazy" decoding="async"></a><figcaption>해커</figcaption></figure>
+<figure class="shot preset"><a href="../../assets/img/preset-flat-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-flat-ko.webp" srcset="../../assets/img/preset-flat-ko-800.webp 800w, ../../assets/img/preset-flat-ko-1600.webp 1600w, ../../assets/img/preset-flat-ko.webp 3600w" sizes="(min-width:760px) 420px, 94vw" width="3600" height="2760" alt="그림자와 광택 없이 평평한 카드와 단추의 플랫 프리셋. 라이트 테마." loading="lazy" decoding="async"></a><figcaption>플랫</figcaption></figure>
+<figure class="shot preset"><a href="../../assets/img/preset-mono-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-mono-ko.webp" srcset="../../assets/img/preset-mono-ko-800.webp 800w, ../../assets/img/preset-mono-ko-1600.webp 1600w, ../../assets/img/preset-mono-ko.webp 3600w" sizes="(min-width:760px) 420px, 94vw" width="3600" height="2760" alt="검정과 회색 바탕에 상태만 색으로 보이는 모노 프리셋." loading="lazy" decoding="async"></a><figcaption>모노</figcaption></figure>
+<figure class="shot preset"><a href="../../assets/img/preset-ripple-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-ripple-ko.webp" srcset="../../assets/img/preset-ripple-ko-800.webp 800w, ../../assets/img/preset-ripple-ko-1600.webp 1600w, ../../assets/img/preset-ripple-ko.webp 3600w" sizes="(min-width:760px) 420px, 94vw" width="3600" height="2760" alt="물이 담긴 둥근 타일로 상태를 보이는 여울 프리셋. 라이트 테마." loading="lazy" decoding="async"></a><figcaption>여울</figcaption></figure>
+<figure class="shot preset"><a href="../../assets/img/preset-malang-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-malang-ko.webp" srcset="../../assets/img/preset-malang-ko-800.webp 800w, ../../assets/img/preset-malang-ko-1600.webp 1600w, ../../assets/img/preset-malang-ko.webp 3600w" sizes="(min-width:760px) 420px, 94vw" width="3600" height="2760" alt="분홍빛 카드와 젤리 마스코트의 말랑 프리셋." loading="lazy" decoding="async"></a><figcaption>말랑</figcaption></figure>
+<figure class="shot preset"><a href="../../assets/img/preset-acorn-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-acorn-ko.webp" srcset="../../assets/img/preset-acorn-ko-800.webp 800w, ../../assets/img/preset-acorn-ko-1600.webp 1600w, ../../assets/img/preset-acorn-ko.webp 3600w" sizes="(min-width:760px) 420px, 94vw" width="3600" height="2760" alt="손으로 그린 그림책 느낌에 도토리 마스코트가 있는 도토리 프리셋." loading="lazy" decoding="async"></a><figcaption>도토리</figcaption></figure>
+<figure class="shot preset"><a href="../../assets/img/preset-hangar-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-hangar-ko.webp" srcset="../../assets/img/preset-hangar-ko-800.webp 800w, ../../assets/img/preset-hangar-ko-1600.webp 1600w, ../../assets/img/preset-hangar-ko.webp 3600w" sizes="(min-width:760px) 420px, 94vw" width="3600" height="2760" alt="로봇 마스코트가 있는 어두운 정비 격납고 느낌의 격납고 프리셋." loading="lazy" decoding="async"></a><figcaption>격납고</figcaption></figure>
+<figure class="shot preset"><a href="../../assets/img/preset-quest-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-quest-ko.webp" srcset="../../assets/img/preset-quest-ko-800.webp 800w, ../../assets/img/preset-quest-ko-1600.webp 1600w, ../../assets/img/preset-quest-ko.webp 3600w" sizes="(min-width:760px) 420px, 94vw" width="3600" height="2760" alt="스프라이트 마스코트가 있는 게임 메뉴 느낌의 모험 프리셋." loading="lazy" decoding="async"></a><figcaption>모험</figcaption></figure>
+<figure class="shot preset"><a href="../../assets/img/preset-cyber-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-cyber-ko.webp" srcset="../../assets/img/preset-cyber-ko-800.webp 800w, ../../assets/img/preset-cyber-ko-1600.webp 1600w, ../../assets/img/preset-cyber-ko.webp 3600w" sizes="(min-width:760px) 420px, 94vw" width="3600" height="2760" alt="단말 로봇 마스코트가 있는 어두운 네온 느낌의 사이버 프리셋." loading="lazy" decoding="async"></a><figcaption>사이버</figcaption></figure>
+<figure class="shot preset"><a href="../../assets/img/preset-hacker-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/preset-hacker-ko.webp" srcset="../../assets/img/preset-hacker-ko-800.webp 800w, ../../assets/img/preset-hacker-ko-1600.webp 1600w, ../../assets/img/preset-hacker-ko.webp 3600w" sizes="(min-width:760px) 420px, 94vw" width="3600" height="2760" alt="검은 바탕에 초록 형광, 고양이 마스코트가 있는 해커 프리셋." loading="lazy" decoding="async"></a><figcaption>해커</figcaption></figure>
 </div>
 
 <h2 id="shortcuts">단축키<a class="anchor" href="#shortcuts" aria-label="이 절로 연결되는 링크">#</a></h2>
@@ -154,11 +156,14 @@
 <tr><td><kbd>→</kbd></td><td>빈 입력줄에서 제안된 다음 요청 채우기</td></tr>
 <tr><td><kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td><td>이전 / 다음 요청으로</td></tr>
 <tr><td><kbd>End</kbd></td><td>최신 대화로</td></tr>
-<tr><td><kbd>Ctrl</kbd> + 클릭</td><td>파일은 종류에 맞는 곳에서, 주소는 브라우저에서 열기</td></tr>
+<tr><td>클릭</td><td>대화의 웹 주소·마크다운·CSV·엑셀 파일을 세션 옆에 열기</td></tr>
+<tr><td><kbd>Ctrl</kbd> + 클릭</td><td>파일은 종류에 맞는 곳에서, 주소는 기본 브라우저에서 열기</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + 클릭</td><td>파일을 열 프로그램 고르기</td></tr>
-<tr><td><kbd>Ctrl</kbd> + 오른쪽 클릭</td><td>파일·폴더 경로의 <a href="session#open-files">상위 폴더 열기</a></td></tr>
+<tr><td><kbd>Alt</kbd> + 클릭</td><td>파일·폴더 경로의 <a href="session#open-files">상위 폴더 열기</a></td></tr>
+<tr><td><kbd>Ctrl</kbd>·<kbd>Shift</kbd> + 클릭 (사이드바)</td><td>세션 여러 개 고르기. <kbd>Delete</kbd>로 끝내기</td></tr>
 <tr><td><kbd>Esc</kbd></td><td>패널 닫기, 뒤로 가기</td></tr>
-<tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>세션 히스토리와 지도에서 검색</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>대화, 세션 히스토리, 지도에서 검색</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>세션 옆에서 고친 문서 저장</td></tr>
 </tbody></table></div>
 
 <p>Ezer 안의 <strong>터미널</strong> 탭에 글을 쓰는 동안에는 키가 Claude Code로 갑니다. 그때도 <kbd>Ctrl</kbd> + <kbd>Shift</kbd>와 함께 누르는 <kbd>K</kbd>(빠른 이동), <kbd>N</kbd>(새 세션), <kbd>P</kbd>(명령 목록), <kbd>M</kbd>(세션 지도)과 <kbd>Ctrl</kbd> + <kbd>Tab</kbd>은 동작합니다.</p>

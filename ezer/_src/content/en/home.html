@@ -27,7 +27,7 @@
   <ul class="hl-scroller" tabindex="0" aria-label="Highlights">
     <li class="hl-card g-turn"><h3>Sessions that need you, first.</h3><div class="pic">{{pic:hl-turn|A purple orb for a session that needs you, with the banner and pop-up in front.}}</div></li>
     <li class="hl-card g-reply"><h3>Reply without switching windows.</h3><div class="pic">{{pic:hl-reply|A finished reply, with the next request typed in the box beside the Send button.}}</div></li>
-    <li class="hl-card g-usage"><h3>Usage and cache, side by side.</h3><div class="pic">{{pic:hl-usage|Claude's weekly usage at 48 percent and a warm cache with 12 minutes left.}}</div></li>
+    <li class="hl-card g-usage"><h3>Usage and cache, side by side.</h3><div class="pic">{{pic:hl-usage|Claude's weekly usage at 49 percent and a warm cache with 12 minutes left.}}</div></li>
     <li class="hl-card"><h3>Your projects, mapped.</h3><div class="pic">{{demo:map-card|hl-map|A session map with sessions branching inside a project frame.}}</div></li>
   </ul>
 </section>
@@ -68,6 +68,16 @@
   <div class="stage reveal">{{demo:reply|ft-reply|An Ezer session showing requests being sent, queued and stopped}}</div>
 </section>
 
+<section class="chap split">
+  <div class="head reveal">
+    <h2>The changed code, right there.</h2>
+    <p class="sub">Review the changes, then commit.</p>
+    <p class="text">See the files a session changed and their diffs beside the conversation, and add notes on lines to your next request. Commit only the files you pick, then push to GitHub and open a draft PR. Documents and web pages open in the same place.</p>
+    <a class="more" href="{{ch:work}}">Work beside a session</a>
+  </div>
+  <div class="stage reveal"><figure class="cut">{{pic:g-changes|The changes view with four files changed by the session, two diffs, a note on lines and the Add to request button.}}</figure></div>
+</section>
+
 <section class="chap dark">
   <div class="head reveal">
     <h2>Usage and cache, in view.</h2>
@@ -96,8 +106,8 @@
     <p class="sub">Ezer reads files. It does not call a model.</p>
   </div>
   <ul class="facts reveal">
-    <li><b>Stays on your PC.</b>Ezer does not send your session content anywhere.</li>
-    <li><b>Tokens in two cases only.</b>Requests you send and the cache keep-alive (off by default) use tokens.</li>
+    <li><b>Nothing collected.</b>No session content goes to the maker's servers. Only features you press send it, through the CLIs and git you have installed.</li>
+    <li><b>Known places for tokens.</b>Requests, writing and reviews, cache warming (automatic warming is off by default) and large-conversation compaction (on by default, can be turned off).</li>
     <li><b>No tracking.</b>No analytics and no ads in the app.</li>
   </ul>
   <p class="reveal" style="margin-top:28px"><a class="more" href="{{ch:privacy}}">Privacy and tokens</a></p>

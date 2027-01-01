@@ -11,7 +11,7 @@ BASE = "https://edenovagames.com/ezer/"
 DISCORD = "https://discord.gg/y9m83Y4SRe"
 EMAIL = "support@edenovagames.com"
 
-CHAPTERS = ["start", "screens", "session", "time", "create", "settings", "privacy", "help"]
+CHAPTERS = ["start", "screens", "session", "work", "time", "create", "settings", "privacy", "help"]
 
 UI = {
     "en": dict(
@@ -23,7 +23,7 @@ UI = {
         anchor="Link to this section", chapter="Chapter", crumb_home="Ezer",
         site_desc="Ezer shows every Claude Code session in one Windows app.",
         og_title="Ezer",
-        guide_desc="The Ezer user guide: getting started, reading the screens, working in a session, usage and cache, new sessions, settings, privacy and troubleshooting.",
+        guide_desc="The Ezer user guide: getting started, reading the screens, working in a session, working beside a session, usage and cache, new sessions, settings, privacy and troubleshooting.",
         footer_about="Ezer is made by Edenova Games.",
         footer_disclaimer="Ezer is an unofficial tool and is not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.",
         f_guide="Guide", f_contact="Contact", f_studio="Edenova Games", f_discord="Discord community", f_email="E-mail", f_studio_home="Studio home", f_products="Products",
@@ -39,7 +39,7 @@ UI = {
         anchor="이 절로 연결되는 링크", chapter="장", crumb_home="Ezer",
         site_desc="Ezer는 모든 Claude Code 세션을 한 화면에 보여 주는 Windows 앱입니다.",
         og_title="Ezer",
-        guide_desc="Ezer 사용 가이드: 시작하기, 화면 읽기, 세션 다루기, 사용량·캐시, 새 세션, 설정, 개인정보, 문제 해결.",
+        guide_desc="Ezer 사용 가이드: 시작하기, 화면 읽기, 세션 다루기, 세션 옆에서 작업하기, 사용량·캐시, 새 세션, 설정, 개인정보, 문제 해결.",
         footer_about="Ezer는 Edenova Games가 만듭니다.",
         footer_disclaimer="Ezer는 Anthropic과 관계없는 비공식 도구입니다. Claude와 Claude Code는 Anthropic, PBC의 상표입니다.",
         f_guide="가이드", f_contact="문의", f_studio="Edenova Games", f_discord="Discord 커뮤니티", f_email="이메일", f_studio_home="스튜디오 홈", f_products="제품",
@@ -445,14 +445,14 @@ def build_home(lang):
     body = expand(body, lang, ui, A)
     desc = meta["desc"]
     # 데모는 앱의 글꼴(Pretendard)을 쓴다. 영어 쪽에는 이 글꼴이 없으므로 여기서만 더한다.
-    extra = f'\n  <link rel="stylesheet" href="{A}demo-reply.css?v=5">\n  <link rel="stylesheet" href="{A}demo-map.css?v=4">'
+    extra = f'\n  <link rel="stylesheet" href="{A}demo-reply.css?v=6">\n  <link rel="stylesheet" href="{A}demo-map.css?v=4">'
     if lang == "en":
         extra = f'\n  <link rel="stylesheet" href="{PRETENDARD}">' + extra
     out = head(lang, ui, path, ui["home_title"], desc, f"og-ezer-{lang}.png", extra=extra)
     out += site_header(lang, ui, path, "home")
     out += f'<main id="main">\n{body}\n</main>\n'
     out += site_footer(lang, ui, path)
-    out += f'<script src="{A}ezer.js?v=3" defer></script>\n<script src="{A}demo-reply.js?v=5" defer></script>\n<script src="{A}demo-map.js?v=3" defer></script>\n</body>\n</html>\n'
+    out += f'<script src="{A}ezer.js?v=3" defer></script>\n<script src="{A}demo-reply.js?v=6" defer></script>\n<script src="{A}demo-map.js?v=4" defer></script>\n</body>\n</html>\n'
     write(path, out)
 
 def clean():

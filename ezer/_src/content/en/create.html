@@ -1,5 +1,5 @@
 <!--title: New sessions, map and history-->
-<!--summary: Start and continue sessions, keep them running, and see them on the map, in tasks and in history.-->
+<!--summary: Start and continue sessions, Codex sessions, keeping them running, and the map, tasks and history.-->
 <!--intro: Start sessions from Ezer, pick up old ones, and see how sessions and tasks relate.-->
 
 <h2 id="new">Start a new session</h2>
@@ -7,20 +7,26 @@
 <p>Press <kbd>Ctrl</kbd> + <kbd>N</kbd>, or <strong>+ New</strong> next to <strong>Sessions</strong>. In the <strong>New session</strong> window:</p>
 
 <ol class="steps">
-  <li>Choose the <strong>Working folder</strong>: type a path, drop a folder on the field, or press <strong>Browse…</strong>.</li>
-  <li>Optionally write a <strong>First request</strong>. Leave it empty for a blank session.</li>
+  <li>Choose the <strong>Working folder</strong>: type a path, drop a folder on the field, or press <strong>Browse…</strong>. Recent and favorite folders appear as buttons below; <strong>✕</strong> removes one from the list.</li>
+  <li>Optionally write a <strong>First request</strong> and attach pictures. Leave it empty for a blank session. You can also set a <strong>session name</strong>.</li>
   <li>Press <strong>Open session</strong>.</li>
 </ol>
 
-{{shot:g-newsession|The New session window with Working folder, First request, Advanced options and the buttons Start in background, Cancel and Open session.|The New session window.|mid}}
+{{shot:g-newsession|The New session window with Working folder, First request, session name, Advanced options and the buttons Start in background, Cancel and Open session.|The New session window.|mid}}
 
-<p><strong>Advanced options</strong> set the name, model, effort, permission mode, a git worktree, an agent, extra folders and MCP config files. Anything left on <em>Default</em> passes nothing, so Claude Code keeps its own settings. Ezer never approves a permission for you.</p>
+<p><strong>Advanced options</strong> set the model, effort, permission mode, a git worktree, an agent, extra folders and MCP config files. Anything left on <em>Default</em> passes nothing, so Claude Code keeps its own settings. Ezer never approves a permission for you.</p>
 
 <h3 id="where">Where it runs</h3>
 
 <p>New, resumed and forked sessions always open inside Ezer, on a <strong>Conversation</strong> tab. You <a href="session.html#answer">answer folder trust and permission questions in Ezer</a>. The CLI screen appears below the conversation only for a sign-in, a selection menu such as <code>/model</code>, or an error exit, and goes away afterwards. The <strong>Terminal</strong> tab shows the full screen.</p>
 
 <p><strong>Start in background</strong> runs <code>claude --bg</code>: the session works without a terminal and appears as <em>Background</em>. Ezer does not stop or end background sessions.</p>
+
+<h2 id="codex">Codex sessions</h2>
+
+<p>If the Codex CLI (0.179.0 or later) is installed and signed in, you can choose <strong>Claude</strong> or <strong>Codex</strong> next to the title of the new session window. Codex sessions carry the Codex logo, and you do everything in Ezer: the conversation, approving commands and file changes, questions, model and effort, adding to a running request, stopping and ending. Ezer does not handle the sign-in, so run <code>codex login</code> in a terminal.</p>
+
+{{limit}}Only Codex sessions opened from Ezer are shown, not ones opened in another terminal or the Codex app. There is no Terminal tab, Clear, cache warming, fork, continue or sleep. With <strong>Send requests</strong> off, Codex sessions cannot be opened.{{/limit}}
 
 <h2 id="continue">Continue in a new session</h2>
 
@@ -47,6 +53,8 @@
   <li id="keeper"><strong>Keep sessions running when the app is gone</strong> (on by default). Work in progress continues after you exit from the tray, or if Ezer stops unexpectedly, and the sessions come back as they were when you start Ezer again.</li>
   <li id="reopen"><strong>Reopen in-app sessions</strong> (on by default). If a session has ended, Ezer reopens its conversation the next time. Work that was in progress does not continue.</li>
 </ul>
+
+<p>To save memory, turn on <strong>Settings → Display → Put dormant sessions to sleep</strong> (off by default). It ends the Claude Code of a dormant session inside Ezer and reopens the same conversation with <code>claude --resume</code> when you open it or send a request. Sessions that would lose something are not put to sleep, and <strong>⋯ → Never put this session to sleep</strong> excludes one.</p>
 
 <p>To end the sessions too, choose <strong>End all sessions and exit</strong> in the tray menu. Sessions ended this way do not reopen by themselves.</p>
 

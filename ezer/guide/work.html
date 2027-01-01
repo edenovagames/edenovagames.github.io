@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../../lang.js?v=3" data-ko="../ko/guide/work"></script>
+  <script>document.documentElement.className+=' js'</script>
+  <meta name="theme-color" content="#0e1013">
+  <title>Work beside a session — Ezer user guide</title>
+  <meta name="description" content="Check the changed code, commit it, and open documents and web pages right next to the conversation.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Ezer">
+  <meta property="og:title" content="Work beside a session — Ezer user guide">
+  <meta property="og:description" content="Check the changed code, commit it, and open documents and web pages right next to the conversation.">
+  <meta property="og:image" content="https://edenovagames.com/ezer/assets/og-ezer-en.png">
+  <meta property="og:url" content="https://edenovagames.com/ezer/guide/work">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" hreflang="en" href="https://edenovagames.com/ezer/guide/work">
+  <link rel="alternate" hreflang="ko" href="https://edenovagames.com/ezer/ko/guide/work">
+  <link rel="alternate" hreflang="x-default" href="https://edenovagames.com/ezer/guide/work">
+  <link rel="icon" href="../assets/ezer-favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/ezer-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/ezer-favicon-16.png">
+  <link rel="apple-touch-icon" href="../assets/ezer-apple-touch.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="../assets/ezer.css?v=11">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="lnav" id="top">
+  <a class="wordmark" draggable="false" href="../" aria-label="Ezer"><img draggable="false" src="../assets/ezer-wordmark.svg" width="72" height="26" alt="Ezer"></a>
+  <nav class="lnav-links" aria-label="Ezer">
+    <a href="../#overview">Overview</a><a href="../#highlights">Highlights</a><a href="../#features">Features</a><a href="../#privacy">Privacy</a><a href="./" aria-current="page">Guide</a>
+  </nav>
+  <div class="lnav-actions"><a class="lang" href="../ko/guide/work?lang=ko" hreflang="ko" lang="ko">한국어</a><a class="btn primary" href="./">Read the guide</a></div>
+</header>
+<div class="guide">
+  <div class="guide-side">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="guide-nav">Contents</button>
+    <nav class="guide-nav" id="guide-nav" aria-label="User guide">
+      <div class="search" role="search">
+        <label class="visually-hidden" for="guide-search">Search the guide</label>
+        <input id="guide-search" type="search" placeholder="Search the guide" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+        <kbd class="slash" aria-hidden="true">/</kbd>
+        <ul id="search-results" class="search-results" role="listbox" hidden></ul>
+      </div>
+      <h2>Guide</h2>
+      <a class="nav-home" href="./">Guide home</a>
+      <ol><li><a href="start">Getting started</a></li><li><a href="screens">Reading the screens</a></li><li><a href="session">Working in a session</a></li><li><a href="work" aria-current="page">Work beside a session</a></li><li><a href="time">Usage, context and cache</a></li><li><a href="create">New sessions, map and history</a></li><li><a href="settings">Settings, IDE and themes</a></li><li><a href="privacy">Privacy and tokens</a></li><li><a href="help">Troubleshooting and FAQ</a></li></ol>
+    </nav>
+  </div>
+  <main class="article" id="main">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../">Ezer</a> / <a href="./">Guide</a> / Chapter 4</nav>
+    <h1>Work beside a session</h1>
+    <p class="intro">Check the changed code, commit it, and open documents and web pages right next to the conversation.</p>
+    <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#side">Panels beside the conversation</a></li><li class="l2"><a href="#changes">Changes and line notes</a></li><li class="l3"><a href="#commit-names">Commit names in the conversation</a></li><li class="l2"><a href="#commit">Commit</a></li><li class="l3"><a href="#writer">Let a CLI write the message</a></li><li class="l2"><a href="#push">Push to GitHub and open a draft PR</a></li><li class="l2"><a href="#review">Ask for a review</a></li><li class="l2"><a href="#checks">Checks and dev servers</a></li><li class="l2"><a href="#documents">View and edit documents</a></li><li class="l2"><a href="#browser">Built-in browser</a></li></ul></details>
+    <div class="article-body">
+<h2 id="side">Panels beside the conversation<a class="anchor" href="#side" aria-label="Link to this section">#</a></h2>
+
+<p>The changes view, documents and the built-in browser open to the right of the conversation. Only one is open at a time, and the input box stays with the session, so you can write a request while you read. Drag the line in the middle to split the width, or double-click it for half and half. In a narrow window the panel covers the conversation until you close it or press a tab.</p>
+
+<h2 id="changes">Changes and line notes<a class="anchor" href="#changes" aria-label="Link to this section">#</a></h2>
+
+<p>A session running in a git repository gets a <strong>Changes N</strong> button in its header. It lists the files this session edited and their diffs.</p>
+
+<ul>
+  <li>Click a line, or drag across several, to leave a note. <strong>Add to request</strong> puts it in the input box with the file, line numbers and code. Sending is up to you.</li>
+  <li>If the lines change after you write a note, Ezer tells you and does not add it until you confirm.</li>
+  <li>Files with sensitive names are not expanded on their own.</li>
+</ul>
+
+<div class="callout limit"><span class="c-label">Limits</span>Needs git 2.38 or later installed. The changes view only reads the repository.</div>
+
+<figure class="shot mid"><a href="../assets/img/g-changes-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-changes-en.webp" srcset="../assets/img/g-changes-en-800.webp 800w, ../assets/img/g-changes-en-1600.webp 1600w, ../assets/img/g-changes-en.webp 2464w" sizes="(min-width:760px) 680px, 94vw" width="2464" height="2184" alt="The changes view: four files changed by the session, two of them expanded with their diffs, a note on lines 3 to 4, and the Add to request button below." loading="lazy" decoding="async"></a><figcaption>The changes view and line notes.</figcaption></figure>
+
+<h3 id="commit-names">Commit names in the conversation<a class="anchor" href="#commit-names" aria-label="Link to this section">#</a></h3>
+
+<p>Click a highlighted commit name in the conversation (such as <code>412088d</code>) to open that commit beside it: subject, body, author, changed files and diffs. Only commits that really exist are clickable. If the session committed to a repository in another folder, Ezer finds it from the paths in the conversation and shows the folder name.</p>
+
+<h2 id="commit">Commit<a class="anchor" href="#commit" aria-label="Link to this section">#</a></h2>
+
+<p>The commit button in the changes view (hover to see its name) lets you choose files and write a message. At first only the files changed by this session are checked.</p>
+
+<ol class="steps">
+  <li>Choose the files and write the message.</li>
+  <li>Press <strong>Review</strong> to see the files and diffs that will go in, the branch, the author and the hooks that will run.</li>
+  <li>Press <strong>Commit</strong>. If anything changed in the meantime, nothing is committed and the new state is shown.</li>
+</ol>
+
+<figure class="shot mid"><a href="../assets/img/g-commit-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-commit-en.webp" srcset="../assets/img/g-commit-en-800.webp 800w, ../assets/img/g-commit-en-1600.webp 1600w, ../assets/img/g-commit-en.webp 2460w" sizes="(min-width:760px) 680px, 94vw" width="2460" height="1784" alt="Choosing files to commit: three of four files are ticked, with the message box and the Review button below." loading="lazy" decoding="async"></a><figcaption>Choosing the files to commit.</figcaption></figure>
+
+<p>Ezer commits locally only. It does not amend earlier commits or skip hooks, and if you stop halfway it unstages only what it staged itself.</p>
+
+<h3 id="writer">Let a CLI write the message<a class="anchor" href="#writer" aria-label="Link to this section">#</a></h3>
+
+<p><strong>Write with Claude</strong> in the message box sends the diff of the chosen files, recent commit subjects and this session's requests to the installed CLI once and puts the reply in the box, where you can edit it. Choose Claude Code, Codex or Antigravity with the <strong>▴</strong> next to it or in <strong>Settings → Requests</strong>.</p>
+
+<div class="callout warn"><span class="c-label">Heads-up</span>This runs only when you press it and uses the tokens of the account signed in to that CLI. Ezer asks once per CLI the first time. Text that looks like a secret is masked, and files with sensitive names are sent by name only.</div>
+
+<h2 id="push">Push to GitHub and open a draft PR<a class="anchor" href="#push" aria-label="Link to this section">#</a></h2>
+
+<p>For a github.com repository, a push button appears next to the commit button. You check the destination repository, whether it is public, and the commits and files, and nothing goes up until you press <strong>Push</strong>. On a branch that is fully pushed, the same button creates a <strong>draft PR</strong>. Its title and description are filled in from the commit messages and can be edited.</p>
+
+<p>A branch with a PR gets a <strong>PR #number</strong> panel. Read the checks GitHub ran and the review comments, and put only the ones you pick into the input box.</p>
+
+<div class="callout limit"><span class="c-label">Limits</span>Ezer never force-pushes, merges or closes a PR. Pushing uses the account git is signed in to, and PRs use the GitHub CLI (<code>gh auth login</code>). Ezer reads no passwords or tokens.</div>
+
+<h2 id="review">Ask for a review<a class="anchor" href="#review" aria-label="Link to this section">#</a></h2>
+
+<p>Press the speech-bubble button in the changes view, choose files and press <strong>Ask for review</strong>. A Claude Code running apart from this session reads the changes and the code in the repository and comments on them. It only reads: it edits no file and runs no command. When it finishes you see <strong>Review N</strong>.</p>
+
+<ul>
+  <li>Expand the code each comment points to, and add only the ones you pick to the input box.</li>
+  <li><strong>Continue talking with the reviewer</strong> opens that review as a session.</li>
+  <li>Choose the model: <strong>Match my plan</strong> (default), <strong>Same as this session</strong> or <strong>Choose myself</strong>.</li>
+</ul>
+
+<div class="callout warn"><span class="c-label">Heads-up</span>A review runs only when you press it and uses the tokens of the account signed in to Claude Code. Ezer asks once the first time.</div>
+
+<h2 id="checks">Checks and dev servers<a class="anchor" href="#checks" aria-label="Link to this section">#</a></h2>
+
+<p>Switch between <strong>Changes | Checks</strong> at the top of the changes view. Save commands such as tests, builds or lint for each project and run them with a click. Ezer says whether a result belongs to the current code, shows the file and line of a failure, and can put it in the input box with <strong>Add to request</strong>.</p>
+
+<p>Start and stop dev servers, and <strong>Open</strong> shows them in the built-in browser. In a folder with no saved command, start with <strong>Add a check</strong> in the session menu. Ezer never runs them on its own, and quitting the app completely ends the checks and servers it started.</p>
+
+<h2 id="documents">View and edit documents<a class="anchor" href="#documents" aria-label="Link to this section">#</a></h2>
+
+<p>Click the name of a Markdown, CSV, TSV or Excel (<code>.xlsx</code>, <code>.xlsm</code>) file in the conversation to open it beside the session.</p>
+
+<ul>
+  <li><strong>Tables</strong>: select a cell and type, or press <kbd>F2</kbd>. Copy and paste ranges, use <kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd>, resize columns, and in CSV insert or delete rows and columns. Excel files keep their formats, dates and merged cells, and only the cells you change are written.</li>
+  <li><strong>Markdown</strong>: switch between the formatted view and the source with <strong>View | Edit</strong>.</li>
+  <li><kbd>Ctrl</kbd> + <kbd>S</kbd> saves. The original encoding and line endings are kept, and if the file changes elsewhere Ezer tells you instead of overwriting it.</li>
+  <li><strong>Open in another program</strong> uses the Windows default app. Right-click it to choose a program.</li>
+</ul>
+
+<div class="callout limit"><span class="c-label">Limits</span>Opens Markdown up to 8 MB, CSV up to 128 MB and Excel up to 64 MB. Password-protected workbooks and old <code>.xls</code> files are not opened, and formula cells and protected sheets are view only.</div>
+
+<h2 id="browser">Built-in browser<a class="anchor" href="#browser" aria-label="Link to this section">#</a></h2>
+
+<p>Click a web address in the conversation or terminal to open it beside the session. Back, forward, reload, the address box, open in default browser and close are at the top. Pages are remembered per session. <kbd>Ctrl</kbd> + click opens an address in your default browser instead.</p>
+
+<div class="callout limit"><span class="c-label">Limits</span>Uses the WebView2 runtime that comes with Windows. Where it is missing, your default browser is used.</div>
+
+    </div>
+    <nav class="pager" aria-label="User guide"><a class="prev" href="session" rel="prev"><small>Previous</small>← Working in a session</a><a class="next" href="time" rel="next"><small>Next</small>Usage, context and cache →</a></nav>
+    <p class="updated">Screens show sample data.</p>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#side">Panels beside the conversation</a></li><li class="l2"><a href="#changes">Changes and line notes</a></li><li class="l3"><a href="#commit-names">Commit names in the conversation</a></li><li class="l2"><a href="#commit">Commit</a></li><li class="l3"><a href="#writer">Let a CLI write the message</a></li><li class="l2"><a href="#push">Push to GitHub and open a draft PR</a></li><li class="l2"><a href="#review">Ask for a review</a></li><li class="l2"><a href="#checks">Checks and dev servers</a></li><li class="l2"><a href="#documents">View and edit documents</a></li><li class="l2"><a href="#browser">Built-in browser</a></li></ul></aside>
+</div>
+<footer class="site-footer">
+  <div class="footer-grid no-guide">
+    <div>
+      <h2>Ezer</h2>
+      <p>Ezer is made by Edenova Games.</p>
+      <p>Ezer is an unofficial tool and is not affiliated with Anthropic. Claude and Claude Code are trademarks of Anthropic, PBC.</p>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:support@edenovagames.com">support@edenovagames.com</a></li>
+        <li><a href="https://discord.gg/y9m83Y4SRe" target="_blank" rel="noopener noreferrer">Discord community</a></li>
+        <li><a href="../../">Studio home</a></li>
+        <li><a href="../../products">Products</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Edenova Games</span><a href="#top">Back to top ↑</a></div>
+</footer>
+<script src="../assets/search-en.js?v=6"></script>
+<script src="../assets/ezer.js?v=3" defer></script>
+</body>
+</html>

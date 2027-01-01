@@ -1,5 +1,5 @@
 <!--title: 새 세션, 지도, 히스토리-->
-<!--summary: 세션 시작과 이어가기, 앱을 끝내도 세션 유지하기, 세션 지도·작업·세션 히스토리.-->
+<!--summary: 세션 시작과 이어가기, Codex 세션, 앱을 끝내도 세션 유지하기, 세션 지도·작업·세션 히스토리.-->
 <!--intro: Ezer에서 세션을 시작하고, 이전 세션을 이어 가고, 세션과 작업의 관계를 확인합니다.-->
 
 <h2 id="new">새 세션 시작</h2>
@@ -7,20 +7,26 @@
 <p><kbd>Ctrl</kbd> + <kbd>N</kbd>을 누르거나 <strong>세션</strong> 옆의 <strong>+ 새 세션</strong>을 누릅니다. <strong>새 세션</strong> 창에서 다음을 합니다.</p>
 
 <ol class="steps">
-  <li><strong>작업 폴더</strong>를 고릅니다. 경로를 입력하거나, 폴더를 칸에 끌어다 놓거나, <strong>선택…</strong>을 누릅니다.</li>
-  <li>필요하면 <strong>첫 요청</strong>을 씁니다. 비워 두면 빈 세션이 열립니다.</li>
+  <li><strong>작업 폴더</strong>를 고릅니다. 경로를 입력하거나, 폴더를 칸에 끌어다 놓거나, <strong>선택…</strong>을 누릅니다. 최근 폴더와 즐겨찾기 폴더는 아래 단추로 고르고, <strong>✕</strong>로 목록에서 뺍니다.</li>
+  <li>필요하면 <strong>첫 요청</strong>을 쓰고 사진을 붙입니다. 비워 두면 빈 세션이 열립니다. <strong>세션 이름</strong>도 정할 수 있습니다.</li>
   <li><strong>세션 열기</strong>를 누릅니다.</li>
 </ol>
 
-{{shot:g-newsession|작업 폴더, 첫 요청, 고급 옵션과 백그라운드로 시작·취소·세션 열기 단추가 있는 새 세션 창.|새 세션 창.|mid}}
+{{shot:g-newsession|작업 폴더, 첫 요청, 세션 이름, 고급 옵션과 백그라운드로 시작·취소·세션 열기 단추가 있는 새 세션 창.|새 세션 창.|mid}}
 
-<p><strong>고급 옵션</strong>에서 이름, 모델, 생각 정도, 권한 방식, git worktree, 에이전트, 추가 폴더, MCP 설정 파일을 정합니다. <em>기본</em>으로 둔 항목은 아무것도 넘기지 않으므로 Claude Code가 자기 설정을 그대로 씁니다. Ezer는 권한을 대신 승인하지 않습니다.</p>
+<p><strong>고급 옵션</strong>에서 모델, 생각 정도, 권한 방식, git worktree, 에이전트, 추가 폴더, MCP 설정 파일을 정합니다. <em>기본</em>으로 둔 항목은 아무것도 넘기지 않으므로 Claude Code가 자기 설정을 그대로 씁니다. Ezer는 권한을 대신 승인하지 않습니다.</p>
 
 <h3 id="where">열리는 곳</h3>
 
 <p>새 세션, 이어 열기, 갈라 열기는 항상 Ezer 안의 <strong>대화</strong> 탭으로 열립니다. 폴더 신뢰 확인과 권한 질문은 <a href="session.html#answer">Ezer 화면에서 답합니다</a>. 로그인, <code>/model</code> 같은 선택 메뉴, 오류로 끝난 경우에만 CLI 화면이 대화 아래에 나타나고, 끝나면 사라집니다. 전체 화면은 <strong>터미널</strong> 탭에서 볼 수 있습니다.</p>
 
 <p><strong>백그라운드로 시작</strong>은 <code>claude --bg</code>를 실행합니다. 세션은 터미널 없이 일하고 <em>백그라운드</em>로 표시됩니다. Ezer는 백그라운드 세션을 멈추거나 끝내지 않습니다.</p>
+
+<h2 id="codex">Codex 세션</h2>
+
+<p>PC에 Codex CLI(0.179.0 이상)를 설치하고 로그인해 두면, 새 세션 창 제목 옆에서 <strong>Claude</strong>와 <strong>Codex</strong> 중 하나를 고를 수 있습니다. Codex 세션에는 Codex 로고가 붙고, 대화, 명령과 파일 수정의 승인, 질문, 모델과 생각 정도, 덧붙이기, 중단, 끝내기를 모두 Ezer에서 합니다. 로그인은 Ezer가 다루지 않으므로 터미널에서 <code>codex login</code>을 합니다.</p>
+
+{{limit}}Ezer에서 연 Codex 세션만 보입니다. 다른 터미널이나 Codex 앱에서 연 것은 나오지 않습니다. 터미널 탭, 대화 비우기, 캐시 데우기, 갈라 열기, 이어가기, 재우기는 없습니다. <strong>요청 보내기</strong>를 끄면 Codex 세션을 열 수 없습니다.{{/limit}}
 
 <h2 id="continue">새 세션에서 이어가기</h2>
 
@@ -47,6 +53,8 @@
   <li id="keeper"><strong>앱이 꺼져도 세션 계속 돌리기</strong>(기본값은 켜짐). 트레이에서 종료하거나 Ezer가 갑자기 꺼져도 진행 중인 작업이 이어지고, Ezer를 다시 켜면 세션이 그대로 돌아옵니다.</li>
   <li id="reopen"><strong>앱 안 세션 다시 열기</strong>(기본값은 켜짐). 세션이 끝난 경우 다음 실행에서 대화를 다시 엽니다. 진행 중이던 작업은 이어지지 않습니다.</li>
 </ul>
+
+<p>메모리를 아끼려면 <strong>설정 → 화면 → 유휴 세션 재우기</strong>를 켭니다(기본값은 꺼짐). 유휴가 된 Ezer 안의 세션을 끝내 두었다가, 열거나 요청을 보내면 <code>claude --resume</code>으로 같은 대화를 다시 켭니다. 다시 켜면 잃는 것이 있는 세션은 재우지 않고, 세션마다 <strong>⋯ → 이 세션은 재우지 않기</strong>로 뺄 수 있습니다.</p>
 
 <p>세션까지 모두 끝내려면 트레이 메뉴의 <strong>모든 세션 끝내고 종료</strong>를 누릅니다. 이렇게 끝낸 세션은 다음 실행에서 저절로 열리지 않습니다.</p>
 

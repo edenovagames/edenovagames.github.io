@@ -7,19 +7,20 @@
 {{table:cmp}}
 <thead><tr><th>Tab</th><th>What it holds</th></tr></thead>
 <tbody>
-<tr><td><strong>Display</strong></td><td>Language, theme (<em>Match Windows</em>, <em>Light</em>, <em>Dark</em>), theme preset, text size, scroll sensitivity, color-blind friendly colors, status bar, simple session view, session list grouping, attached images, and when a session becomes dormant.</td></tr>
+<tr><td><strong>Display</strong></td><td>Language, theme (<em>Match Windows</em>, <em>Light</em>, <em>Dark</em>), theme preset, text size, scroll sensitivity, color-blind friendly colors, system usage, status bar, agent names as text, simple session view, session list grouping, attached images, when a session becomes dormant, and putting dormant sessions to sleep.</td></tr>
 <tr><td><strong>Alerts</strong></td><td>Which notifications you get, the notification sound and quiet hours.</td></tr>
-<tr><td><strong>Usage &amp; cache</strong></td><td>Which agents and limits to show, automatic refresh, and the <a href="time.html#keepalive">cache keep-alive</a>.</td></tr>
-<tr><td><strong>Requests</strong></td><td>Sending requests from the app, <a href="create.html#keep">reopening and keeping in-app sessions</a>, default model and effort for new sessions, using only the latest model versions, how several requests are merged, and the handoff text.</td></tr>
+<tr><td><strong>Usage &amp; cache</strong></td><td>Which agents and limits to show, automatic refresh, <a href="time.html#keepalive">auto warming</a> and <a href="time.html#compaction">compacting large conversations</a>.</td></tr>
+<tr><td><strong>Requests</strong></td><td>Sending requests from the app, <a href="create.html#keep">reopening and keeping in-app sessions</a>, default model and effort for new sessions, using only the latest model versions, how several requests are merged, the handoff text, and <a href="work.html#writer">the CLI that writes commit messages and PR descriptions</a>.</td></tr>
 <tr><td><strong>IDE</strong></td><td>Choosing, installing and updating an IDE, and what opens each kind of file.</td></tr>
 <tr><td><strong>Data folder</strong></td><td>Where Ezer reads Claude Code's files. See <a href="start.html#data-folder">Data folder</a>.</td></tr>
+<tr><td><strong>License</strong></td><td>Activating a license key and deactivating this PC.</td></tr>
 <tr><td><strong>About</strong></td><td>Version, contact, privacy policy, terms and open-source licenses.</td></tr>
 </tbody>
 {{/table}}
 
 <p><kbd>Ctrl</kbd> + <kbd>,</kbd> also opens Settings. Press <kbd>Esc</kbd> to return to the screen you came from.</p>
 
-{{shot:g-settings-general|The Display page of Settings with language, text size, theme, theme preset, color-blind friendly colors, the status bar and the dormant setting.|Settings → Display.|mid}}
+{{shot:g-settings-general|The Display page of Settings with language, text size, scroll sensitivity, system usage, theme, theme preset, color-blind friendly colors and session screen settings.|Settings → Display.|mid}}
 
 <h3 id="alerts">Alerts</h3>
 
@@ -32,6 +33,7 @@
 <tr><td><strong>Weekly usage runs high</strong> (80% and 90%)</td><td>On</td></tr>
 <tr><td><strong>A session seems stuck</strong> (nothing new for over 10 minutes)</td><td>Off</td></tr>
 <tr><td><strong>A prompt cache is about to expire</strong> (idle sessions with a large context only)</td><td>Off</td></tr>
+<tr><td><strong>A new session is advised</strong></td><td>On</td></tr>
 </tbody>
 {{/table}}
 
@@ -101,11 +103,14 @@
 <tr><td><kbd>→</kbd></td><td>Fill in the suggested next request (empty input line)</td></tr>
 <tr><td><kbd>Alt</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd></td><td>Previous / next request</td></tr>
 <tr><td><kbd>End</kbd></td><td>Latest line of the conversation</td></tr>
-<tr><td><kbd>Ctrl</kbd> + click</td><td>Open a file in the place that suits it, or an address in your browser</td></tr>
+<tr><td>Click</td><td>Open a web address, Markdown, CSV or Excel file in the conversation beside the session</td></tr>
+<tr><td><kbd>Ctrl</kbd> + click</td><td>Open a file in the place that suits it, or an address in your default browser</td></tr>
 <tr><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + click</td><td>Choose the program that opens a file</td></tr>
-<tr><td><kbd>Ctrl</kbd> + right-click</td><td><a href="session.html#open-files">Open the parent folder</a> of a file or folder path</td></tr>
+<tr><td><kbd>Alt</kbd> + click</td><td><a href="session.html#open-files">Open the parent folder</a> of a file or folder path</td></tr>
+<tr><td><kbd>Ctrl</kbd> or <kbd>Shift</kbd> + click (sidebar)</td><td>Select several sessions; <kbd>Delete</kbd> ends them</td></tr>
 <tr><td><kbd>Esc</kbd></td><td>Close a panel or go back</td></tr>
-<tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>Search in Session history and on the map</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>Search the conversation, Session history and the map</td></tr>
+<tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Save a document edited beside a session</td></tr>
 </tbody>
 {{/table}}
 

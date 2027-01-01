@@ -51,7 +51,7 @@
       </div>
       <h2>Guide</h2>
       <a class="nav-home" href="./">Guide home</a>
-      <ol><li><a href="start" aria-current="page">Getting started</a></li><li><a href="screens">Reading the screens</a></li><li><a href="session">Working in a session</a></li><li><a href="time">Usage, context and cache</a></li><li><a href="create">New sessions, map and history</a></li><li><a href="settings">Settings, IDE and themes</a></li><li><a href="privacy">Privacy and tokens</a></li><li><a href="help">Troubleshooting and FAQ</a></li></ol>
+      <ol><li><a href="start" aria-current="page">Getting started</a></li><li><a href="screens">Reading the screens</a></li><li><a href="session">Working in a session</a></li><li><a href="work">Work beside a session</a></li><li><a href="time">Usage, context and cache</a></li><li><a href="create">New sessions, map and history</a></li><li><a href="settings">Settings, IDE and themes</a></li><li><a href="privacy">Privacy and tokens</a></li><li><a href="help">Troubleshooting and FAQ</a></li></ol>
     </nav>
   </div>
   <main class="article" id="main">
@@ -65,6 +65,7 @@
 <ul>
   <li>Windows 10 or 11, 64-bit. No separate .NET install is needed.</li>
   <li>Claude Code, installed and used on the same PC. Ezer reads the files Claude Code saves there. It does not include Claude Code.</li>
+  <li>Optional: the Codex CLI (Codex sessions and limits), the Antigravity CLI (limits), git (<a href="work">changes view and commits</a>) and the GitHub CLI (draft PRs).</li>
 </ul>
 
 <p>Sessions started in a terminal, an IDE terminal or inside Ezer all appear. Cloud sessions do not. Ezer has no account and never asks for your Claude sign-in.</p>
@@ -81,7 +82,7 @@
   <li>Start Claude Code in any terminal. A card appears within seconds.</li>
 </ol>
 
-<figure class="shot "><a href="../assets/img/g-sessions-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-sessions-en.webp" srcset="../assets/img/g-sessions-en-800.webp 800w, ../assets/img/g-sessions-en-1600.webp 1600w, ../assets/img/g-sessions-en-3200.webp 3200w, ../assets/img/g-sessions-en.webp 4720w" sizes="(min-width:1100px) 820px, 94vw" width="4720" height="3680" alt="The Ezer main window with a banner for the session that needs you and four session cards." loading="lazy" decoding="async"></a><figcaption>The main window. The screens in this guide show sample data.</figcaption></figure>
+<figure class="shot "><a href="../assets/img/g-sessions-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-sessions-en.webp" srcset="../assets/img/g-sessions-en-800.webp 800w, ../assets/img/g-sessions-en-1600.webp 1600w, ../assets/img/g-sessions-en-3200.webp 3200w, ../assets/img/g-sessions-en.webp 4800w" sizes="(min-width:1100px) 820px, 94vw" width="4800" height="3680" alt="The Ezer main window with a banner for the session that needs you and four session cards." loading="lazy" decoding="async"></a><figcaption>The main window. The screens in this guide show sample data.</figcaption></figure>
 
 <p>Change the language at any time in <strong>Settings → Display</strong>. Press <kbd>F1</kbd> to see every shortcut on one screen.</p>
 
@@ -99,7 +100,7 @@
   <li>The <code>.claude</code> folder in your user profile.</li>
 </ol>
 
-<figure class="shot mid"><a href="../assets/img/g-settings-data-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-settings-data-en.webp" srcset="../assets/img/g-settings-data-en-800.webp 800w, ../assets/img/g-settings-data-en-1600.webp 1600w, ../assets/img/g-settings-data-en-3200.webp 3200w, ../assets/img/g-settings-data-en.webp 3760w" sizes="(min-width:760px) 680px, 94vw" width="3760" height="2240" alt="The Data folder page of Settings with the detected folder, a check of three sessions and 128 conversation records, and the buttons Use typed path, Browse, Detect automatically and Search WSL." loading="lazy" decoding="async"></a><figcaption>Settings → Data folder. The path is an example.</figcaption></figure>
+<figure class="shot mid"><a href="../assets/img/g-settings-data-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-settings-data-en.webp" srcset="../assets/img/g-settings-data-en-800.webp 800w, ../assets/img/g-settings-data-en-1600.webp 1600w, ../assets/img/g-settings-data-en-3200.webp 3200w, ../assets/img/g-settings-data-en.webp 3760w" sizes="(min-width:760px) 680px, 94vw" width="3760" height="2239" alt="The Data folder page of Settings with the detected folder, a check of three sessions and 128 conversation records, and the buttons Use typed path, Browse, Detect automatically and Search WSL." loading="lazy" decoding="async"></a><figcaption>Settings → Data folder. The path is an example.</figcaption></figure>
 
 <p>A green line such as "3 sessions · 128 conversation records" means the folder is right. If Ezer shows no sessions, check this page first.</p>
 

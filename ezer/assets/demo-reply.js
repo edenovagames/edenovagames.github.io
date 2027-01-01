@@ -36,6 +36,7 @@
   }
   var I = {
     back: svg(16, '<path d="M14.6 8H1.5M7 2.4 1.4 8 7 13.6"/>'),
+    gear: svg(14, '<circle cx="8" cy="8" r="2.100"/><path d="M8 1.400 9.100 3.200l2.100-.5.9 2 1.900 1-.6 2.300.6 2.300-1.900 1-.9 2-2.100-.5L8 14.600l-1.100-1.800-2.100.5-.9-2-1.900-1L2.600 8 2 5.700l1.900-1 .9-2 2.100.5z"/>'),
     pin: svg(14, '<path d="m9.6 1.6 4.8 4.8-1.7.6-2.5 2.5-.5 3.3-6.5-6.5 3.3-.5L9 3.300zM6 10l-4.500 4.500"/>'),
     shrink: svg(14, '<path d="m14.500 1.500-5 5m0-3.800v3.800h3.800M1.500 14.500l5-5m0 3.800V9.500H2.700"/>'),
     min: svg(14, '<path d="M1.500 8h13"/>'), max: svg(14, '<rect x="2" y="2" width="12" height="12" rx="1.200"/>'), close: svg(14, '<path d="m2 2 12 12M14 2 2 14"/>'),
@@ -109,15 +110,15 @@
   var stage = make('<div class="ezd-live">' +
     '<div class="ezd-win" data-state="idle" aria-hidden="true">' +
       '<div class="top"><div class="title-row"><span class="ic back">' + I.back + '</span><span class="pill"></span><span class="title">' + L('가입 화면 검증 수정', 'Fix sign-up validation') + '</span>' +
-        '<span class="caps" aria-hidden="true">' + [I.pin, I.shrink, I.min, I.max, I.close].map(function (i) { return '<i>' + i + '</i>'; }).join('') + '</span></div>' +
+        '<span class="caps" aria-hidden="true">' + [I.gear, I.pin, I.shrink, I.min, I.max, I.close].map(function (i) { return '<i>' + i + '</i>'; }).join('') + '</span></div>' +
       '<div class="tools"><div class="tabs">' +
         '<span class="on">' + L('대화', 'Conversation') + '</span><span>' + L('전체 내용', 'Everything') + '</span><span>' + L('요청만 모아보기', 'Requests only') + '</span></div>' +
         '<div class="acts" aria-hidden="true"><span class="busy-off">' + I.erase + L('대화 비우기', 'Clear') + '</span><span class="busy-off">' + I.power + L('대화 종료', 'End') + '</span><span>' + I.out + L('터미널 창으로', 'Go to terminal') + '</span><span>' + I.info + L('세션 정보', 'Session') + ' <em>▼</em></span></div></div>' +
-      '<div class="stats"><div><small>' + L('작업 시간', 'Worked') + '</small><b data-n="work"></b></div><div><small data-n="whenName"></small><b data-n="when"></b></div><div><small>' + L('출력 토큰', 'Output tokens') + '</small><b data-n="out"></b></div><div><small>' + L('컨텍스트', 'Context') + '</small><b data-n="ctx"></b></div></div></div>' +
+      '<div class="stats"><div><small>' + L('작업 시간', 'Worked') + '</small><b data-n="work"></b></div><div><small data-n="whenName"></small><b data-n="when"></b></div><div><small>' + L('출력 토큰', 'Output tokens') + '</small><b data-n="out"></b></div><div><small>' + L('컨텍스트', 'Context') + '</small><b data-n="ctx"></b></div><div><small>' + L('캐시', 'Cache') + ' ▾</small><b data-n="cache"></b></div></div></div>' +
       '<div class="mid"><div class="scroll"><div class="chat view"></div><div class="working" hidden><img draggable="false" alt="" width="28" height="28"><div><div class="w1"><b class="w-on">' + L('작업 중', 'Working') + '</b><b class="w-t"></b><span class="w-r"></span></div><div class="w2"></div></div></div><div class="queue"></div></div></div>' +
       '<div class="compose"><div class="note" hidden></div><div class="row"><div class="field"><div class="ghost"></div></div>' +
         '<span class="ic mini" aria-hidden="true">' + I.list + '</span><span class="ic mini" aria-hidden="true">' + I.clip + '</span>' +
-        '<span class="model">' + LOGO + '<span>Opus 5.6<span class="eff"> · ' + L('높음', 'High') + '</span></span><svg viewBox="0 0 9 6" width="9" height="6" aria-hidden="true"><path d="M1 1l3.500 3.500L8 1" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+        '<span class="model">' + LOGO + '<span>Opus 5.6<span class="eff"> · ' + L('높음', 'High') + '</span></span><svg viewBox="0 0 9 6" width="9" height="6" aria-hidden="true"><path d="M1 4.500 4.500 1 8 4.500" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
         '<div class="act"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><g data-i="send">' + ACT.send + '</g><g data-i="stop">' + ACT.stop + '</g></svg></div></div></div>' +
     '</div>' +
     '<div class="ezd-steps" role="group" aria-label="' + L('재생할 장면', 'Scenes to play') + '">' + SEG.map(function (s) { return '<button type="button">' + s + '<i></i></button>'; }).join('') + '</div>' +
@@ -301,7 +302,7 @@
     e.classList.add('pend');
     e.querySelector('time').remove();
     e.insertAdjacentHTML('beforeend', '<div class="state"><div>' + L('요청 대기열에 있습니다.', 'Request queued.') + '</div></div>');
-    e.querySelector('.who').appendChild(make('<span class="x">' + I.x + L('취소', 'Cancel') + '</span>'));
+    e.querySelector('.who').appendChild(make('<span class="x"><span>' + L('바로 전송', 'Send now') + '</span>' + I.x + L('취소', 'Cancel') + '</span>'));
     if (!reduce) e.classList.add('in');
     queue.appendChild(e); S.waiting.push(w); toEnd();
   }
@@ -355,6 +356,7 @@
     working.querySelector('.w2').textContent = S.step;
     N.whenName.textContent = b ? L('완료 후', 'Finished ago') : L('멈춘 지', 'Stopped ago');
     N.ctx.textContent = S.ctx + '%';
+    N.cache.textContent = b ? '—' : L('59분', '59m');
     numbers(); compose();
   }
   function set(e, v) { if (e.textContent !== v) e.textContent = v; }

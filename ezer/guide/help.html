@@ -51,11 +51,11 @@
       </div>
       <h2>Guide</h2>
       <a class="nav-home" href="./">Guide home</a>
-      <ol><li><a href="start">Getting started</a></li><li><a href="screens">Reading the screens</a></li><li><a href="session">Working in a session</a></li><li><a href="time">Usage, context and cache</a></li><li><a href="create">New sessions, map and history</a></li><li><a href="settings">Settings, IDE and themes</a></li><li><a href="privacy">Privacy and tokens</a></li><li><a href="help" aria-current="page">Troubleshooting and FAQ</a></li></ol>
+      <ol><li><a href="start">Getting started</a></li><li><a href="screens">Reading the screens</a></li><li><a href="session">Working in a session</a></li><li><a href="work">Work beside a session</a></li><li><a href="time">Usage, context and cache</a></li><li><a href="create">New sessions, map and history</a></li><li><a href="settings">Settings, IDE and themes</a></li><li><a href="privacy">Privacy and tokens</a></li><li><a href="help" aria-current="page">Troubleshooting and FAQ</a></li></ol>
     </nav>
   </div>
   <main class="article" id="main">
-    <nav class="crumbs" aria-label="breadcrumb"><a href="../">Ezer</a> / <a href="./">Guide</a> / Chapter 8</nav>
+    <nav class="crumbs" aria-label="breadcrumb"><a href="../">Ezer</a> / <a href="./">Guide</a> / Chapter 9</nav>
     <h1>Troubleshooting and FAQ</h1>
     <p class="intro">Start with the problem you see.</p>
     <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#missing">A session is not in the list</a></li><li class="l2"><a href="#wrong-state">A state looks wrong</a></li><li class="l2"><a href="#cannot-send">I cannot send a request</a></li><li class="l2"><a href="#no-notifications">I get no notifications</a></li><li class="l2"><a href="#ide-file">A file opens in the wrong place</a></li><li class="l2"><a href="#quit-sessions">My sessions ended when I quit</a></li><li class="l2"><a href="#report">Report a problem</a></li><li class="l2"><a href="#faq">FAQ</a></li><li class="l3"><a href="#official">Is Ezer an official Anthropic product?</a></li><li class="l3"><a href="#needs-claude">Do I need Claude Code?</a></li><li class="l3"><a href="#tokens">Does Ezer use my tokens?</a></li><li class="l3"><a href="#approve">Can Ezer approve permissions for me?</a></li></ul></details>
@@ -63,7 +63,7 @@
 <h2 id="missing">A session is not in the list<a class="anchor" href="#missing" aria-label="Link to this section">#</a></h2>
 
 <ol>
-  <li>Ezer lists interactive Claude Code sessions in a terminal on this PC, plus background sessions and sub-agents. Cloud sessions and sessions on other PCs do not appear.</li>
+  <li>Ezer lists interactive Claude Code sessions in a terminal on this PC, plus background sessions and sub-agents. Codex sessions appear only if you opened them from Ezer. Cloud sessions and sessions on other PCs do not appear.</li>
   <li>Check <strong>Dormant</strong> in the sidebar. A session idle for 10 hours moves there (<a href="screens#dormant">Dormant sessions</a>).</li>
   <li>A session you cleared with <code>/clear</code> in a terminal is hidden until its first request.</li>
   <li>Open <strong>Settings → Data folder</strong>. It must show your Claude Code folder and a number of sessions above zero (<a href="start#data-folder">Data folder</a>).</li>
@@ -87,7 +87,7 @@
 <tr><td>"A command screen is open in the terminal"</td><td>Close the screen, such as <code>/usage</code>, in the terminal and send again.</td></tr>
 <tr><td>"Only sessions running in a terminal can receive requests"</td><td>The session is a background task or runs elsewhere. Open its terminal, or start a session from Ezer.</td></tr>
 <tr><td>Text starting with <code>/</code> or <code>!</code> is not sent</td><td>Type it in the outside terminal. Sessions inside Ezer accept it.</td></tr>
-<tr><td>"Could not confirm delivery"</td><td>Nothing new appeared within 15 seconds. Look at the terminal for a menu or a slow start.</td></tr>
+<tr><td>"Could not confirm delivery"</td><td>Nothing new appeared within 15 seconds. Look at the terminal for a menu or a slow start, then press <strong>Resend</strong>.</td></tr>
 <tr><td>Clear, End or Model is greyed out</td><td>The session is working or waiting for you. Open the <strong>⋯</strong> menu on its card to see the reason beneath the item.</td></tr>
 </tbody></table></div>
 
@@ -119,10 +119,10 @@
 <p>No. It is an unofficial tool and is not affiliated with Anthropic.</p>
 
 <h3 id="needs-claude">Do I need Claude Code?<a class="anchor" href="#needs-claude" aria-label="Link to this section">#</a></h3>
-<p>Yes. Ezer reads the files Claude Code saves on the same PC. It runs on Windows 10 and 11 (64-bit) and shows sessions of Claude Code only. For Codex and Antigravity it shows usage limits.</p>
+<p>Yes. Ezer reads the files Claude Code saves on the same PC. It runs on Windows 10 and 11 (64-bit). For Codex it shows <a href="create#codex">sessions opened from Ezer</a> and usage limits, and for Antigravity usage limits only.</p>
 
 <h3 id="tokens">Does Ezer use my tokens?<a class="anchor" href="#tokens" aria-label="Link to this section">#</a></h3>
-<p>Not by watching. Requests you send and the optional cache keep-alive do. See <a href="privacy#tokens">Where tokens can be used</a>.</p>
+<p>Not by watching. Requests and features you press, auto warming (if on) and compacting large conversations do. See <a href="privacy#tokens">Where tokens can be used</a>.</p>
 
 <h3 id="approve">Can Ezer approve permissions for me?<a class="anchor" href="#approve" aria-label="Link to this section">#</a></h3>
 <p>No. A permission question stays a question for you. Ezer shows the same choices, and only sends one when you press it.</p>

@@ -34,8 +34,8 @@
 .ezd .acts{display:flex;gap:20px;font-size:13.5px;font-weight:500;padding-right:8px;white-space:nowrap}
 .ezd .acts span{display:flex;align-items:center;gap:7px;transition:opacity .3s}.ezd .acts em{font-style:normal;font-size:8px;margin-left:2px}
 [data-state=working] .acts .busy-off{opacity:.45}
-.ezd .stats{display:grid;grid-template-columns:repeat(4,96px);margin:2px 0 0 4px;font-variant-numeric:tabular-nums}
-:lang(en) .ezd .stats{grid-template-columns:repeat(4,105px)}
+.ezd .stats{display:grid;grid-template-columns:repeat(5,92px);margin:2px 0 0 4px;font-variant-numeric:tabular-nums}
+:lang(en) .ezd .stats{grid-template-columns:repeat(5,100px)}
 .ezd .stats>div{padding:0 0 0 12px;position:relative;white-space:nowrap}
 .ezd .stats>div+div::before{content:"";position:absolute;left:0;top:5px;height:20px;width:1px;background:#333}
 .ezd .stats small{display:block;font-size:11.5px;line-height:14px;color:var(--mute)}
@@ -57,6 +57,7 @@
 .ezd .who{display:flex;align-items:center;gap:10px;height:15px;margin-bottom:3px;font-size:12.5px;color:var(--mute)}
 .ezd .who b{font-weight:600;color:var(--accent);transition:color .48s ease}
 .ezd .who span{font-size:12px;color:var(--sub)}
+.ezd .who .x>span{margin-right:12px;font-size:13.5px}
 .ezd .who .x{margin-left:auto;margin-right:-8px;display:flex;align-items:center;gap:7px;padding:4px 9px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--sub)}
 .ezd .you .txt{white-space:pre-wrap}
 .ezd .you .state{display:grid;grid-template-rows:0fr;font-size:12.5px;font-style:italic;color:var(--mute);transition:grid-template-rows .48s ease}
@@ -138,7 +139,7 @@
   .ezd .acts,.ezd .caps,.ezd .mini,.ezd .eff,.ezd .dir{display:none}
   .ezd .field+.mini+.mini+.model{margin-left:2px}
   .ezd .tabs{flex:1}.ezd .tabs span{flex:auto;padding:0 6px;text-align:center}
-  .ezd .stats,:lang(en) .ezd .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-left:-6px}.ezd .stats>div{padding-left:9px}
+  .ezd .stats,:lang(en) .ezd .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-left:-6px}.ezd .stats>div{padding-left:9px}.ezd .stats>div:nth-child(5){display:none}
   .ezd .scroll{padding-left:12px;padding-right:12px}
   .ezd .you{padding-left:17px}
   .ezd-steps{gap:4px}.ezd-steps button{min-width:0;padding-left:9px;padding-right:9px;font-size:14px}.ezd-steps i{left:9px;right:9px}

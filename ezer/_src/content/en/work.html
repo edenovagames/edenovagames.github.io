@@ -1,0 +1,90 @@
+<!--title: Work beside a session-->
+<!--summary: Changes, commits, GitHub draft PRs, reviews, checks, documents and the built-in browser.-->
+<!--intro: Check the changed code, commit it, and open documents and web pages right next to the conversation.-->
+
+<h2 id="side">Panels beside the conversation</h2>
+
+<p>The changes view, documents and the built-in browser open to the right of the conversation. Only one is open at a time, and the input box stays with the session, so you can write a request while you read. Drag the line in the middle to split the width, or double-click it for half and half. In a narrow window the panel covers the conversation until you close it or press a tab.</p>
+
+<h2 id="changes">Changes and line notes</h2>
+
+<p>A session running in a git repository gets a <strong>Changes N</strong> button in its header. It lists the files this session edited and their diffs.</p>
+
+<ul>
+  <li>Click a line, or drag across several, to leave a note. <strong>Add to request</strong> puts it in the input box with the file, line numbers and code. Sending is up to you.</li>
+  <li>If the lines change after you write a note, Ezer tells you and does not add it until you confirm.</li>
+  <li>Files with sensitive names are not expanded on their own.</li>
+</ul>
+
+{{limit}}Needs git 2.38 or later installed. The changes view only reads the repository.{{/limit}}
+
+{{shot:g-changes|The changes view: four files changed by the session, two of them expanded with their diffs, a note on lines 3 to 4, and the Add to request button below.|The changes view and line notes.|mid}}
+
+<h3 id="commit-names">Commit names in the conversation</h3>
+
+<p>Click a highlighted commit name in the conversation (such as <code>412088d</code>) to open that commit beside it: subject, body, author, changed files and diffs. Only commits that really exist are clickable. If the session committed to a repository in another folder, Ezer finds it from the paths in the conversation and shows the folder name.</p>
+
+<h2 id="commit">Commit</h2>
+
+<p>The commit button in the changes view (hover to see its name) lets you choose files and write a message. At first only the files changed by this session are checked.</p>
+
+<ol class="steps">
+  <li>Choose the files and write the message.</li>
+  <li>Press <strong>Review</strong> to see the files and diffs that will go in, the branch, the author and the hooks that will run.</li>
+  <li>Press <strong>Commit</strong>. If anything changed in the meantime, nothing is committed and the new state is shown.</li>
+</ol>
+
+{{shot:g-commit|Choosing files to commit: three of four files are ticked, with the message box and the Review button below.|Choosing the files to commit.|mid}}
+
+<p>Ezer commits locally only. It does not amend earlier commits or skip hooks, and if you stop halfway it unstages only what it staged itself.</p>
+
+<h3 id="writer">Let a CLI write the message</h3>
+
+<p><strong>Write with Claude</strong> in the message box sends the diff of the chosen files, recent commit subjects and this session's requests to the installed CLI once and puts the reply in the box, where you can edit it. Choose Claude Code, Codex or Antigravity with the <strong>▴</strong> next to it or in <strong>Settings → Requests</strong>.</p>
+
+{{warn}}This runs only when you press it and uses the tokens of the account signed in to that CLI. Ezer asks once per CLI the first time. Text that looks like a secret is masked, and files with sensitive names are sent by name only.{{/warn}}
+
+<h2 id="push">Push to GitHub and open a draft PR</h2>
+
+<p>For a github.com repository, a push button appears next to the commit button. You check the destination repository, whether it is public, and the commits and files, and nothing goes up until you press <strong>Push</strong>. On a branch that is fully pushed, the same button creates a <strong>draft PR</strong>. Its title and description are filled in from the commit messages and can be edited.</p>
+
+<p>A branch with a PR gets a <strong>PR #number</strong> panel. Read the checks GitHub ran and the review comments, and put only the ones you pick into the input box.</p>
+
+{{limit}}Ezer never force-pushes, merges or closes a PR. Pushing uses the account git is signed in to, and PRs use the GitHub CLI (<code>gh auth login</code>). Ezer reads no passwords or tokens.{{/limit}}
+
+<h2 id="review">Ask for a review</h2>
+
+<p>Press the speech-bubble button in the changes view, choose files and press <strong>Ask for review</strong>. A Claude Code running apart from this session reads the changes and the code in the repository and comments on them. It only reads: it edits no file and runs no command. When it finishes you see <strong>Review N</strong>.</p>
+
+<ul>
+  <li>Expand the code each comment points to, and add only the ones you pick to the input box.</li>
+  <li><strong>Continue talking with the reviewer</strong> opens that review as a session.</li>
+  <li>Choose the model: <strong>Match my plan</strong> (default), <strong>Same as this session</strong> or <strong>Choose myself</strong>.</li>
+</ul>
+
+{{warn}}A review runs only when you press it and uses the tokens of the account signed in to Claude Code. Ezer asks once the first time.{{/warn}}
+
+<h2 id="checks">Checks and dev servers</h2>
+
+<p>Switch between <strong>Changes | Checks</strong> at the top of the changes view. Save commands such as tests, builds or lint for each project and run them with a click. Ezer says whether a result belongs to the current code, shows the file and line of a failure, and can put it in the input box with <strong>Add to request</strong>.</p>
+
+<p>Start and stop dev servers, and <strong>Open</strong> shows them in the built-in browser. In a folder with no saved command, start with <strong>Add a check</strong> in the session menu. Ezer never runs them on its own, and quitting the app completely ends the checks and servers it started.</p>
+
+<h2 id="documents">View and edit documents</h2>
+
+<p>Click the name of a Markdown, CSV, TSV or Excel (<code>.xlsx</code>, <code>.xlsm</code>) file in the conversation to open it beside the session.</p>
+
+<ul>
+  <li><strong>Tables</strong>: select a cell and type, or press <kbd>F2</kbd>. Copy and paste ranges, use <kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd>, resize columns, and in CSV insert or delete rows and columns. Excel files keep their formats, dates and merged cells, and only the cells you change are written.</li>
+  <li><strong>Markdown</strong>: switch between the formatted view and the source with <strong>View | Edit</strong>.</li>
+  <li><kbd>Ctrl</kbd> + <kbd>S</kbd> saves. The original encoding and line endings are kept, and if the file changes elsewhere Ezer tells you instead of overwriting it.</li>
+  <li><strong>Open in another program</strong> uses the Windows default app. Right-click it to choose a program.</li>
+</ul>
+
+{{limit}}Opens Markdown up to 8 MB, CSV up to 128 MB and Excel up to 64 MB. Password-protected workbooks and old <code>.xls</code> files are not opened, and formula cells and protected sheets are view only.{{/limit}}
+
+<h2 id="browser">Built-in browser</h2>
+
+<p>Click a web address in the conversation or terminal to open it beside the session. Back, forward, reload, the address box, open in default browser and close are at the top. Pages are remembered per session. <kbd>Ctrl</kbd> + click opens an address in your default browser instead.</p>
+
+{{limit}}Uses the WebView2 runtime that comes with Windows. Where it is missing, your default browser is used.{{/limit}}
