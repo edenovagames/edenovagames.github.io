@@ -58,19 +58,19 @@
     <nav class="crumbs" aria-label="breadcrumb"><a href="../">Ezer</a> / <a href="./">Guide</a> / Chapter 5</nav>
     <h1>Usage, context and cache</h1>
     <p class="intro">How to read the numbers on a card, and how to avoid reading the same context again.</p>
-    <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#usage">Weekly usage</a></li><li class="l2"><a href="#context">Context bar</a></li><li class="l2"><a href="#context-screen">Context screen</a></li><li class="l2"><a href="#cache">Prompt cache</a></li><li class="l3"><a href="#warm">Warm the cache</a></li><li class="l3"><a href="#keepalive">Warm automatically</a></li><li class="l3"><a href="#compaction">Compact large conversations before they expire</a></li><li class="l3"><a href="#advice">New session advice</a></li></ul></details>
+    <details class="inline-toc"><summary>On this page</summary><ul><li class="l2"><a href="#usage">Weekly usage</a></li><li class="l3"><a href="#forecast">This week&#x27;s forecast</a></li><li class="l2"><a href="#context">Context bar</a></li><li class="l2"><a href="#context-screen">Context screen</a></li><li class="l2"><a href="#cache">Prompt cache</a></li><li class="l3"><a href="#warm">Warm the cache</a></li><li class="l3"><a href="#keepalive">Warm automatically</a></li><li class="l3"><a href="#compaction">Compact large conversations before they expire</a></li><li class="l3"><a href="#advice">New session advice</a></li></ul></details>
     <div class="article-body">
 <h2 id="usage">Weekly usage<a class="anchor" href="#usage" aria-label="Link to this section">#</a></h2>
 
 <p>Open <strong>Usage</strong> at the bottom of the sidebar. At the top, each agent (Claude, Codex, Antigravity) has a card with its plan and how much of its weekly, 5-hour and per-model limits is used, and whether you will reach one at this pace. The line on a bar marks how much of the time has passed. The <a href="screens#status-bar">status bar</a> also shows weekly usage for each agent.</p>
 
-<figure class="shot "><a href="../assets/img/g-usage-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-usage-en.webp" srcset="../assets/img/g-usage-en-800.webp 800w, ../assets/img/g-usage-en-1600.webp 1600w, ../assets/img/g-usage-en-3200.webp 3200w, ../assets/img/g-usage-en.webp 3760w" sizes="(min-width:1100px) 820px, 94vw" width="3760" height="5195" alt="The Usage screen: weekly usage cards for Claude at 49, Codex at 58 and Antigravity at 13 percent with their plans, this week&#x27;s forecast chart, a chart of the last 30 days and a breakdown by session." loading="lazy" decoding="async"></a><figcaption>The Usage screen with sample numbers.</figcaption></figure>
+<figure class="shot "><a href="../assets/img/g-usage-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-usage-en.webp" srcset="../assets/img/g-usage-en-800.webp 800w, ../assets/img/g-usage-en-1600.webp 1600w, ../assets/img/g-usage-en-3200.webp 3200w, ../assets/img/g-usage-en.webp 3744w" sizes="(min-width:1100px) 820px, 94vw" width="3744" height="5365" alt="The Usage screen: weekly usage cards for Claude at 49, Codex at 58 and Antigravity at 13 percent with their plans, the agent tabs, Claude&#x27;s forecast chart for this week, a chart of the last 30 days and a breakdown by session." loading="lazy" decoding="async"></a><figcaption>The Usage screen with sample numbers.</figcaption></figure>
 
 <ul>
   <li>The Claude percentage is the number Claude Code keeps for your account. Ezer reads it and does not calculate it.</li>
   <li>Codex values come from its records on this PC and your installed Codex, and Antigravity values from your installed <code>agy</code>. Agents that are not installed are not shown.</li>
-  <li><strong>This week's forecast</strong> is a chart. It continues what you have used so far with dashed lines at the weekly average, last 3 days and last 24 hours pace, and marks when you would reach the limit.</li>
-  <li>Below are the last 30 days, one bar per day, and a breakdown by <strong>Sessions</strong>, <strong>Projects</strong>, <strong>Models</strong> or <strong>Token kind</strong>, for this week or the last 30 days.</li>
+  <li>Below the cards, the <strong>Claude</strong>, <strong>Codex</strong> and <strong>Antigravity</strong> tabs show each agent's <a href="#forecast">forecast for this week</a>.</li>
+  <li>Under the forecast, the <strong>Claude</strong> tab has the last 30 days, one bar per day, and a breakdown by <strong>Sessions</strong>, <strong>Projects</strong>, <strong>Models</strong> or <strong>Token kind</strong>, for this week or the last 30 days.</li>
   <li>Dollar amounts are costs converted at API prices. They let you compare items and are not a bill.</li>
   <li>Drag the agent cards to reorder them. <strong>Show decimals</strong> shows the limit percentages with decimals.</li>
   <li>Ezer notifies you when Claude's weekly usage passes 80% and 90%.</li>
@@ -78,7 +78,23 @@
 
 <p>To keep the numbers current, Ezer asks each installed agent for its limits while the window is visible: Claude Code (<code>/usage</code>) and Codex every 5 minutes, Antigravity (<code>agy usage</code>) every 10 minutes, and also when you open the Usage screen or press refresh. This makes no model call and uses no tokens. In <strong>Settings → Usage &amp; cache</strong> you can change the interval or turn it off for each agent.</p>
 
-<div class="callout limit"><span class="c-label">Limits</span>The breakdown and the forecast are made from Claude Code's records on this PC. Usage on another computer or on claude.ai counts toward the weekly limit but is not in the breakdown.</div>
+<h3 id="forecast">This week's forecast<a class="anchor" href="#forecast" aria-label="Link to this section">#</a></h3>
+
+<p>The forecast is a chart. It continues what you have used so far with dashed lines at the weekly average, last 3 days and last 24 hours pace, and marks when you would reach the limit. The tab you pick is still selected the next time.</p>
+
+<figure class="shot "><a href="../assets/img/g-forecast-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-forecast-en.webp" srcset="../assets/img/g-forecast-en-800.webp 800w, ../assets/img/g-forecast-en-1600.webp 1600w, ../assets/img/g-forecast-en-3200.webp 3200w, ../assets/img/g-forecast-en.webp 3702w" sizes="(min-width:1100px) 820px, 94vw" width="3702" height="1589" alt="This week&#x27;s forecast with the Codex tab selected: usage so far, dashed lines at three paces and the expected percentage at the reset." loading="lazy" decoding="async"></a><figcaption>This week's forecast on the Codex tab, with sample numbers.</figcaption></figure>
+
+<p>Where the history so far comes from depends on the agent.</p>
+
+<ul>
+  <li><strong>Claude</strong>: an estimate, shaped by Claude Code's records on this PC and matched to your account's percentage.</li>
+  <li><strong>Codex</strong>: the account usage noted in Codex's records, and what Ezer has read. The records are read while you are looking at the Codex tab.</li>
+  <li><strong>Antigravity</strong>: it keeps no record, so Ezer notes the value each time it reads the limits (for 8 days). At first you see only the average pace line, and the history fills in as you go.</li>
+  <li>If the value rose while it went unread for more than 6 hours, that stretch is dashed. When a value is not known, the line for the last 3 days or 24 hours is left out.</li>
+  <li>If model groups have their own weekly limits, choose one at the top right of the chart.</li>
+</ul>
+
+<div class="callout limit"><span class="c-label">Limits</span>The breakdown is made from Claude Code's records on this PC and is there for Claude only. Usage on another computer or on claude.ai counts toward the weekly limit but is not in the breakdown.</div>
 
 <h2 id="context">Context bar<a class="anchor" href="#context" aria-label="Link to this section">#</a></h2>
 
@@ -141,7 +157,7 @@
     <nav class="pager" aria-label="User guide"><a class="prev" href="work" rel="prev"><small>Previous</small>← Work beside a session</a><a class="next" href="create" rel="next"><small>Next</small>New sessions, map and history →</a></nav>
     <p class="updated">Screens show sample data.</p>
   </main>
-  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#usage">Weekly usage</a></li><li class="l2"><a href="#context">Context bar</a></li><li class="l2"><a href="#context-screen">Context screen</a></li><li class="l2"><a href="#cache">Prompt cache</a></li><li class="l3"><a href="#warm">Warm the cache</a></li><li class="l3"><a href="#keepalive">Warm automatically</a></li><li class="l3"><a href="#compaction">Compact large conversations before they expire</a></li><li class="l3"><a href="#advice">New session advice</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="l2"><a href="#usage">Weekly usage</a></li><li class="l3"><a href="#forecast">This week&#x27;s forecast</a></li><li class="l2"><a href="#context">Context bar</a></li><li class="l2"><a href="#context-screen">Context screen</a></li><li class="l2"><a href="#cache">Prompt cache</a></li><li class="l3"><a href="#warm">Warm the cache</a></li><li class="l3"><a href="#keepalive">Warm automatically</a></li><li class="l3"><a href="#compaction">Compact large conversations before they expire</a></li><li class="l3"><a href="#advice">New session advice</a></li></ul></aside>
 </div>
 <footer class="site-footer">
   <div class="footer-grid no-guide">

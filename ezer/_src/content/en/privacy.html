@@ -7,7 +7,7 @@
 <ul>
   <li><strong>Claude Code's data folder</strong> (usually <code>.claude</code>): session files, background task files, conversation records, settings, and your lists of commands and skills. Most of what you see on screen comes from these. Ezer only reads this folder.</li>
   <li><strong><code>.claude.json</code></strong>: read for the usage limits, the list of model names and your plan type. Ezer takes only those entries and does not show, save or send the rest.</li>
-  <li><strong>Codex records</strong> (<code>.codex\sessions</code>): only the limit numbers and plan type in recent records. Ezer does not read them if you turn Codex off in Settings.</li>
+  <li><strong>Codex records</strong> (<code>.codex\sessions</code>): only the limit numbers and plan type in recent records. While you are looking at the Codex tab of the Usage screen, Ezer reads limit lines from the records of the last 7 days to draw the history. Ezer does not read them if you turn Codex off in Settings.</li>
   <li><strong>The Antigravity plan name</strong>: now and then Ezer starts <code>agy</code> without a window for it. The sign-in email that comes with it is not used and is deleted at once.</li>
   <li><strong>Git repositories and files you open</strong>: the <a href="work.html">changes view</a> reads the repository, and opening a document reads that file.</li>
   <li><strong>Windows system usage</strong>: only when you turn the display on. The numbers are not saved or sent.</li>
@@ -48,7 +48,7 @@
 
 <h2 id="stores">What Ezer stores</h2>
 
-<p>Everything stays on your PC, in <code>%APPDATA%\Ezer</code>: settings, your reply confirmations, computed usage, recent folders, the map layout, request styles, the session history list (title, first request, folder and dates), the lists of sessions to reopen and of sessions in IDE terminals, cache warming records, titles you edited, change notes, commit drafts, review notes and check results, the in-app browser's cookies and cache, an error log, picture attachments (deleted after 3 days) and handoff notes (30 days). The terminal contents of in-app sessions are saved, encrypted with your Windows account, to restore them when reopened. They can contain secrets that commands printed, and are deleted after 14 days. Deleting the folder resets Ezer and does not touch Claude Code.</p>
+<p>Everything stays on your PC, in <code>%APPDATA%\Ezer</code>: settings, your reply confirmations, computed usage, the weekly usage of Codex and Antigravity over time (8 days), recent folders, the map layout, request styles, the session history list (title, first request, folder and dates), the lists of sessions to reopen and of sessions in IDE terminals, cache warming records, titles you edited, change notes, commit drafts, review notes and check results, the in-app browser's cookies and cache, an error log, picture attachments (deleted after 3 days) and handoff notes (30 days). The terminal contents of in-app sessions are saved, encrypted with your Windows account, to restore them when reopened. They can contain secrets that commands printed, and are deleted after 14 days. Deleting the folder resets Ezer and does not touch Claude Code.</p>
 
 <h2 id="does">What Ezer does on your PC</h2>
 
