@@ -64,6 +64,8 @@
 
 <p>The changes view, documents and the built-in browser open to the right of the conversation. Only one is open at a time, and the input box stays with the session, so you can write a request while you read. Drag the line in the middle to split the width, or double-click it for half and half. In a narrow window the panel covers the conversation until you close it or press a tab.</p>
 
+<figure class="shot "><a href="../assets/img/g-side-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-side-en.webp" srcset="../assets/img/g-side-en-800.webp 800w, ../assets/img/g-side-en-1600.webp 1600w, ../assets/img/g-side-en-3200.webp 3200w, ../assets/img/g-side-en.webp 4068w" sizes="(min-width:1100px) 820px, 94vw" width="4068" height="3072" alt="A session with a Markdown document open to the right of the conversation. The document has a check order, a to-do list and a table, with Read and Edit buttons above. The input box stays under the conversation." loading="lazy" decoding="async"></a><figcaption>A document opened beside the session by clicking its name.</figcaption></figure>
+
 <h2 id="changes">Changes and line notes<a class="anchor" href="#changes" aria-label="Link to this section">#</a></h2>
 
 <p>A session running in a git repository gets a <strong>Changes N</strong> button in its header. It lists the files this session edited and their diffs.</p>
@@ -82,6 +84,8 @@
 
 <p>Click a highlighted commit name in the conversation (such as <code>412088d</code>) to open that commit beside it: subject, body, author, changed files and diffs. Only commits that really exist are clickable. If the session committed to a repository in another folder, Ezer finds it from the paths in the conversation and shows the folder name.</p>
 
+<figure class="shot "><a href="../assets/img/g-commitview-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-commitview-en.webp" srcset="../assets/img/g-commitview-en-800.webp 800w, ../assets/img/g-commitview-en-1600.webp 1600w, ../assets/img/g-commitview-en-3200.webp 3200w, ../assets/img/g-commitview-en.webp 4068w" sizes="(min-width:1100px) 820px, 94vw" width="4068" height="3072" alt="A commit opened beside the conversation by clicking its name: subject, body, author, three changed files and their diffs." loading="lazy" decoding="async"></a><figcaption>Click a commit name in the conversation to open that commit beside it.</figcaption></figure>
+
 <h2 id="commit">Commit<a class="anchor" href="#commit" aria-label="Link to this section">#</a></h2>
 
 <p>The commit button in the changes view (hover to see its name) lets you choose files and write a message. At first only the files changed by this session are checked.</p>
@@ -92,7 +96,7 @@
   <li>Press <strong>Commit</strong>. If anything changed in the meantime, nothing is committed and the new state is shown.</li>
 </ol>
 
-<figure class="shot mid"><a href="../assets/img/g-commit-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-commit-en.webp" srcset="../assets/img/g-commit-en-800.webp 800w, ../assets/img/g-commit-en-1600.webp 1600w, ../assets/img/g-commit-en.webp 2460w" sizes="(min-width:760px) 680px, 94vw" width="2460" height="1784" alt="Choosing files to commit: three of four files are ticked, with the message box and the Review button below." loading="lazy" decoding="async"></a><figcaption>Choosing the files to commit.</figcaption></figure>
+<figure class="shot mid"><a href="../assets/img/g-commit-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-commit-en.webp" srcset="../assets/img/g-commit-en-800.webp 800w, ../assets/img/g-commit-en-1600.webp 1600w, ../assets/img/g-commit-en.webp 2460w" sizes="(min-width:760px) 680px, 94vw" width="2460" height="1784" alt="Choosing files to commit: three of four files are ticked, with the message box holding the Rewrite with Claude button and the Review button below." loading="lazy" decoding="async"></a><figcaption>Choosing the files to commit.</figcaption></figure>
 
 <p>Ezer commits locally only. It does not amend earlier commits or skip hooks, and if you stop halfway it unstages only what it staged itself.</p>
 
@@ -106,7 +110,11 @@
 
 <p>For a github.com repository, a push button appears next to the commit button. You check the destination repository, whether it is public, and the commits and files, and nothing goes up until you press <strong>Push</strong>. On a branch that is fully pushed, the same button creates a <strong>draft PR</strong>. Its title and description are filled in from the commit messages and can be edited.</p>
 
+<figure class="shot mid"><a href="../assets/img/g-push-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-push-en.webp" srcset="../assets/img/g-push-en-800.webp 800w, ../assets/img/g-push-en-1600.webp 1600w, ../assets/img/g-push-en.webp 2464w" sizes="(min-width:760px) 680px, 94vw" width="2464" height="2568" alt="The screen asking whether to push to GitHub: the destination repository marked private, the branch, three commits to push, three changed files with a diff, a note about the change that stays behind, and the Push button." loading="lazy" decoding="async"></a><figcaption>The check before anything is pushed.</figcaption></figure>
+
 <p>A branch with a PR gets a <strong>PR #number</strong> panel. Read the checks GitHub ran and the review comments, and put only the ones you pick into the input box.</p>
+
+<figure class="shot mid"><a href="../assets/img/g-pull-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-pull-en.webp" srcset="../assets/img/g-pull-en-800.webp 800w, ../assets/img/g-pull-en-1600.webp 1600w, ../assets/img/g-pull-en.webp 2464w" sizes="(min-width:760px) 680px, 94vw" width="2464" height="2968" alt="The PR panel: three checks run on GitHub with the log of the failed one, and two review comments. Two items are ticked and the Add to request button is on." loading="lazy" decoding="async"></a><figcaption>Checks and review comments on the PR.</figcaption></figure>
 
 <div class="callout limit"><span class="c-label">Limits</span>Ezer never force-pushes, merges or closes a PR. Pushing uses the account git is signed in to, and PRs use the GitHub CLI (<code>gh auth login</code>). Ezer reads no passwords or tokens.</div>
 
@@ -120,6 +128,8 @@
   <li>Choose the model: <strong>Match my plan</strong> (default), <strong>Same as this session</strong> or <strong>Choose myself</strong>.</li>
 </ul>
 
+<figure class="shot mid"><a href="../assets/img/g-review-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-review-en.webp" srcset="../assets/img/g-review-en-800.webp 800w, ../assets/img/g-review-en-1600.webp 1600w, ../assets/img/g-review-en.webp 2464w" sizes="(min-width:760px) 680px, 94vw" width="2464" height="2648" alt="Three review comments: two worth fixing and one worth knowing. The first is ticked and the code it points to is expanded." loading="lazy" decoding="async"></a><figcaption>Only the comments you pick go into the request.</figcaption></figure>
+
 <div class="callout warn"><span class="c-label">Heads-up</span>A review runs only when you press it and uses the tokens of the account signed in to Claude Code. Ezer asks once the first time.</div>
 
 <h2 id="checks">Checks and dev servers<a class="anchor" href="#checks" aria-label="Link to this section">#</a></h2>
@@ -128,22 +138,28 @@
 
 <p>Start and stop dev servers, and <strong>Open</strong> shows them in the built-in browser. In a folder with no saved command, start with <strong>Add a check</strong> in the session menu. Ezer never runs them on its own, and quitting the app completely ends the checks and servers it started.</p>
 
+<figure class="shot mid"><a href="../assets/img/g-checks-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-checks-en.webp" srcset="../assets/img/g-checks-en-800.webp 800w, ../assets/img/g-checks-en-1600.webp 1600w, ../assets/img/g-checks-en.webp 2460w" sizes="(min-width:760px) 680px, 94vw" width="2460" height="2088" alt="The Checks tab: lint passed, the test failed and shows the files and lines of the errors, and the dev server localhost:5173 is on with an Open button. The Add to request button is below." loading="lazy" decoding="async"></a><figcaption>Check results and a dev server.</figcaption></figure>
+
 <h2 id="documents">View and edit documents<a class="anchor" href="#documents" aria-label="Link to this section">#</a></h2>
 
 <p>Click the name of a Markdown, CSV, TSV or Excel (<code>.xlsx</code>, <code>.xlsm</code>) file in the conversation to open it beside the session.</p>
 
 <ul>
   <li><strong>Tables</strong>: select a cell and type, or press <kbd>F2</kbd>. Copy and paste ranges, use <kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd>, resize columns, and in CSV insert or delete rows and columns. Excel files keep their formats, dates and merged cells, and only the cells you change are written.</li>
-  <li><strong>Markdown</strong>: switch between the formatted view and the source with <strong>View | Edit</strong>.</li>
+  <li><strong>Markdown</strong>: switch between the formatted view and the source with <strong>Read | Edit</strong>.</li>
   <li><kbd>Ctrl</kbd> + <kbd>S</kbd> saves. The original encoding and line endings are kept, and if the file changes elsewhere Ezer tells you instead of overwriting it.</li>
   <li><strong>Open in another program</strong> uses the Windows default app. Right-click it to choose a program.</li>
 </ul>
+
+<figure class="shot mid"><a href="../assets/img/g-sheet-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-sheet-en.webp" srcset="../assets/img/g-sheet-en-800.webp 800w, ../assets/img/g-sheet-en-1600.webp 1600w, ../assets/img/g-sheet-en.webp 2744w" sizes="(min-width:760px) 680px, 94vw" width="2744" height="2088" alt="A CSV file opened as a table: twelve rows and five columns of screen wording, with a cell edited and a Save button above." loading="lazy" decoding="async"></a><figcaption>Edit a table and save it in place.</figcaption></figure>
 
 <div class="callout limit"><span class="c-label">Limits</span>Opens Markdown up to 8 MB, CSV up to 128 MB and Excel up to 64 MB. Password-protected workbooks and old <code>.xls</code> files are not opened, and formula cells and protected sheets are view only.</div>
 
 <h2 id="browser">Built-in browser<a class="anchor" href="#browser" aria-label="Link to this section">#</a></h2>
 
 <p>Click a web address in the conversation or terminal to open it beside the session. Back, forward, reload, the address box, open in default browser and close are at the top. Pages are remembered per session. <kbd>Ctrl</kbd> + click opens an address in your default browser instead.</p>
+
+<figure class="shot mid"><a href="../assets/img/g-browser-en.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../assets/img/g-browser-en.webp" srcset="../assets/img/g-browser-en-800.webp 800w, ../assets/img/g-browser-en-1600.webp 1600w, ../assets/img/g-browser-en.webp 2460w" sizes="(min-width:760px) 680px, 94vw" width="2460" height="2328" alt="The built-in browser: the address box shows localhost:5173/signup and a sample sign-up page is below it." loading="lazy" decoding="async"></a><figcaption>Look at the dev server page beside the session.</figcaption></figure>
 
 <div class="callout limit"><span class="c-label">Limits</span>Uses the WebView2 runtime that comes with Windows. Where it is missing, your default browser is used.</div>
 

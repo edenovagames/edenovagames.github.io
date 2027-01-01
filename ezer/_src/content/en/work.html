@@ -6,6 +6,8 @@
 
 <p>The changes view, documents and the built-in browser open to the right of the conversation. Only one is open at a time, and the input box stays with the session, so you can write a request while you read. Drag the line in the middle to split the width, or double-click it for half and half. In a narrow window the panel covers the conversation until you close it or press a tab.</p>
 
+{{shot:g-side|A session with a Markdown document open to the right of the conversation. The document has a check order, a to-do list and a table, with Read and Edit buttons above. The input box stays under the conversation.|A document opened beside the session by clicking its name.}}
+
 <h2 id="changes">Changes and line notes</h2>
 
 <p>A session running in a git repository gets a <strong>Changes N</strong> button in its header. It lists the files this session edited and their diffs.</p>
@@ -24,6 +26,8 @@
 
 <p>Click a highlighted commit name in the conversation (such as <code>412088d</code>) to open that commit beside it: subject, body, author, changed files and diffs. Only commits that really exist are clickable. If the session committed to a repository in another folder, Ezer finds it from the paths in the conversation and shows the folder name.</p>
 
+{{shot:g-commitview|A commit opened beside the conversation by clicking its name: subject, body, author, three changed files and their diffs.|Click a commit name in the conversation to open that commit beside it.}}
+
 <h2 id="commit">Commit</h2>
 
 <p>The commit button in the changes view (hover to see its name) lets you choose files and write a message. At first only the files changed by this session are checked.</p>
@@ -34,7 +38,7 @@
   <li>Press <strong>Commit</strong>. If anything changed in the meantime, nothing is committed and the new state is shown.</li>
 </ol>
 
-{{shot:g-commit|Choosing files to commit: three of four files are ticked, with the message box and the Review button below.|Choosing the files to commit.|mid}}
+{{shot:g-commit|Choosing files to commit: three of four files are ticked, with the message box holding the Rewrite with Claude button and the Review button below.|Choosing the files to commit.|mid}}
 
 <p>Ezer commits locally only. It does not amend earlier commits or skip hooks, and if you stop halfway it unstages only what it staged itself.</p>
 
@@ -48,7 +52,11 @@
 
 <p>For a github.com repository, a push button appears next to the commit button. You check the destination repository, whether it is public, and the commits and files, and nothing goes up until you press <strong>Push</strong>. On a branch that is fully pushed, the same button creates a <strong>draft PR</strong>. Its title and description are filled in from the commit messages and can be edited.</p>
 
+{{shot:g-push|The screen asking whether to push to GitHub: the destination repository marked private, the branch, three commits to push, three changed files with a diff, a note about the change that stays behind, and the Push button.|The check before anything is pushed.|mid}}
+
 <p>A branch with a PR gets a <strong>PR #number</strong> panel. Read the checks GitHub ran and the review comments, and put only the ones you pick into the input box.</p>
+
+{{shot:g-pull|The PR panel: three checks run on GitHub with the log of the failed one, and two review comments. Two items are ticked and the Add to request button is on.|Checks and review comments on the PR.|mid}}
 
 {{limit}}Ezer never force-pushes, merges or closes a PR. Pushing uses the account git is signed in to, and PRs use the GitHub CLI (<code>gh auth login</code>). Ezer reads no passwords or tokens.{{/limit}}
 
@@ -62,6 +70,8 @@
   <li>Choose the model: <strong>Match my plan</strong> (default), <strong>Same as this session</strong> or <strong>Choose myself</strong>.</li>
 </ul>
 
+{{shot:g-review|Three review comments: two worth fixing and one worth knowing. The first is ticked and the code it points to is expanded.|Only the comments you pick go into the request.|mid}}
+
 {{warn}}A review runs only when you press it and uses the tokens of the account signed in to Claude Code. Ezer asks once the first time.{{/warn}}
 
 <h2 id="checks">Checks and dev servers</h2>
@@ -70,21 +80,27 @@
 
 <p>Start and stop dev servers, and <strong>Open</strong> shows them in the built-in browser. In a folder with no saved command, start with <strong>Add a check</strong> in the session menu. Ezer never runs them on its own, and quitting the app completely ends the checks and servers it started.</p>
 
+{{shot:g-checks|The Checks tab: lint passed, the test failed and shows the files and lines of the errors, and the dev server localhost:5173 is on with an Open button. The Add to request button is below.|Check results and a dev server.|mid}}
+
 <h2 id="documents">View and edit documents</h2>
 
 <p>Click the name of a Markdown, CSV, TSV or Excel (<code>.xlsx</code>, <code>.xlsm</code>) file in the conversation to open it beside the session.</p>
 
 <ul>
   <li><strong>Tables</strong>: select a cell and type, or press <kbd>F2</kbd>. Copy and paste ranges, use <kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd>, resize columns, and in CSV insert or delete rows and columns. Excel files keep their formats, dates and merged cells, and only the cells you change are written.</li>
-  <li><strong>Markdown</strong>: switch between the formatted view and the source with <strong>View | Edit</strong>.</li>
+  <li><strong>Markdown</strong>: switch between the formatted view and the source with <strong>Read | Edit</strong>.</li>
   <li><kbd>Ctrl</kbd> + <kbd>S</kbd> saves. The original encoding and line endings are kept, and if the file changes elsewhere Ezer tells you instead of overwriting it.</li>
   <li><strong>Open in another program</strong> uses the Windows default app. Right-click it to choose a program.</li>
 </ul>
+
+{{shot:g-sheet|A CSV file opened as a table: twelve rows and five columns of screen wording, with a cell edited and a Save button above.|Edit a table and save it in place.|mid}}
 
 {{limit}}Opens Markdown up to 8 MB, CSV up to 128 MB and Excel up to 64 MB. Password-protected workbooks and old <code>.xls</code> files are not opened, and formula cells and protected sheets are view only.{{/limit}}
 
 <h2 id="browser">Built-in browser</h2>
 
 <p>Click a web address in the conversation or terminal to open it beside the session. Back, forward, reload, the address box, open in default browser and close are at the top. Pages are remembered per session. <kbd>Ctrl</kbd> + click opens an address in your default browser instead.</p>
+
+{{shot:g-browser|The built-in browser: the address box shows localhost:5173/signup and a sample sign-up page is below it.|Look at the dev server page beside the session.|mid}}
 
 {{limit}}Uses the WebView2 runtime that comes with Windows. Where it is missing, your default browser is used.{{/limit}}

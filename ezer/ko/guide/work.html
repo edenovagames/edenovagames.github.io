@@ -64,6 +64,8 @@
 
 <p>변경 보기, 문서, 앱 안 브라우저는 대화 오른쪽에 나란히 열립니다. 한 번에 하나만 열리며, 입력줄은 세션 쪽에 남아 판을 보면서 요청을 쓸 수 있습니다. 가운데 줄을 끌어 폭을 나누고, 두 번 누르면 반반이 됩니다. 창이 좁으면 판이 대화를 덮고, 닫거나 탭을 누르면 돌아옵니다.</p>
 
+<figure class="shot "><a href="../../assets/img/g-side-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-side-ko.webp" srcset="../../assets/img/g-side-ko-800.webp 800w, ../../assets/img/g-side-ko-1600.webp 1600w, ../../assets/img/g-side-ko-3200.webp 3200w, ../../assets/img/g-side-ko.webp 4068w" sizes="(min-width:1100px) 820px, 94vw" width="4068" height="3072" alt="대화 오른쪽에 마크다운 문서가 나란히 열린 세션. 문서에는 확인 순서, 남은 일 목록, 표가 있고 위에 보기와 편집 단추가 있습니다. 입력줄은 대화 아래에 그대로 있습니다." loading="lazy" decoding="async"></a><figcaption>대화에 나온 문서 이름을 눌러 옆에 연 모습.</figcaption></figure>
+
 <h2 id="changes">변경 보기와 줄 메모<a class="anchor" href="#changes" aria-label="이 절로 연결되는 링크">#</a></h2>
 
 <p>git 저장소에서 도는 세션의 머리에는 <strong>변경 N</strong> 단추가 생깁니다. 누르면 이 세션이 고친 파일과 차이가 나옵니다.</p>
@@ -82,6 +84,8 @@
 
 <p>대화에 강조되어 적힌 커밋 이름(예: <code>412088d</code>)을 누르면 그 커밋의 제목, 본문, 만든 사람, 바뀐 파일과 차이가 옆에 열립니다. 저장소에 실제로 있는 커밋만 눌립니다. 세션이 다른 폴더의 저장소에 커밋했다면 대화에 나온 경로에서 찾고, 저장소 폴더 이름을 함께 보여 줍니다.</p>
 
+<figure class="shot "><a href="../../assets/img/g-commitview-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-commitview-ko.webp" srcset="../../assets/img/g-commitview-ko-800.webp 800w, ../../assets/img/g-commitview-ko-1600.webp 1600w, ../../assets/img/g-commitview-ko-3200.webp 3200w, ../../assets/img/g-commitview-ko.webp 4068w" sizes="(min-width:1100px) 820px, 94vw" width="4068" height="3072" alt="대화에 적힌 커밋 이름을 눌러 옆에 연 커밋. 제목과 본문, 만든 사람, 바뀐 파일 3개와 차이가 보입니다." loading="lazy" decoding="async"></a><figcaption>대화의 커밋 이름을 누르면 그 커밋이 옆에 열립니다.</figcaption></figure>
+
 <h2 id="commit">커밋<a class="anchor" href="#commit" aria-label="이 절로 연결되는 링크">#</a></h2>
 
 <p>변경 보기의 커밋 단추(커서를 올리면 이름이 뜹니다)를 누르면 커밋할 파일을 고르고 메시지를 씁니다. 처음에는 이 세션이 바꾼 파일만 선택되어 있습니다.</p>
@@ -92,7 +96,7 @@
   <li><strong>커밋</strong>을 누릅니다. 그사이 내용이 달라졌으면 커밋하지 않고 다시 보여 줍니다.</li>
 </ol>
 
-<figure class="shot mid"><a href="../../assets/img/g-commit-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-commit-ko.webp" srcset="../../assets/img/g-commit-ko-800.webp 800w, ../../assets/img/g-commit-ko-1600.webp 1600w, ../../assets/img/g-commit-ko.webp 2460w" sizes="(min-width:760px) 680px, 94vw" width="2460" height="1784" alt="커밋할 파일 고르기. 파일 4개 가운데 3개가 선택되어 있고 아래에 커밋 메시지 칸과 내용 확인 단추가 있습니다." loading="lazy" decoding="async"></a><figcaption>커밋할 파일 고르기.</figcaption></figure>
+<figure class="shot mid"><a href="../../assets/img/g-commit-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-commit-ko.webp" srcset="../../assets/img/g-commit-ko-800.webp 800w, ../../assets/img/g-commit-ko-1600.webp 1600w, ../../assets/img/g-commit-ko.webp 2460w" sizes="(min-width:760px) 680px, 94vw" width="2460" height="1784" alt="커밋할 파일 고르기. 파일 4개 가운데 3개가 선택되어 있고 아래에 Claude로 다시 작성 단추가 든 커밋 메시지 칸과 내용 확인 단추가 있습니다." loading="lazy" decoding="async"></a><figcaption>커밋할 파일 고르기.</figcaption></figure>
 
 <p>Ezer는 로컬에만 커밋합니다. 앞 커밋을 고치거나 훅을 건너뛰지 않으며, 중간에 그만두면 Ezer가 스테이징한 것만 되돌립니다.</p>
 
@@ -106,7 +110,11 @@
 
 <p>github.com 저장소라면 커밋 단추 옆에 올리기 단추가 생깁니다. 받는 저장소와 공개 여부, 올라갈 커밋과 파일을 확인한 뒤 <strong>올리기</strong>를 눌러야 올라갑니다. 다 올라간 브랜치에서는 같은 단추로 <strong>초안 PR</strong>을 만듭니다. 제목과 설명은 커밋 메시지로 채워 두며 고칠 수 있습니다.</p>
 
+<figure class="shot mid"><a href="../../assets/img/g-push-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-push-ko.webp" srcset="../../assets/img/g-push-ko-800.webp 800w, ../../assets/img/g-push-ko-1600.webp 1600w, ../../assets/img/g-push-ko.webp 2464w" sizes="(min-width:760px) 680px, 94vw" width="2464" height="2568" alt="GitHub에 올릴지 확인하는 화면. 받는 저장소와 비공개 표시, 브랜치, 올라갈 커밋 3개, 바뀌는 파일 3개와 차이, 올라가지 않는 변경 안내, 올리기 단추가 있습니다." loading="lazy" decoding="async"></a><figcaption>올리기 전 확인 화면.</figcaption></figure>
+
 <p>PR이 있는 브랜치에는 <strong>PR #번호</strong> 칸이 생깁니다. GitHub에서 돌린 검사와 검토 의견을 읽고, 고른 것만 입력줄에 넣습니다.</p>
+
+<figure class="shot mid"><a href="../../assets/img/g-pull-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-pull-ko.webp" srcset="../../assets/img/g-pull-ko-800.webp 800w, ../../assets/img/g-pull-ko-1600.webp 1600w, ../../assets/img/g-pull-ko.webp 2464w" sizes="(min-width:760px) 680px, 94vw" width="2464" height="2968" alt="PR 칸. GitHub에서 돌린 검사 3개의 결과와 실패 기록, 검토 의견 2개가 보이고, 두 개를 골라 요청에 넣기 단추가 켜져 있습니다." loading="lazy" decoding="async"></a><figcaption>PR의 검사와 검토 의견.</figcaption></figure>
 
 <div class="callout limit"><span class="c-label">한계</span>강제로 올리기, 합치기, PR 닫기는 하지 않습니다. 올리기는 git에, PR은 GitHub CLI(<code>gh auth login</code>)에 로그인해 둔 계정을 씁니다. Ezer는 암호나 토큰을 읽지 않습니다.</div>
 
@@ -120,6 +128,8 @@
   <li>모델은 <strong>요금제에 맞게</strong>(기본값), <strong>이 세션과 같게</strong>, <strong>직접 고르기</strong> 가운데 고릅니다.</li>
 </ul>
 
+<figure class="shot mid"><a href="../../assets/img/g-review-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-review-ko.webp" srcset="../../assets/img/g-review-ko-800.webp 800w, ../../assets/img/g-review-ko-1600.webp 1600w, ../../assets/img/g-review-ko.webp 2464w" sizes="(min-width:760px) 680px, 94vw" width="2464" height="2648" alt="검토 의견 3개. 고치는 편이 좋은 것 2개와 참고할 것 1개이며, 첫 의견을 고르고 그 의견이 가리키는 코드를 펼쳤습니다." loading="lazy" decoding="async"></a><figcaption>고른 의견만 요청에 넣습니다.</figcaption></figure>
+
 <div class="callout warn"><span class="c-label">주의</span>검토는 누를 때만 실행되며 Claude Code에 로그인한 계정의 토큰을 씁니다. 처음 한 번 확인을 받습니다.</div>
 
 <h2 id="checks">검사와 개발 서버<a class="anchor" href="#checks" aria-label="이 절로 연결되는 링크">#</a></h2>
@@ -127,6 +137,8 @@
 <p>변경 보기 위쪽에서 <strong>변경 | 검사</strong>를 바꿉니다. 테스트, 빌드, 린트 같은 명령을 프로젝트마다 넣어 두고 눌러서 돌립니다. 결과가 지금 코드의 것인지 함께 알려 주고, 실패하면 오류의 파일과 줄을 보여 주며 <strong>요청에 넣기</strong>로 입력줄에 놓을 수 있습니다.</p>
 
 <p>개발 서버는 켜고 끄며, <strong>열기</strong>를 누르면 앱 안 브라우저로 엽니다. 돌릴 명령이 없는 폴더에서는 세션 메뉴의 <strong>검사 추가</strong>로 시작합니다. Ezer가 스스로 돌리지는 않으며, 앱을 완전히 끝내면 돌던 검사와 서버도 끝납니다.</p>
+
+<figure class="shot mid"><a href="../../assets/img/g-checks-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-checks-ko.webp" srcset="../../assets/img/g-checks-ko-800.webp 800w, ../../assets/img/g-checks-ko-1600.webp 1600w, ../../assets/img/g-checks-ko.webp 2460w" sizes="(min-width:760px) 680px, 94vw" width="2460" height="2088" alt="검사 탭. 린트는 통과, 테스트는 실패해 오류의 파일과 줄이 보이고, 개발 서버 localhost:5173이 켜져 있으며 열기 단추가 있습니다. 아래에 요청에 넣기 단추가 있습니다." loading="lazy" decoding="async"></a><figcaption>검사 결과와 개발 서버.</figcaption></figure>
 
 <h2 id="documents">문서 보기와 편집<a class="anchor" href="#documents" aria-label="이 절로 연결되는 링크">#</a></h2>
 
@@ -139,11 +151,15 @@
   <li><strong>다른 프로그램에서 열기</strong>는 Windows의 기본 앱으로 엽니다. 단추를 오른쪽 클릭하면 프로그램을 고릅니다.</li>
 </ul>
 
+<figure class="shot mid"><a href="../../assets/img/g-sheet-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-sheet-ko.webp" srcset="../../assets/img/g-sheet-ko-800.webp 800w, ../../assets/img/g-sheet-ko-1600.webp 1600w, ../../assets/img/g-sheet-ko.webp 2744w" sizes="(min-width:760px) 680px, 94vw" width="2744" height="2088" alt="CSV 파일을 표로 연 화면. 화면 문구를 모은 12행 5열의 표에서 칸을 고쳐 위에 저장 단추가 생겼습니다." loading="lazy" decoding="async"></a><figcaption>표를 바로 고치고 저장합니다.</figcaption></figure>
+
 <div class="callout limit"><span class="c-label">한계</span>마크다운 8MB, CSV 128MB, 엑셀 64MB까지 엽니다. 암호가 걸린 엑셀과 옛 <code>.xls</code>는 열지 않고, 수식 칸과 보호된 시트는 보기만 합니다.</div>
 
 <h2 id="browser">앱 안 브라우저<a class="anchor" href="#browser" aria-label="이 절로 연결되는 링크">#</a></h2>
 
 <p>대화나 터미널의 웹 주소를 누르면 세션 옆에 열립니다. 위쪽에 뒤로, 앞으로, 새로고침, 주소 칸, 기본 브라우저에서 열기, 닫기가 있습니다. 페이지는 세션마다 기억합니다. <kbd>Ctrl</kbd>을 누르고 주소를 누르면 기본 브라우저에서 바로 열립니다.</p>
+
+<figure class="shot mid"><a href="../../assets/img/g-browser-ko.webp" target="_blank" rel="noopener" draggable="false"><img draggable="false" src="../../assets/img/g-browser-ko.webp" srcset="../../assets/img/g-browser-ko-800.webp 800w, ../../assets/img/g-browser-ko-1600.webp 1600w, ../../assets/img/g-browser-ko.webp 2460w" sizes="(min-width:760px) 680px, 94vw" width="2460" height="2328" alt="앱 안 브라우저. 주소 칸에 localhost:5173/signup이 있고 그 아래에 가입 화면 예시 페이지가 보입니다." loading="lazy" decoding="async"></a><figcaption>개발 서버의 화면을 세션 옆에서 확인합니다.</figcaption></figure>
 
 <div class="callout limit"><span class="c-label">한계</span>Windows에 들어 있는 WebView2를 씁니다. 없는 PC에서는 기본 브라우저로 엽니다.</div>
 
